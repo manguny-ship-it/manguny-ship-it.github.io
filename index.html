@@ -141,6 +141,15 @@ td input { padding: 4px 6px; }
 .supp-item .dose { font-size: 12px; color: var(--muted); }
 .supp-why { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+/* 쿠팡 파트너스 추천 상품 · 대가성 문구 */
+.disclosure { background: #fff8e6; border: 1px solid #eed9a6; color: #7a5310; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; margin: 0 0 12px; }
+.disclosure b { font-weight: 700; }
+.aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.aff-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fafcfb; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.aff-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.aff-card .price { font-weight: 700; font-size: 17px; color: var(--green); }
+.aff-card .btn { justify-content: center; margin-top: auto; }
+
 .modal { position: fixed; inset: 0; background: rgba(15,25,20,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
 .modal-box { background: #fff; border-radius: var(--radius); padding: 20px; width: min(560px, 100%); max-height: 88vh; overflow: auto; }
 .hidden { display: none !important; }
@@ -1625,6 +1634,25 @@ const AI = (() => {
   ];
   const searchLinks = (name) => SHOP_LINKS.map(([n, u]) => `<a class="btn sm" target="_blank" rel="noopener" href="${u}${encodeURIComponent(name)}">${n}</a>`).join('');
 
+  // ── 쿠팡 파트너스(AF1335688) 추천 상품 · 공정위 대가성 문구 ──
+  const COUPANG_DISCLOSURE = '이 페이지의 추천 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  const AFFILIATE_PRODUCTS = [
+    { name: '얼라이브 원스데일리 포 맨 멀티비타민 80정', note: '남성 종합비타민 · 하루 1정', price: 29900, url: 'https://link.coupang.com/a/i3LQgWHokK' },
+    { name: '락토핏 다이어트 유산균 60p', note: '장 건강·체지방 · 하루 1포', price: 13400, url: 'https://link.coupang.com/a/i3L4o7g4dM' },
+    { name: '나우푸드 울트라 오메가3 180정', note: '혈행·중성지방 · 하루 2정', price: 35480, url: 'https://link.coupang.com/a/i3L89HMuK4' },
+  ];
+  const affiliateSection = () => `<div class="card" id="aff-section">
+    <div class="spread"><h2>🛒 쿠팡 추천 건강보조식품 <span class="badge blue">쿠팡 파트너스</span></h2>
+      <span class="small muted">링크를 누르면 쿠팡 상품 페이지로 이동합니다</span></div>
+    <div class="aff-grid">${AFFILIATE_PRODUCTS.map((p) => `<div class="aff-card">
+      <h3>${esc(p.name)}</h3>
+      <div class="small muted">${esc(p.note)}</div>
+      <div class="price">${won(p.price)}</div>
+      <a class="btn primary" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+    </div>`).join('')}</div>
+    <p class="small" style="margin:12px 0 0;color:#7a5310">${COUPANG_DISCLOSURE}</p>
+  </div>`;
+
   // ── 데이터 조작 ──
   function addToInventory({ name, qty, unit, category, shelfLifeDays }, mode = 'add') {
     Store.update((s) => {
@@ -2165,10 +2193,12 @@ const AI = (() => {
 
     return `
       <h1>스마트 장보기</h1>
+      <div class="disclosure" id="coupang-disclosure"><b>광고 고지</b> · ${COUPANG_DISCLOSURE}</div>
       <div class="notice">${AI.canSearchWeb()
         ? '🤖 <b>자동 쇼핑</b>은 쇼핑목록의 재료를 웹에서 검색해 최저가 상품을 골라 장바구니에 담습니다.'
         : '🤖 <b>자동 쇼핑</b>은 쇼핑목록 전체를 장바구니에 담고 품목마다 쿠팡·네이버쇼핑·컬리·SSG 검색 페이지를 바로 열 수 있게 해줍니다. (설정 탭에 Claude API 키를 넣으면 실시간 최저가 검색까지 됩니다.)'}
         결제는 각 쇼핑몰 페이지에서 직접 하고, 구매 후 ‘구매 완료’를 누르면 식재료는 <b>냉장고 재고</b>로, 영양제는 <b>보유·복용 관리</b>로 넘어갑니다.</div>
+      ${affiliateSection()}
       ${supplementSection(s)}
       <div class="grid two">
         <div class="card">
