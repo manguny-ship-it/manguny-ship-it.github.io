@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>냉장고 헬스케어</title>
+<title>냉장고헬스케어-메디콕</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1f7a5a">
 <style>
@@ -23,17 +23,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--green); color: #fff;
   display: flex; align-items: center; justify-content: space-between; padding-block: 10px; gap: 16px;
   padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand .logo { font-size: 21px; line-height: 1; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
-.brand-title { font-weight: 700; font-size: 17px; white-space: nowrap; }
-.brand-sub { font-size: 11.5px; font-weight: 500; color: #c6e8da; white-space: nowrap; letter-spacing: .1px; }
+.brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; }
 .tabs button { background: transparent; border: 0; color: #dff3ea; padding: 8px 12px; border-radius: 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
 .tabs button.active { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
 .tabs button:hover { background: rgba(255,255,255,.12); }
 
-main { max-width: 1040px; margin: 0 auto; padding-block: 20px 28px;
+main { max-width: 1040px; margin: 0 auto; padding-block: 20px 100px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .card, .grid > * { min-width: 0; }
 h1 { font-size: 22px; margin: 4px 0 16px; }
@@ -114,19 +110,6 @@ td input { padding: 4px 6px; }
 .chip.missing { background: var(--red-soft); border-color: transparent; color: var(--red); }
 
 .group-title { font-weight: 700; margin: 14px 0 6px; display: flex; align-items: center; gap: 8px; }
-
-/* 가족 구성원 · 가족 공동 식단 */
-.member-bar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
-.member { flex: 0 0 auto; min-width: 132px; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
-.member:hover { border-color: #bcd2c8; }
-.member.active { border-color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
-.member b { font-size: 14px; }
-.toggle { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: #fff; }
-.toggle.on { border-color: var(--green); background: var(--green-soft); }
-.toggle input { width: auto; margin-top: 3px; }
-.toggle.disabled { opacity: .65; cursor: default; }
-.plan-table th, .plan-table td { font-size: 13px; padding: 6px 6px; }
-.member-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--green-soft); color: var(--green); margin-left: 4px; vertical-align: 1px; }
 .list-item { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .list-item:last-child { border-bottom: 0; }
 .option { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); margin: 4px 0; font-size: 14px; }
@@ -135,65 +118,9 @@ td input { padding: 4px 6px; }
 .empty { text-align: center; color: var(--muted); padding: 24px 0; }
 .notice { background: var(--blue-soft); color: #1d4f85; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
 
-/* 홈 시작(히어로) 카드 */
-.hero { background: linear-gradient(135deg, #1f7a5a 0%, #2b9872 100%); color: #fff; padding: 22px; }
-.hero .hero-kicker { display: inline-block; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.18); padding: 3px 10px; border-radius: 999px; margin: 0 0 10px; }
-.hero .hero-line { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.42; }
-.hero .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 16px 0 18px; padding: 0; }
-.hero .steps li { background: rgba(255,255,255,.13); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hero .steps .num { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--green); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
-.hero .steps b { font-size: 14px; line-height: 1.3; }
-.hero .steps .small { font-size: 11.5px; line-height: 1.35; color: #d5efe4; }
-.hero .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero .btn.lg { padding: 12px 18px; font-size: 15px; font-weight: 600; border-radius: 12px; }
-.hero .btn.primary { background: #fff; color: var(--green); border-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.16); }
-.hero .btn.primary:hover { background: #eef7f2; }
-.hero .btn:not(.primary) { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.6); }
-.hero .btn:not(.primary):hover { background: rgba(255,255,255,.22); }
-.hero .hero-note { margin: 10px 0 0; font-size: 12px; color: #d5efe4; }
-.hero .hero-note a { color: #fff; }
-.hero.compact { padding: 18px 20px; }
-.hero.compact .hero-line { font-size: 17px; }
-.hero.compact .steps { margin: 12px 0 14px; }
-.hero.compact .steps .small { display: none; }
-@media (max-width: 560px) {
-  .hero { padding: 16px; }
-  .hero .hero-line { font-size: 17px; }
-  .hero .steps { gap: 7px; margin: 13px 0 15px; }
-  .hero .steps li { padding: 9px 8px; }
-  .hero .steps b { font-size: 12.5px; }
-  .hero .steps .small { display: none; }
-  .hero .btn.lg { flex: 1 1 auto; justify-content: center; padding: 11px 12px; font-size: 14px; }
-}
-
-/* 구성원별 맞춤 건강보조식품 */
-.supp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
-.supp-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fafcfb; min-width: 0; }
-.supp-card h3 { margin: 0; font-size: 16px; }
-.supp-item { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
-.supp-item:first-of-type { border-top: 0; padding-top: 0; margin-top: 6px; }
-.supp-item .basis { font-size: 13px; color: #2c4a41; }
-.supp-item .dose { font-size: 12px; color: var(--muted); }
-.supp-why { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-/* 쿠팡 파트너스 추천 상품 · 대가성 문구 */
-.disclosure { background: #fff8e6; border: 1px solid #eed9a6; color: #7a5310; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; margin: 0 0 12px; }
-.disclosure b { font-weight: 700; }
-.aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
-.aff-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fafcfb; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.aff-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
-.aff-card .price { font-weight: 700; font-size: 17px; color: var(--green); }
-.aff-card .btn { justify-content: center; margin-top: auto; }
-
 .modal { position: fixed; inset: 0; background: rgba(15,25,20,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
 .modal-box { background: #fff; border-radius: var(--radius); padding: 20px; width: min(560px, 100%); max-height: 88vh; overflow: auto; }
 .hidden { display: none !important; }
-/* 검은망고 등록 배지 — 공식 'FEATURED ON' 배지(라이트) */
-.app-foot { max-width: 1040px; margin: 0 auto; display: flex; justify-content: center;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 26px; }
-.app-foot a:hover { box-shadow: 0 10px 24px rgba(15,23,42,.16) !important; }
-@media (max-width: 760px) { .app-foot { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
-
 .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #1c2421; color: #fff; padding: 10px 18px; border-radius: 12px; z-index: 60; max-width: 90vw; font-size: 14px; }
 .toast.error { background: var(--red); }
 
@@ -203,43 +130,38 @@ td input { padding: 4px 6px; }
     padding: 6px max(4px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); }
   .tabs button { flex-direction: column; gap: 0; color: var(--muted); font-size: 11px; padding: 4px 6px; }
   .tabs button.active { background: var(--green-soft); color: var(--green); }
-  main { padding-block: 14px 20px; }
+  main { padding-block: 14px 100px; }
 }
 
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2px 8px; margin-bottom: 8px; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.check input { width: 20px; height: 20px; flex: none; margin: 0; }
+details.card > summary { cursor: pointer; font-size: 17px; padding: 6px 0; }
+
+.who { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.who .btn { min-height: 40px; }
+.who .btn.on { background: var(--green); color: #fff; border-color: var(--green); }
+.steps { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.steps li { display: flex; gap: 10px; align-items: center; background: #fafbfa; border-radius: 12px; padding: 10px 12px; }
+.steps i { font-style: normal; font-weight: 700; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
+.steps li.done i { background: var(--green); color: #fff; }
 </style>
 </head>
 <body>
 <header class="topbar">
-    <div class="brand">
-      <span class="logo">🥬</span>
-      <span class="brand-text">
-        <span class="brand-title">냉장고 헬스케어</span>
-        <span class="brand-sub">내 몸에 맞는 식단·영양제 장바구니</span>
-      </span>
-    </div>
+    <div class="brand"><span class="logo">🥬</span> 냉장고헬스케어-메디콕</div>
     <nav class="tabs" id="tabs">
       <button data-tab="home">🏠<span>홈</span></button>
       <button data-tab="health">🩺<span>건강검진</span></button>
       <button data-tab="fridge">🧊<span>냉장고</span></button>
       <button data-tab="recipes">🍳<span>레시피</span></button>
       <button data-tab="shop">🛒<span>쇼핑</span></button>
+      <button data-tab="medicok">💊<span>메디콕</span></button>
       <button data-tab="setup">⚙️<span>설정</span></button>
     </nav>
   </header>
 
   <main id="view"></main>
-
-  <footer class="app-foot">
-    <!-- 검은망고 공식 배지 코드(라이트) · 검은망고 > 마이페이지 > 배지 스타일에서 발급되는 그대로 -->
-    <a href="https://www.mangomarket.ai.kr/service/manguny?ref=manguny" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:11px;padding:11px 15px;border-radius:13px;background:#FFFFFF;border:1px solid #E3E8F0;box-shadow:0 6px 18px rgba(15,23,42,.10);text-decoration:none;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',sans-serif" aria-label="검은망고에 등록된 냉장고 헬스케어 서비스 페이지 열기">
-      <img src="https://www.mangomarket.ai.kr/assets/img/bm/logo-mark-320.png?v=88" alt="" width="32" height="32" style="display:block;border-radius:9px">
-      <span style="display:flex;flex-direction:column;line-height:1.25">
-        <span style="font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#2563EB">FEATURED ON</span>
-        <span style="font-size:14px;font-weight:800;color:#0B1120;letter-spacing:-.02em">검은망고</span>
-      </span>
-      <span style="margin-left:2px;padding-left:11px;border-left:1px solid #E8EDF5;font-size:11.5px;font-weight:700;color:#64748B;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">냉장고 헬스케어</span>
-    </a>
-  </footer>
 
   <div id="modal" class="modal hidden"><div class="modal-box" id="modal-box"></div></div>
   <div id="toast" class="toast hidden"></div>
@@ -247,100 +169,47 @@ td input { padding: 4px 6px; }
 // 저장소
 // - PC(로컬 서버) 실행: 브라우저 localStorage
 // - Claude 앱(아티팩트) 실행: 내 계정 전용 비공개 저장소(db, data/users/<내 id>/) — 폰·PC 어디서 열어도 같은 데이터
-// 사용할 수 있는 Claude 모델 (Claude API 모델 ID)
-// 최신 세대가 기본값이고, 이전 세대(4.5)도 필요할 때 고를 수 있게 함께 둡니다.
-const MODELS = [
-  ['claude-opus-5-5', 'Claude Opus 5.5 (권장, 가장 정확)'],
-  ['claude-sonnet-5-5', 'Claude Sonnet 5.5 (빠르고 저렴)'],
-  ['claude-haiku-5-5', 'Claude Haiku 5.5 (가장 저렴)'],
-  ['claude-opus-4-5', 'Claude Opus 4.5 (이전 세대)'],
-  ['claude-sonnet-4-5', 'Claude Sonnet 4.5 (이전 세대)'],
-  ['claude-haiku-4-5', 'Claude Haiku 4.5 (이전 세대)'],
-];
-const MODEL_IDS = MODELS.map(([id]) => id);
-const DEFAULT_MODEL = MODEL_IDS[0];
-// 날짜형 스냅샷·예전 별칭·오타가 저장돼 있어도 요청에는 유효한 모델 ID만 나가도록 교정
-const MODEL_FIX = {
-  'claude-opus-4-5-20251101': 'claude-opus-4-5',
-  'claude-sonnet-4-5-20250929': 'claude-sonnet-4-5',
-  'claude-haiku-4-5-20251001': 'claude-haiku-4-5',
-  'claude-3-5-sonnet-latest': 'claude-sonnet-5-5',
-  'claude-3-5-haiku-latest': 'claude-haiku-5-5',
-  'claude-3-opus-latest': 'claude-opus-5-5',
-};
-const fixModel = (m) => {
-  const id = String(m || '').trim();
-  if (MODEL_IDS.includes(id)) return id;
-  if (MODEL_FIX[id]) return MODEL_FIX[id];
-  if (/opus/i.test(id)) return 'claude-opus-5-5';
-  if (/sonnet/i.test(id)) return 'claude-sonnet-5-5';
-  if (/haiku/i.test(id)) return 'claude-haiku-5-5';
-  return DEFAULT_MODEL;
-};
-
 const Store = (() => {
-  const KEY = 'fridgehealth.v1';
-  const META_KEYS = ['id', 'name', 'relation'];
-  const healthOnly = (h) => Object.fromEntries(Object.entries(h || {}).filter(([k]) => !META_KEYS.includes(k)));
+  const KEY = 'fridgehealth-medicok.v1', OLD_KEY = 'fridgehealth.v1'; // 이전 버전 데이터는 처음 한 번 읽기만 한다
   const defaults = () => ({
-    settings: { apiKey: '', model: DEFAULT_MODEL, leadDays: 1, household: 1 },
-    health: null,          // 예전 단일 건강검진 입력값 — 지금은 선택된 프로필의 복사본(하위 호환)
-    profiles: [],          // 가족 구성원 [{id, name, relation, sex, age, ...검진 수치}]
-    activeProfileId: null, // 건강검진·레시피·섭취 기록의 기준 구성원
+    settings: { apiKey: '', model: 'claude-opus-5-5', leadDays: 1, household: 1 },
+    profiles: [],          // 가족 구성원 [{id, name, relation, health, safety}]
+    activeProfileId: null, // 지금 보고 있는 구성원
+    supps: [],             // 먹고 있는 영양제 (사용자가 직접 입력)
     inventory: [],         // 냉장고 재고
     consumption: [],       // 소비 기록 {key, amount, unit, ts}
     meals: [],             // 섭취 기록 {ts, title, nutrition}
     recipes: [],           // 마지막으로 생성된 레시피
-    shopping: [],          // 쇼핑 목록 (식재료 + 영양제)
+    shopping: [],          // 쇼핑 목록
     purchases: [],         // 구매 내역
-    supplements: [],       // 보유 영양제 {key, name, packs, servings, perDay, dose, forProfiles}
-    suppIntake: [],        // 영양제 복용 기록 {ts, key, name, servings, profileIds}
   });
-
-  // 파생 값: 가구원 수 = 구성원 수, state.health = 선택된 구성원 수치(하위 호환)
-  function syncDerived(s) {
-    s.settings.household = Math.max(1, s.profiles.length);
-    const act = s.profiles.find((p) => p.id === s.activeProfileId) || s.profiles[0] || null;
-    s.health = act ? healthOnly(act) : null;
-  }
-
-  // 건강검진 단일 객체(state.health) → 가족 프로필 배열(state.profiles) 마이그레이션
-  function migrateProfiles(s, obj) {
-    const raw = Array.isArray(s.profiles) ? s.profiles : [];
-    s.profiles = raw.filter((p) => p && typeof p === 'object').map((p, i) => ({
-      ...p,
-      id: String(p.id || `p${i + 1}`),
-      name: String(p.name || (i ? `가족 ${i + 1}` : '나')).trim() || `가족 ${i + 1}`,
-      relation: String(p.relation || (i ? '가족' : '본인')),
-      sex: p.sex === 'F' ? 'F' : 'M',
-      activity: p.activity || 'light',
-    }));
-    if (!s.profiles.length) {
-      const h = (obj && obj.health && typeof obj.health === 'object' ? obj.health : null)
-        || (s.health && typeof s.health === 'object' ? s.health : {});
-      s.profiles.push({
-        id: 'p1', name: String(h.name || '나'), relation: String(h.relation || '본인'),
-        sex: h.sex === 'F' ? 'F' : 'M', activity: h.activity || 'light', ...healthOnly(h),
-      });
-    }
-    if (!s.profiles.some((p) => p.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
-    syncDerived(s);
-    return s;
-  }
 
   function normalize(obj) {
     const s = Object.assign(defaults(), obj || {});
     s.settings = Object.assign(defaults().settings, (obj && obj.settings) || {});
-    s.settings.model = fixModel(s.settings.model);
-    s.settings.leadDays = Math.max(0, +(s.settings.leadDays ?? 1) || 0);
-    if (!Array.isArray(s.supplements)) s.supplements = [];
-    if (!Array.isArray(s.suppIntake)) s.suppIntake = [];
-    if (!Array.isArray(s.shopping)) s.shopping = [];
-    return migrateProfiles(s, obj || {});
+    ["inventory", "consumption", "meals", "recipes", "shopping", "purchases", "supps"].forEach((k) => { if (!Array.isArray(s[k])) s[k] = []; });
+    // 옛 데이터(한 사람용)는 첫 번째 구성원으로 옮긴다
+    const legacy = { health: s.health || null, safety: s.safety || null };
+    delete s.health; delete s.safety;
+    const seen = new Set();
+    s.profiles = (Array.isArray(s.profiles) ? s.profiles : []).filter((p) => p && typeof p === "object").map((p, i) => {
+      let { id, name, relation, health, safety, sample, ...rest } = p;
+      if (health === undefined && rest.age != null) health = rest; // 지난 공개 버전의 형식
+      id = String(id || `p${i}`);
+      while (seen.has(id)) id += "x";
+      seen.add(id);
+      return { id, name: String(name || `가족 ${i + 1}`), relation: String(relation || "가족"), health: health || null, safety: safety || null, ...(sample ? { sample: true } : {}) };
+    });
+    if (!s.profiles.length) s.profiles = [{ id: "me", name: "나", relation: "본인", ...legacy }];
+    if (!s.profiles.some((p) => p.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
+    // state.health / state.safety 는 지금 선택한 구성원의 값을 가리킨다
+    const cur = () => s.profiles.find((p) => p.id === s.activeProfileId) || s.profiles[0];
+    ["health", "safety"].forEach((k) => Object.defineProperty(s, k, { get: () => cur()[k], set: (v) => { cur()[k] = v; }, enumerable: false, configurable: true }));
+    return s;
   }
 
   function loadLocal() {
-    try { return normalize(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return defaults(); }
+    try { return normalize(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || '{}')); } catch { return normalize(); }
   }
 
   let state = loadLocal();
@@ -353,7 +222,6 @@ const Store = (() => {
     state.consumption = cut(state.consumption, 600);
     state.meals = cut(state.meals, 300);
     state.purchases = cut(state.purchases, 300);
-    state.suppIntake = cut(state.suppIntake, 600);
   }
 
   async function flushRemote() {
@@ -375,7 +243,6 @@ const Store = (() => {
 
   function save() {
     prune();
-    syncDerived(state);
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 저장소 차단 시 무시 */ }
     if (remote) { clearTimeout(timer); timer = setTimeout(flushRemote, 600); }
   }
@@ -392,7 +259,7 @@ const Store = (() => {
       try { state = normalize(JSON.parse(snap.data().json)); } catch { /* 손상 시 로컬 유지 */ }
     }
     remote = ref;
-    if (!snap.exists && (state.inventory.length || state.health)) flushRemote();
+    if (!snap.exists && (state.inventory.length || state.profiles.length > 1 || state.health || state.safety)) flushRemote();
     return true;
   }
 
@@ -400,7 +267,7 @@ const Store = (() => {
     get: () => state,
     save,
     update(fn) { fn(state); save(); },
-    reset() { state = normalize({}); save(); },
+    reset() { state = normalize(); save(); },
     replace(obj) { state = normalize(obj); save(); },
     attachRemote,
     isRemote: () => !!remote,
@@ -416,7 +283,135 @@ const CATEGORIES = ['채소', '과일', '육류', '해산물', '달걀·유제�
 const UNITS = ['g', 'kg', 'ml', 'L', '개', '봉', '팩', '병', '단', '모', '줌'];
 
 ;
-// 건강검진 수치 → 건강 상태 판정 + 하루 영양 목표 계산
+// 알레르기·복용약 안전 규칙
+// - 알레르기: 추천 식품·레시피에서 무조건 제외 (놓치는 것보다 과하게 거르는 쪽)
+// - 복용약: 음식 상호작용이 널리 알려진 것만 보수적으로 반영. 약을 끊거나 바꾸라는 안내는 하지 않는다.
+const Safety = (() => {
+  // re: 이름·조리법 어디에 있어도 걸리는 말 / exact: 재료 이름이 정확히 이 말일 때만 (짧아서 다른 단어에 섞이는 것)
+  const ALLERGENS = {
+    egg: { label: '달걀(난류)', re: /달걀|계란|메추리알|마요네즈|에그|지단|머랭|오믈렛|카스텔라|수란/, exact: /^(란|알)$/ },
+    milk: { label: '우유·유제품', re: /우유|유제품|치즈|버터|요거트|요구르트|크림|연유|분유|유청|밀크|라떼/ },
+    soy: { label: '콩(대두)', re: /콩|두부|두유|된장|간장|고추장|쌈장|청국장|낫토|유부|춘장|비지|미소|대두|템페/, strip: /땅콩|강낭콩|완두콩|렌틸콩|병아리콩|커피콩/g },
+    wheat: { label: '밀', re: /밀가루|통밀|호밀|국수|소면|칼국수|수제비|파스타|스파게티|라면|우동|빵|부침가루|튀김가루|만두|어묵|시리얼|또띠아|토르티야|밀떡|쿠스쿠스|간장|고추장|된장|쌈장|춘장|중화면|짜장|짬뽕|돈까스|돈가스|크래커|과자/, exact: /^(밀|면)$/ },
+    buckwheat: { label: '메밀', re: /메밀|소바|냉면|막국수/ },
+    peanut: { label: '땅콩', re: /땅콩|피넛/ },
+    nuts: { label: '견과류(호두·잣 등)', re: /견과|호두|아몬드|캐슈|피스타치오|피칸|헤이즐넛|마카다미아|잣가루|잣죽/, exact: /^잣$/ },
+    crustacean: { label: '새우·게', re: /새우|쉬림프|크릴|꽃게|대게|홍게|게살|게장|크랩|맛살|랍스터|가재|해물|해산물|김치|깍두기|겉절이/, exact: /^게$/ },
+    shellfish: { label: '조개·굴·전복', re: /조개|생굴|굴소스|굴전|석화|전복|홍합|바지락|가리비|꼬막|모시|해물|해산물/, exact: /^굴$/ },
+    squid: { label: '오징어', re: /오징어|한치|꼴뚜기|주꾸미|낙지|문어|해물|해산물|진미채/ },
+    fish: { label: '생선(고등어 등)', re: /생선|고등어|연어|참치|멸치|액젓|명태|동태|북어|황태|코다리|갈치|삼치|가자미|굴비|참조기|꽁치|가다랑어|가쓰오|장어|어묵|맛살|해물|해산물/, exact: /^(대구|조기|도미|광어|우럭)$/ },
+    pork: { label: '돼지고기', re: /돼지|삼겹|목살|앞다리|뒷다리|항정|베이컨|햄|소시지|스팸|족발|돈까스|돈가스|만두|육류|갈비|가공육/ },
+    beef: { label: '쇠고기', re: /소고기|쇠고기|한우|차돌|불고기|사골|양지|우둔|채끝|등심|안심|육우|비프|갈비|곰탕|설렁탕|육류/ },
+    chicken: { label: '닭고기', re: /닭|치킨|삼계|육류/ },
+    peach: { label: '복숭아', re: /복숭아|천도|황도|백도/ },
+    tomato: { label: '토마토', re: /토마토|케첩|케찹|살사|마리나라|파스타소스/ },
+    sesame: { label: '참깨·들깨', re: /참깨|참기름|들깨|들기름|깨소금|통깨/, exact: /^깨$/ },
+    sulfite: { label: '아황산류', re: /와인|건포도|건과일|건살구|말린 과일/ },
+  };
+
+  // name: 자유 입력한 약 이름에서 알아보는 말 / ban: 레시피에서 빼는 재료 / block: '챙기면 좋은 식품'에 올리지 않는 것
+  const GRAPEFRUIT = /자몽/;
+  const MEDS = {
+    bp: {
+      label: '혈압약', name: /사르탄|프릴|암로디핀|노바스크|스피로노락톤|알닥톤/, ban: GRAPEFRUIT,
+      title: '혈압약 복용 중', detail: '약에 따라 칼륨 수치가 올라갈 수 있어 칼륨이 많은 식품을 일부러 늘리도록 권하지 않습니다. 저염소금(칼륨 대체염)과 자몽은 약사와 확인하기 전까지 피하세요.',
+      avoid: ['저염소금(칼륨 대체염)', '자몽'], block: ['바나나', '감자', '토마토', '시금치'],
+    },
+    statin: {
+      label: '콜레스테롤약', name: /스타틴|리피토|크레스토/, ban: GRAPEFRUIT,
+      title: '콜레스테롤약 복용 중', detail: '자몽은 일부 약의 작용을 바꿀 수 있어 레시피에서 뺍니다.', avoid: ['자몽'], block: [],
+    },
+    dm: {
+      label: '혈당약·인슐린', name: /인슐린|메트포르민|글리메피리드|글리클라지드|자누비아|자디앙|포시가|다이아벡스|아마릴/,
+      title: '혈당약·인슐린 사용 중', detail: '끼니를 거르거나 탄수화물을 갑자기 줄이면 저혈당이 올 수 있어, 열량과 탄수화물 목표를 크게 낮추지 않았습니다. 식사량을 바꾸기 전에 의료진과 상의하세요.',
+      avoid: ['공복 음주'], block: [],
+    },
+    warfarin: {
+      label: '와파린(혈액 응고 억제제)', name: /와파린|쿠마딘/, ban: /자몽|청국장|낫토/,
+      title: '와파린 복용 중', detail: '비타민 K가 많은 녹색 채소는 갑자기 늘리거나 줄이지 말고 평소 먹던 양을 일정하게 유지하세요. 청국장·낫토는 레시피에서 뺍니다.',
+      avoid: ['청국장', '낫토', '자몽', '술'], block: ['채소', '시금치', '브로콜리', '양배추', '해조류', '콩'],
+    },
+    thyroid: {
+      label: '갑상선호르몬제', name: /씬지로이드|신지로이드|신지록신|레보티록신/,
+      title: '갑상선호르몬제 복용 중', detail: '콩·유제품·커피는 약 흡수를 줄일 수 있으니 약 먹는 시간과 간격을 두세요. 간격은 약사에게 확인하세요.', avoid: [], block: [],
+    },
+    chelate: {
+      label: '골다공증약·항생제', name: /알렌드로네이트|포사맥스|리세드로네이트|악토넬|독시사이클린|시프로플록사신|레보플록사신|항생제/,
+      title: '골다공증약·항생제 복용 중', detail: '유제품은 일부 약의 흡수를 줄일 수 있으니 약 먹는 시간과 간격을 두세요. 간격은 약사에게 확인하세요.', avoid: [], block: [],
+    },
+    immuno: {
+      label: '면역억제제', name: /타크로리무스|프로그랍|사이클로스포린|산디문/, ban: /자몽|육회|생선회|회덮밥|날달걀|생굴/,
+      title: '면역억제제 복용 중', detail: '자몽과 익히지 않은 음식(회·육회·날달걀·생굴)은 레시피에서 뺍니다.', avoid: ['자몽', '회', '육회', '날달걀', '생굴'], block: [],
+    },
+    lithium: {
+      label: '리튬', name: /리튬/,
+      title: '리튬 복용 중', detail: '염분이나 물 섭취를 갑자기 바꾸면 약 농도가 달라질 수 있어 나트륨 목표를 일반 기준으로 두었습니다. 반드시 의료진과 상의하세요.', avoid: [], block: ['물'],
+    },
+    maoi: {
+      label: 'MAO 억제제(일부 우울증·파킨슨약)', name: /셀레길린|라사길린|모클로베미드|아질렉트/, ban: /청국장|낫토|젓갈|새우젓|액젓|블루치즈|숙성 ?치즈|파마산|체다|살라미|페퍼로니|육포/,
+      title: 'MAO 억제제 복용 중', detail: '오래 숙성·발효한 식품(숙성 치즈, 젓갈, 청국장 등)은 혈압을 급히 올릴 수 있어 레시피에서 뺍니다.', avoid: ['숙성 치즈', '젓갈', '청국장', '육포'], block: [],
+    },
+  };
+
+  const words = (t) => String(t || '').split(/[,，、\n/·]+/).map((x) => x.trim()).filter(Boolean);
+  const squash = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+
+  function profile(safety) {
+    const s = safety || {};
+    const allergens = (s.allergies || []).filter((k) => ALLERGENS[k]).map((k) => ALLERGENS[k]);
+    words(s.allergyText).forEach((w) => allergens.push({ label: w, custom: w }));
+    const meds = new Set((s.meds || []).filter((k) => MEDS[k]));
+    Object.entries(MEDS).forEach(([k, m]) => { if (m.name.test(s.medText || '')) meds.add(k); });
+
+    // names: 재료 이름들, text: 제목·조리법처럼 긴 글
+    const allergyHits = (names, text = '') => {
+      const list = names.map(squash);
+      const all = [...list, text].join(' | ');
+      return allergens.filter((a) => {
+        if (a.custom) return a.custom.length > 1 ? all.replace(/\s/g, '').includes(a.custom.replace(/\s/g, '')) : list.includes(a.custom);
+        return a.re.test(a.strip ? all.replace(a.strip, '') : all) || (a.exact && list.some((x) => a.exact.test(x)));
+      }).map((a) => a.label);
+    };
+    const medHits = (names, text = '') => {
+      const all = [...names, text].join(' | ');
+      return [...meds].filter((k) => MEDS[k].ban && MEDS[k].ban.test(all)).map((k) => MEDS[k].label);
+    };
+    const checkRecipe = (r) => {
+      const names = (r.ingredients || []).map((i) => i.name);
+      const text = [r.title, r.summary, ...(r.steps || [])].join(' | ');
+      return { allergy: allergyHits(names, text), med: medHits(names, text) };
+    };
+    const notes = [...meds].map((k) => MEDS[k]);
+
+    const promptLines = [];
+    if (allergens.length) promptLines.push(`알레르기(절대 금지): ${allergens.map((a) => a.label).join(', ')}. 이 재료와 이를 원료로 쓴 양념·소스·가공식품(예: 대두·밀이 든 간장·고추장, 새우젓이 든 김치)을 어떤 양으로도 쓰지 마세요. 대체 재료를 쓰고, 금지 재료의 이름은 본문에 적지 마세요.`);
+    notes.forEach((m) => promptLines.push(`${m.label}: ${m.detail}`));
+    if (words(s.medText).length) promptLines.push(`기타 복용약(사용자 입력): ${words(s.medText).join(', ')}. 음식 상호작용이 알려진 재료는 쓰지 마세요. 약에 대한 조언이나 복용 변경은 쓰지 마세요.`);
+
+    return {
+      confirmed: !!s.confirmed, allergens: allergens.map((a) => a.label), meds, notes, unknownMeds: words(s.medText),
+      has: (k) => meds.has(k), allergyHits, medHits, checkRecipe,
+      prompt: promptLines.length ? `안전 조건(다른 모든 조건보다 우선):\n${promptLines.map((l) => `- ${l}`).join('\n')}` : '',
+    };
+  }
+
+  const current = () => profile(Store.get().safety);
+  // 여러 사람의 조건을 합친다. 한 명이라도 확인 전이면 미확인으로 본다
+  const combine = (list) => {
+    const l = list.map((x) => x || {});
+    return profile({
+      allergies: [...new Set(l.flatMap((x) => x.allergies || []))], meds: [...new Set(l.flatMap((x) => x.meds || []))],
+      allergyText: [...new Set(l.flatMap((x) => words(x.allergyText)))].join(","), medText: [...new Set(l.flatMap((x) => words(x.medText)))].join(","),
+      confirmed: l.length > 0 && l.every((x) => x.confirmed),
+    });
+  };
+  const all = () => combine(Store.get().profiles.map((p) => p.safety));
+  const table = () => combine(Family.eaters().map((p) => p.safety)); // 이번 식사를 먹는 사람들
+  return { ALLERGENS, MEDS, profile, current, combine, all, table };
+})();
+
+;
+// 건강검진 수치 → 식단 관리 포인트 + 하루 영양 목표 계산
 // 기준: 한국인 영양소 섭취기준(KDRIs 2020), 대한고혈압·당뇨병·지질동맥경화학회 진료지침의 일반 기준.
 // ※ 의학적 진단이 아니며, 질환이 있다면 의료진의 처방을 우선하세요.
 const Nutrition = (() => {
@@ -433,10 +428,10 @@ const Nutrition = (() => {
     ['dbp', '이완기 혈압', 'mmHg', '혈압·혈당'],
     ['fbg', '공복혈당', 'mg/dL', '혈압·혈당'],
     ['hba1c', '당화혈색소(HbA1c)', '%', '혈압·혈당'],
-    ['tc', '총콜레스테롤', 'mg/dL', '이상지질'],
-    ['ldl', 'LDL 콜레스테롤', 'mg/dL', '이상지질'],
-    ['hdl', 'HDL 콜레스테롤', 'mg/dL', '이상지질'],
-    ['tg', '중성지방', 'mg/dL', '이상지질'],
+    ['tc', '총콜레스테롤', 'mg/dL', '콜레스테롤·중성지방'],
+    ['ldl', 'LDL 콜레스테롤', 'mg/dL', '콜레스테롤·중성지방'],
+    ['hdl', 'HDL 콜레스테롤', 'mg/dL', '콜레스테롤·중성지방'],
+    ['tg', '중성지방', 'mg/dL', '콜레스테롤·중성지방'],
     ['ast', 'AST(SGOT)', 'U/L', '간·신장'],
     ['alt', 'ALT(SGPT)', 'U/L', '간·신장'],
     ['ggt', '감마지티피(γ-GTP)', 'U/L', '간·신장'],
@@ -455,34 +450,57 @@ const Nutrition = (() => {
     return 142 * Math.min(scr / k, 1) ** a * Math.max(scr / k, 1) ** -1.2 * 0.9938 ** age * (male ? 1 : 1.012);
   }
 
-  function analyze(h) {
+  const isMinor = (h) => { const x = n(h?.age); return x != null && x < 19; };
+
+  function analyze(h, safety = Store.get().safety) {
     if (!h) return null;
     const w = n(h.weight), ht = n(h.height), age = n(h.age), male = h.sex === 'M';
-    if (!w || !ht || !age) return null;
+    if (!w || !ht || !age || age < 19) return null; // 성장기에는 성인 기준을 적용하지 않음
 
+    const S = Safety.profile(safety);
     const flags = [];
-    const recommend = new Set(), avoid = new Set();
-    const add = (level, title, detail, rec = [], av = []) => {
+    const recommend = new Set(), avoid = new Set(), blocked = new Set();
+    // block: 이 상태에서는 다른 상태가 권하더라도 '많이 드세요'에 올리면 안 되는 식품
+    const add = (level, title, detail, rec = [], av = [], block = []) => {
+      // 수치가 많이 벗어난 항목은 병명을 말하는 대신 상담을 안내한다
+      if (level === 'danger' && !detail.includes('의료진')) detail += ' 이 수치는 의료진과 상담해 확인하세요.';
       flags.push({ level, title, detail });
-      rec.forEach((r) => recommend.add(r)); av.forEach((a) => avoid.add(a));
+      rec.forEach((r) => recommend.add(r)); av.forEach((a) => avoid.add(a)); block.forEach((b) => blocked.add(b));
     };
+
+    // 신장 기능은 다른 모든 식이 조언보다 우선하므로 가장 먼저 판정
+    let egfr = n(h.egfr);
+    const scr = n(h.creatinine);
+    if (!egfr && scr) egfr = Math.round(egfrFromCreatinine(scr, age, male));
+    const ckd = !!egfr && egfr < 60;
+    if (ckd) add('danger', `신장 지표 확인 필요 (eGFR ${egfr})`, '단백질·칼륨·인·나트륨은 개인별 조절이 필요할 수 있어 조심스러운 기준으로 계산했습니다. 식단을 바꾸기 전에 반드시 의료진과 상의하세요.',
+      ['흰쌀밥', '양배추', '오이', '사과'],
+      ['바나나', '감자', '토마토', '시금치', '현미·잡곡', '콩류', '견과류', '유제품', '가공식품'],
+      ['채소', '과일', '저지방 우유', '우유', '두부', '콩', '닭가슴살', '육류', '기름기 적은 소고기', '달걀', '생선', '등푸른 생선', '고등어', '연어', '현미', '잡곡', '귀리', '해조류', '버섯', '브로콜리', '파프리카', '물']);
+
+    // 복용약에 따른 음식 주의 (병명은 추정하지 않음)
+    S.notes.forEach((m) => add('warn', m.title, m.detail, [], m.avoid, m.block));
+    if (S.unknownMeds.length) add('warn', `직접 입력한 약: ${S.unknownMeds.join(', ')}`, '이 앱은 모든 약을 확인하지 못합니다. 음식과 함께 먹어도 되는지 약사에게 확인하세요.');
+    const kCaution = ckd || S.has('bp');
+    const dmMed = S.has('dm'), lithium = S.has('lithium');
 
     // 체격
     const bmi = w / (ht / 100) ** 2;
     const bmr = 10 * w + 6.25 * ht - 5 * age + (male ? 5 : -161); // Mifflin-St Jeor
     const tdee = bmr * (ACTIVITY[h.activity] || ACTIVITY.light).f;
-    let kcal = tdee, bmiClass = '정상';
-    if (bmi >= 30) { bmiClass = '2단계 비만 이상'; kcal = tdee - 500; }
-    else if (bmi >= 25) { bmiClass = '비만'; kcal = tdee - 500; }
-    else if (bmi >= 23) { bmiClass = '비만 전단계'; kcal = tdee - 250; }
-    else if (bmi < 18.5) { bmiClass = '저체중'; kcal = tdee + 300; }
+    let kcal = tdee, bmiClass = '표준 범위';
+    if (bmi >= 30) { bmiClass = '표준보다 많이 높음'; kcal = tdee - 500; }
+    else if (bmi >= 25) { bmiClass = '표준보다 높음'; kcal = tdee - 500; }
+    else if (bmi >= 23) { bmiClass = '표준보다 조금 높음'; kcal = tdee - 250; }
+    else if (bmi < 18.5) { bmiClass = '표준보다 낮음'; kcal = tdee + 300; }
+    if (dmMed && kcal < tdee) kcal = tdee; // 저혈당 위험: 앱이 임의로 열량을 낮추지 않음
     kcal = Math.max(kcal, male ? 1500 : 1200);
-    if (bmi >= 25) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, '하루 약 500kcal 감량 식단을 권장합니다. 단백질은 충분히, 정제 탄수화물과 튀김은 줄이세요.', ['채소', '두부', '닭가슴살', '해조류'], ['튀김', '단 음료', '흰빵']);
-    else if (bmi >= 23) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, '가벼운 열량 조절(-250kcal)을 권장합니다.', ['채소', '잡곡'], ['야식', '단 간식']);
-    else if (bmi < 18.5) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, '열량과 단백질을 늘리세요.', ['달걀', '견과류', '육류', '우유'], []);
+    if (bmi >= 25) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, ckd ? '신장 지표를 고려해 단백질을 늘리지 말고, 체중 관리 계획을 의료진과 상의하세요.' : dmMed ? '혈당약을 쓰고 있어 열량 목표를 낮추지 않았습니다. 체중 관리 계획은 의료진과 상의하세요.' : '하루 열량 목표를 약 500kcal 낮췄습니다. 단백질은 충분히, 정제 탄수화물과 튀김은 줄이세요.', ['채소', '두부', '닭가슴살', '해조류'], ['튀김', '단 음료', '흰빵']);
+    else if (bmi >= 23) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, dmMed ? '혈당약을 쓰고 있어 열량 목표를 낮추지 않았습니다. 체중 관리 계획은 의료진과 상의하세요.' : '하루 열량 목표를 약 250kcal 낮췄습니다.', ['채소', '잡곡'], ['야식', '단 간식']);
+    else if (bmi < 18.5) add('warn', `BMI ${bmi.toFixed(1)} (${bmiClass})`, ckd ? '하루 열량 목표를 높였습니다. 신장 지표를 고려해 단백질을 임의로 늘리지 말고 의료진과 상의하세요.' : '하루 열량 목표를 높였습니다. 열량과 단백질을 챙겨 드세요.', ['달걀', '견과류', '육류', '우유'], []);
 
     const waist = n(h.waist);
-    if (waist && waist >= (male ? 90 : 85)) add('warn', `복부비만 (허리 ${waist}cm)`, '내장지방 감소를 위해 당류·술을 줄이고 식이섬유를 늘리세요.', ['채소', '버섯', '잡곡'], ['당류', '술']);
+    if (waist && waist >= (male ? 90 : 85)) add('warn', `허리둘레 기준보다 큼 (${waist}cm)`, ckd ? '허리둘레 관리를 위해 당류와 술을 줄이세요.' : '허리둘레 관리를 위해 당류·술을 줄이고 식이섬유를 늘리세요.', ['채소', '버섯', '잡곡'], ['당류', '술']);
 
     let carbPct = 0.55, sodium = 2300, satFatPct = 0.08, cholesterol = 300;
     let fiber = male ? 30 : 20, sugarPct = 0.10, potassium = 3500;
@@ -493,69 +511,76 @@ const Nutrition = (() => {
     const sbp = n(h.sbp), dbp = n(h.dbp);
     if ((sbp && sbp >= 140) || (dbp && dbp >= 90)) {
       sodium = 1500;
-      add('danger', `고혈압 범위 (${sbp ?? '-'}/${dbp ?? '-'} mmHg)`, '나트륨을 하루 1,500mg 이하로 제한하고 칼륨이 풍부한 채소·과일(DASH 식단)을 늘리세요.', ['시금치', '바나나', '토마토', '감자', '저지방 우유'], ['젓갈', '라면', '김치찌개 국물', '가공육', '장아찌']);
+      add('danger', `혈압 높은 편 (${sbp ?? '-'}/${dbp ?? '-'} mmHg)`, lithium ? '염분 섭취량은 바꾸기 전에 의료진과 상의하세요.' : kCaution ? '나트륨을 하루 1,500mg 이하로 제한하세요. 칼륨이 많은 식품은 늘리지 마세요.' : '나트륨을 하루 1,500mg 이하로 제한하고 칼륨이 풍부한 채소·과일(DASH 식단)을 늘리세요.', ['시금치', '바나나', '토마토', '감자', '저지방 우유'], ['젓갈', '라면', '김치찌개 국물', '가공육', '장아찌']);
     } else if ((sbp && sbp >= 120) || (dbp && dbp >= 80)) {
       sodium = 2000;
-      add('warn', `주의 혈압 (${sbp ?? '-'}/${dbp ?? '-'} mmHg)`, '나트륨을 하루 2,000mg 이하로 줄이세요. 국물은 남기는 습관이 도움이 됩니다.', ['채소', '과일'], ['짠 국물', '가공육']);
+      add('warn', `혈압 조금 높은 편 (${sbp ?? '-'}/${dbp ?? '-'} mmHg)`, lithium ? '염분 섭취량은 바꾸기 전에 의료진과 상의하세요.' : '나트륨을 하루 2,000mg 이하로 줄이세요. 국물은 남기는 습관이 도움이 됩니다.', ['채소', '과일'], ['짠 국물', '가공육']);
     }
 
     // 혈당
     const fbg = n(h.fbg), a1c = n(h.hba1c);
     if ((fbg && fbg >= 126) || (a1c && a1c >= 6.5)) {
       carbPct = 0.45; sugarPct = 0.05; fiber += 5;
-      add('danger', `당뇨병 범위 (공복혈당 ${fbg ?? '-'}, HbA1c ${a1c ?? '-'})`, '탄수화물을 총열량의 45% 내외로, 단순당은 최소화하고 식이섬유·단백질과 함께 드세요.', ['현미', '귀리', '콩', '채소', '생선'], ['설탕', '흰쌀밥 과식', '과일주스', '떡']);
+      add('danger', `혈당 높은 편 (공복혈당 ${fbg ?? '-'}, HbA1c ${a1c ?? '-'})`, ckd ? '단순당은 최소화하고 탄수화물 양을 일정하게 드세요. 신장 지표를 고려해 단백질·잡곡은 의료진과 상의해 조절하세요.' : dmMed ? '단순당은 줄이되 끼니마다 탄수화물 양을 일정하게 드세요.' : '탄수화물을 총열량의 45% 내외로, 단순당은 최소화하고 식이섬유·단백질과 함께 드세요.', ['현미', '귀리', '콩', '채소', '생선'], ['설탕', '흰쌀밥 과식', '과일주스', '떡'], ['바나나', '감자', '과일']);
     } else if ((fbg && fbg >= 100) || (a1c && a1c >= 5.7)) {
       carbPct = 0.50; sugarPct = 0.07; fiber += 3;
-      add('warn', `공복혈당장애/당뇨 전단계 (공복혈당 ${fbg ?? '-'}, HbA1c ${a1c ?? '-'})`, '정제 탄수화물과 당류를 줄이고 잡곡으로 바꾸세요.', ['잡곡', '채소', '두부'], ['단 음료', '과자']);
+      add('warn', `혈당 조금 높은 편 (공복혈당 ${fbg ?? '-'}, HbA1c ${a1c ?? '-'})`, ckd ? '당류와 단 음료를 줄이고 밥 양을 일정하게 드세요. 잡곡으로 바꾸기 전에 의료진과 상의하세요.' : '정제 탄수화물과 당류를 줄이고 잡곡으로 바꾸세요.', ['잡곡', '채소', '두부'], ['단 음료', '과자'], ['흰쌀밥', '바나나', '감자']);
     }
 
     // 지질
     const tc = n(h.tc), ldl = n(h.ldl), hdl = n(h.hdl), tg = n(h.tg);
     if ((ldl && ldl >= 160) || (tc && tc >= 240)) {
       satFatPct = 0.07; cholesterol = 200; fiber += 5;
-      add('danger', `고콜레스테롤혈증 (LDL ${ldl ?? '-'}, 총 ${tc ?? '-'})`, '포화지방을 총열량의 7% 미만, 콜레스테롤 200mg 미만으로. 수용성 식이섬유(귀리·콩·해조류)를 늘리세요.', ['귀리', '등푸른 생선', '콩', '올리브유', '견과류'], ['삼겹살', '버터', '내장류', '가공육']);
+      add('danger', `콜레스테롤 높은 편 (LDL ${ldl ?? '-'}, 총 ${tc ?? '-'})`, '포화지방을 총열량의 7% 미만, 콜레스테롤 200mg 미만으로.' + (ckd ? '' : ' 수용성 식이섬유(귀리·콩·해조류)를 늘리세요.'), ['귀리', '등푸른 생선', '콩', '올리브유', '견과류'], ['삼겹살', '버터', '내장류', '가공육'], ['달걀', '육류']);
     } else if ((ldl && ldl >= 130) || (tc && tc >= 200)) {
       satFatPct = 0.07;
-      add('warn', `콜레스테롤 경계 (LDL ${ldl ?? '-'}, 총 ${tc ?? '-'})`, '포화지방(기름진 육류, 버터)을 줄이세요.', ['생선', '콩'], ['기름진 육류']);
+      add('warn', `콜레스테롤 조금 높은 편 (LDL ${ldl ?? '-'}, 총 ${tc ?? '-'})`, '포화지방(기름진 육류, 버터)을 줄이세요.', ['생선', '콩'], ['기름진 육류']);
     }
     if (tg && tg >= 200) {
       carbPct = Math.min(carbPct, 0.50); sugarPct = Math.min(sugarPct, 0.05);
-      add('danger', `고중성지방혈증 (${tg} mg/dL)`, '당류·정제 탄수화물·술을 줄이고 오메가-3가 풍부한 생선을 드세요.', ['고등어', '연어', '채소'], ['술', '단 음료', '흰쌀밥 과식']);
+      add('danger', `중성지방 높은 편 (${tg} mg/dL)`, '당류·정제 탄수화물·술을 줄이세요.' + (ckd || n(h.uric) > 7 ? '' : ' 오메가-3가 풍부한 생선이 도움이 됩니다.'), ['고등어', '연어', '채소'], ['술', '단 음료', '흰쌀밥 과식']);
     } else if (tg && tg >= 150) {
       sugarPct = Math.min(sugarPct, 0.07);
-      add('warn', `중성지방 경계 (${tg} mg/dL)`, '당류와 술을 줄이세요.', ['생선'], ['술', '당류']);
+      add('warn', `중성지방 조금 높은 편 (${tg} mg/dL)`, '당류와 술을 줄이세요.', ['생선'], ['술', '당류']);
     }
-    if (hdl && hdl < (male ? 40 : 50)) add('warn', `HDL 낮음 (${hdl} mg/dL)`, '유산소 운동과 불포화지방(견과류, 올리브유, 생선)이 도움이 됩니다.', ['견과류', '올리브유', '생선'], ['트랜스지방']);
+    if (hdl && hdl < (male ? 40 : 50)) add('warn', `HDL 낮은 편 (${hdl} mg/dL)`, ckd ? '유산소 운동과 올리브유 같은 불포화지방이 도움이 됩니다.' : '유산소 운동과 불포화지방(견과류, 올리브유)이 도움이 됩니다.', ['견과류', '올리브유', '생선'], ['트랜스지방']);
 
     // 간
     const ast = n(h.ast), alt = n(h.alt), ggt = n(h.ggt);
     if ((ast && ast > 40) || (alt && alt > 40) || (ggt && ggt > (male ? 63 : 35))) {
       sugarPct = Math.min(sugarPct, 0.07);
-      add('warn', `간 수치 상승 (AST ${ast ?? '-'}, ALT ${alt ?? '-'}, γ-GTP ${ggt ?? '-'})`, '지방간 가능성 — 술·과당·과식을 피하고 체중을 줄이세요.', ['브로콜리', '양배추', '생선', '채소'], ['술', '과당 음료', '튀김']);
+      add('warn', `간 수치 높은 편 (AST ${ast ?? '-'}, ALT ${alt ?? '-'}, γ-GTP ${ggt ?? '-'})`, '술·과당·과식을 줄이세요. 수치의 원인은 의료진에게 확인하세요.', ['브로콜리', '양배추', '생선', '채소'], ['술', '과당 음료', '튀김']);
     }
 
-    // 신장
-    let egfr = n(h.egfr);
-    const scr = n(h.creatinine);
-    if (!egfr && scr) egfr = Math.round(egfrFromCreatinine(scr, age, male));
-    if (egfr && egfr < 60) {
-      proteinPerKg = 0.8; potassium = 2000; sodium = Math.min(sodium, 2000);
-      add('danger', `신장 기능 저하 (eGFR ${egfr})`, '단백질 0.6~0.8g/kg, 칼륨·인·나트륨 제한이 필요할 수 있습니다. 반드시 신장내과 지시를 따르세요.', ['흰쌀밥', '양배추', '오이', '사과'], ['바나나', '감자', '토마토 다량', '가공식품', '유제품 다량']);
-    }
+    // 신장 (판정은 맨 앞에서, 목표 조정은 다른 조정이 끝난 뒤)
+    if (ckd) { proteinPerKg = 0.8; potassium = 2000; sodium = Math.min(sodium, 2000); }
+
+    if (dmMed) carbPct = Math.max(carbPct, 0.50);
+    if (lithium) sodium = 2300;
 
     // 빈혈
     const hb = n(h.hb);
     let iron = male ? 10 : (age < 50 ? 14 : 8);
     if (hb && hb < (male ? 13 : 12)) {
       iron = male ? 15 : 18;
-      add('warn', `빈혈 의심 (혈색소 ${hb} g/dL)`, '철분(붉은 살코기, 간, 시금치)과 흡수를 돕는 비타민 C를 함께 드세요. 식사 직후 차·커피는 피하세요.', ['소고기', '시금치', '달걀', '파프리카'], ['식후 녹차·커피']);
+      add('warn', `혈색소 낮은 편 (혈색소 ${hb} g/dL)`, ckd ? '식품으로 철분을 늘리기 전에 의료진과 상의하세요.' : n(h.uric) > 7 ? '붉은 고기는 요산을 높일 수 있으니 철분을 늘리는 방법을 의료진과 상의하세요. 식사 직후 차·커피는 피하세요.' : '철분이 많은 식품(기름기 적은 붉은 살코기 등)과 비타민 C를 함께 드세요. 식사 직후 차·커피는 피하세요.', ['기름기 적은 소고기','시금치', '달걀', '파프리카'], ['식후 녹차·커피']);
     }
 
     // 요산
     const uric = n(h.uric);
-    if (uric && uric > 7) add('warn', `고요산혈증 (${uric} mg/dL)`, '퓨린이 많은 음식과 술(특히 맥주), 과당을 줄이고 물을 충분히 드세요.', ['저지방 우유', '채소', '물'], ['내장류', '멸치', '맥주', '과당 음료']);
+    if (uric && uric > 7) add('warn', `요산 높은 편 (${uric} mg/dL)`, '퓨린이 많은 음식과 술(특히 맥주), 과당을 줄이세요.' + (ckd ? ' 물 섭취량은 의료진과 상의하세요.' : ' 물을 충분히 드세요.'), ['저지방 우유', '채소', '물'], ['내장류', '멸치', '맥주', '과당 음료'], ['등푸른 생선', '고등어', '연어', '생선', '육류', '기름기 적은 소고기']);
 
-    if (!flags.length) add('ok', '특이 소견 없음', '입력한 수치는 대부분 정상 범위입니다. 균형 잡힌 식단을 유지하세요.');
+    if (!flags.length) add('ok', '식단 조절이 필요한 항목 없음', '입력한 값 중 이 앱의 식단 기준을 넘은 항목이 없습니다. 질병이 없다는 뜻은 아니니 검진 결과표의 의사 소견을 확인하세요.');
+
+    // 알레르기 식품은 추천에서 빼고 피할 식품에 올린다
+    if (S.allergens.length) {
+      [...recommend].forEach((r) => { if (S.allergyHits([r]).length) recommend.delete(r); });
+      S.allergens.forEach((l) => avoid.add(`알레르기: ${l}`));
+    }
+
+    // 조건이 겹치면 '제한'이 항상 '권장'을 이긴다 ('흰쌀밥 과식'처럼 단어로 포함된 경우도 같은 식품으로 봄)
+    const avoidWords = new Set([...avoid].flatMap((a) => [a, ...a.split(/[ ·]/)]));
+    [...recommend].forEach((r) => { if (blocked.has(r) || avoidWords.has(r)) recommend.delete(r); });
 
     const protein = Math.round(w * proteinPerKg);
     const carbs = Math.round((kcal * carbPct) / 4);
@@ -571,7 +596,7 @@ const Nutrition = (() => {
 
     return {
       bmi: +bmi.toFixed(1), bmiClass, bmr: Math.round(bmr), tdee: Math.round(tdee), egfr,
-      targets, flags, recommend: [...recommend], avoid: [...avoid],
+      targets, flags, recommend: [...recommend], avoid: [...avoid], blocked: [...blocked], ckd,
     };
   }
 
@@ -583,483 +608,46 @@ const Nutrition = (() => {
   };
   const LIMITS = new Set(['satFat', 'sugar', 'sodium', 'cholesterol']);
 
-  return { ACTIVITY, LABS, LABELS, LIMITS, analyze };
-})();
+  // 신장 기능 저하 시 칼륨·단백질은 '채울 목표'가 아니라 '넘지 말 상한'
+  const label = (k, a) => LABELS[k][0] + (a?.ckd && (k === 'potassium' || k === 'protein') ? ' (이하)' : '');
 
-;
-// 가족 구성원 프로필 — 건강검진 수치는 구성원마다 따로 저장합니다.
-const Profiles = (() => {
-  const RELATIONS = ['본인', '배우자', '아들', '딸', '부모', '조부모', '기타'];
-  const NUMERIC = new Set(['age', 'height', 'weight', ...Nutrition.LABS.map(([k]) => k)]);
+  const DISCLAIMER = '이 앱은 검진 수치를 참고해 식단을 제안하는 생활 관리 도구이며, 질병을 진단·치료·예방하지 않습니다. 치료 중이거나 복용하는 약이 있으면 식단을 바꾸기 전에 의료진과 상의하세요.';
 
-  // 입력값 정리: 숫자 항목은 숫자로(빈 값은 null), 이름·관계는 따로 다룸
-  function cleanHealth(src = {}) {
-    const out = {};
-    Object.keys(src).forEach((k) => {
-      if (k === 'name' || k === 'relation' || k === 'id') return;
-      const v = src[k];
-      if (NUMERIC.has(k)) {
-        const x = parseFloat(v);
-        out[k] = Number.isFinite(x) ? x : null;
-      } else if (v !== '' && v != null) {
-        out[k] = v;
-      }
-    });
-    return out;
-  }
+  // AI가 쓴 레시피 문구에 병명·치료 효과 표현이 있으면 중립 문구로 바꾼다
+  const CLAIM = /당뇨|고혈압|고지혈|혈증|지방간|간염|간경화|빈혈|통풍|비만|신부전|신장병|동맥경화|심근경색|심장병|뇌졸중|심혈관|암\s?(?:예방|환자|세포)|항암|질환|질병|환자|진단|치료|치유|완치|처방|예방|증상|약효|혈당을? ?(?:낮|내리|떨어)|혈압을? ?(?:낮|내리|떨어)|(?:콜레스테롤|중성지방|요산|간 ?수치)(?:을|를)? ?(?:낮|내리|떨어)/;
+  const safeText = (t, fallback) => (CLAIM.test(String(t ?? '')) ? fallback : String(t ?? ''));
 
-  function make(init = {}) {
-    const p = {
-      id: uid(),
-      name: String(init.name || '가족').trim() || '가족',
-      relation: init.relation || '가족',
-      sex: init.sex === 'F' ? 'F' : 'M',
-      activity: init.activity || 'light',
-    };
-    Object.assign(p, cleanHealth(init));
-    return p;
-  }
-
-  const list = (s) => (Array.isArray(s.profiles) ? s.profiles : []);
-  const active = (s) => list(s).find((p) => p.id === s.activeProfileId) || list(s)[0] || null;
-  const count = (s) => Math.max(1, list(s).length || +s.settings?.household || 1);
-
-  function add(s, init = {}) {
-    const p = make(init);
-    s.profiles = list(s).concat(p);
-    s.activeProfileId = p.id;
-    return p;
-  }
-
-  function update(s, id, patch = {}) {
-    const p = list(s).find((x) => x.id === id);
-    if (p) Object.assign(p, patch);
-    return p;
-  }
-
-  function remove(s, id) {
-    if (list(s).length <= 1) return false;
-    s.profiles = list(s).filter((p) => p.id !== id);
-    if (s.activeProfileId === id) s.activeProfileId = s.profiles[0].id;
-    return true;
-  }
-
-  return { RELATIONS, NUMERIC, cleanHealth, make, list, active, count, add, update, remove };
-})();
-
-;
-// 가족 통합 분석 — 구성원별 목표를 모아 '가장 엄격한 공통 기준'과 상충 항목을 계산합니다.
-// 레시피는 한 번에 한 솥을 끓이므로, 공통 기준은 구성원 중 가장 엄격한 값을 씁니다.
-const Family = (() => {
-  const LIMITS = ['sodium', 'sugar', 'satFat', 'cholesterol']; // 낮을수록 엄격한 상한
-  const LIMIT_LABEL = { sodium: '나트륨', sugar: '당류', satFat: '포화지방', cholesterol: '콜레스테롤' };
-  const norm = (v) => String(v || '').replace(/\s+/g, '').toLowerCase();
-  const overlap = (a, b) => !!a && !!b && (a === b || (a.length > 1 && b.includes(a)) || (b.length > 1 && a.includes(b)));
-
-  function combine(profiles) {
-    const members = (profiles || [])
-      .map((profile) => ({ profile, a: Nutrition.analyze(profile) }))
-      .filter((m) => m.a);
-    if (!members.length) return null;
-
-    const strict = {}, strictBy = {};
-    LIMITS.forEach((k) => {
-      members.forEach((m) => {
-        const v = m.a.targets[k];
-        if (!Number.isFinite(v)) return;
-        if (strict[k] == null || v < strict[k]) { strict[k] = v; strictBy[k] = m.profile.name; }
-      });
-    });
-
-    const recommend = [], avoid = [];
-    members.forEach((m) => {
-      m.a.recommend.forEach((x) => { if (!recommend.some((y) => norm(y) === norm(x))) recommend.push(x); });
-      m.a.avoid.forEach((x) => { if (!avoid.some((y) => norm(y) === norm(x))) avoid.push(x); });
-    });
-
-    // 한 사람의 권장 식품을 다른 사람이 피해야 하는 경우 = 전원 공통 재료로 쓰면 안 되는 항목
-    const conflicts = recommend
-      .map((food) => ({ food, against: members.filter((m) => m.a.avoid.some((x) => overlap(norm(x), norm(food)))).map((m) => m.profile.name) }))
-      .filter((c) => c.against.length);
-
-    const perMeal = members.map((m) => ({
-      id: m.profile.id, name: m.profile.name, relation: m.profile.relation,
-      kcal: Math.round(m.a.targets.kcal / 3),
-      protein: Math.round(m.a.targets.protein / 3),
-      sodium: Math.round(m.a.targets.sodium / 3),
-      sugar: Math.round(m.a.targets.sugar / 3),
-      satFat: Math.round(m.a.targets.satFat / 3),
-      flags: m.a.flags.filter((f) => f.level !== 'ok').map((f) => f.title),
-    }));
-
-    return { members, perMeal, strict, strictBy, recommend, avoid, conflicts, count: members.length };
-  }
-
-  return { LIMITS, LIMIT_LABEL, combine };
-})();
-
-;
-// 구성원별 맞춤 건강보조식품(영양제) 추천
-// - Nutrition.analyze()의 판정과 검진 수치에서 근거를 직접 만들고,
-//   신장·간 기능에 따라 위험 성분은 자동으로 제외하거나 저용량으로 대체합니다.
-// - 기능성 문구는 식약처 고시형 기능성 내용을 참고한 일반 정보이며, 진단·처방을 대신하지 않습니다.
-const Supplements = (() => {
-  const num = (x) => { const v = parseFloat(x); return Number.isFinite(v) ? v : null; };
-
-  // 성분 카탈로그 — 포장 단위·1일 섭취량은 시중 제품의 흔한 기준입니다(제품마다 다름)
-  const CATALOG = {
-    omega3: {
-      name: '오메가3 (rTG)', group: '혈행·지질', pack: '60캡슐', unit: '병', packServings: 30, perDay: 2,
-      dose: '1일 2캡슐 (EPA+DHA 합 1,000mg)', timing: '식후', upper: 'EPA+DHA 3,000mg/일 이하',
-      effect: '중성지방·혈행 개선에 도움을 줄 수 있음',
-      cautions: ['항응고제·항혈소판제 복용 시 출혈 위험 — 의사와 상의', '수술·시술 예정이면 2주 전 중단', '생선 알레르기 주의'],
-    },
-    banaba: {
-      name: '바나바잎 추출물', group: '혈당', pack: '60정', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1정 (코로솔산 1mg 이상)', timing: '식전', upper: '제품 표시량 준수',
-      effect: '식후 혈당 상승 억제에 도움을 줄 수 있음',
-      cautions: ['당뇨약·인슐린 복용 시 저혈당 주의', '임신·수유 중에는 섭취 전 상의'],
-    },
-    fiber: {
-      name: '식이섬유 (차전자피·난소화성말토덱스트린)', group: '혈당·장 건강', pack: '30포', unit: '봉', packServings: 30, perDay: 1,
-      dose: '1일 1포 (물 300ml와 함께)', timing: '식전 30분', upper: '제품 표시량 준수',
-      effect: '식후 혈당·콜레스테롤 상승 억제, 배변 개선에 도움',
-      cautions: ['물을 충분히(300ml 이상) 마셔야 함', '다른 약·영양제와 2시간 간격', '장폐색·복부 수술 이력이 있으면 금기'],
-    },
-    coq10: {
-      name: '코엔자임Q10', group: '혈압·심혈관', pack: '60캡슐', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1캡슐 (100~200mg)', timing: '식후', upper: '400mg/일 이하',
-      effect: '높은 혈압 감소·항산화에 도움을 줄 수 있음',
-      cautions: ['와파린 복용 시 효과가 줄 수 있어 상의', '스타틴(고지혈증약) 복용 시 근육통 완화 목적으로 흔히 병용'],
-    },
-    magnesium: {
-      name: '마그네슘', group: '혈압·근육', pack: '60정', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1정 (200~300mg)', timing: '저녁 식후', upper: '보충제 350mg/일 이하',
-      effect: '혈압 유지·근육 이완에 도움을 줄 수 있음',
-      cautions: ['신장 기능 저하 시 고마그네슘혈증 위험 — 고용량 금기', '묽은 변·설사가 나면 용량을 줄이기', '일부 항생제·골다공증약과 흡수 간섭'],
-    },
-    milkthistle: {
-      name: '밀크씨슬 (실리마린)', group: '간 건강', pack: '60캡슐', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1캡슐 (실리마린 130mg)', timing: '식후', upper: '제품 표시량 준수',
-      effect: '간 건강에 도움을 줄 수 있음',
-      cautions: ['국화과(쑥·데이지) 알레르기 주의', '간질환 치료를 대신하지 않음 — 원인 검사가 먼저'],
-    },
-    vitaminD: {
-      name: '비타민D3', group: '기본·뼈·면역', pack: '90정', unit: '병', packServings: 90, perDay: 1,
-      dose: '1일 1정 (1,000~2,000IU)', timing: '지방이 있는 식사와 함께', upper: '4,000IU/일 이하',
-      effect: '칼슘 흡수·뼈 형성·면역에 필요',
-      cautions: ['고칼슘혈증·신장결석 병력이 있으면 상의', '종합비타민과 중복되면 합산 용량 확인'],
-    },
-    multivitamin: {
-      name: '종합비타민', group: '전반 관리', pack: '60정', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1정', timing: '아침 식후', upper: '제품 표시량 준수',
-      effect: '일상에서 부족하기 쉬운 비타민·미네랄 보충',
-      cautions: ['비타민D·철분·아연이 겹치면 상한 초과 주의', '간 수치가 높으면 고용량 나이아신 함유 제품은 피하기'],
-    },
-    iron: {
-      name: '철분 (헴철)', group: '빈혈', pack: '60정', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1정 (철 10~20mg)', timing: '공복 또는 비타민C와 함께', upper: '보충제 45mg/일 이하 (의사 지시 제외)',
-      effect: '철 결핍성 빈혈 개선에 도움',
-      cautions: ['위장장애·변비가 흔함 — 식후 복용으로 바꿔보기', '식후 차·커피·칼슘과 2시간 간격', '신장 기능 저하 시 복용 전 신장내과 상의'],
-    },
-    vitaminC: {
-      name: '비타민C', group: '빈혈·항산화', pack: '90정', unit: '병', packServings: 90, perDay: 1,
-      dose: '1일 1정 (500mg)', timing: '식후', upper: '2,000mg/일 이하',
-      effect: '철분 흡수·항산화에 도움',
-      cautions: ['고함량(1,000mg 이상)은 신장결석·신장 부담 위험', '신장 기능 저하 시 500mg 이하로 제한'],
-    },
-    potassium: {
-      name: '칼륨 (구연산칼륨)', group: '혈압', pack: '60정', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1정 (칼륨 99~300mg)', timing: '식후', upper: '의사 지시 범위',
-      effect: '나트륨 배출·혈압 유지에 도움을 줄 수 있음',
-      cautions: ['신장 기능 저하·고칼륨혈증이면 금기', 'ACE억제제·칼륨보존 이뇨제 복용 시 위험', '가능하면 채소·과일로 채우기'],
-    },
-    redyeast: {
-      name: '홍국 (홍국쌀)', group: '콜레스테롤', pack: '60캡슐', unit: '병', packServings: 60, perDay: 1,
-      dose: '1일 1캡슐', timing: '저녁 식후', upper: '제품 표시량 준수',
-      effect: '콜레스테롤 개선에 도움을 줄 수 있음',
-      cautions: ['스타틴(고지혈증약)과 중복 금지 — 근육·간 손상 위험', '간 수치 상승 시 복용 금지', '임신·수유 중 금지'],
-    },
-    calcium: {
-      name: '칼슘 (구연산칼슘)', group: '뼈 건강', pack: '90정', unit: '병', packServings: 45, perDay: 2,
-      dose: '1일 2정 (칼슘 500~600mg)', timing: '식후, 철분과 2시간 간격', upper: '2,000mg/일 이하',
-      effect: '뼈·치아 형성에 필요',
-      cautions: ['신장결석 병력이 있으면 상의', '인(phosphorus) 함유 제품은 신장 기능 저하 시 피하기', '비타민D와 함께 먹으면 흡수에 도움'],
-    },
-    protein: {
-      name: '단백질 보충 (유청·식물성)', group: '근육·체중', pack: '20포', unit: '봉', packServings: 20, perDay: 1,
-      dose: '1일 1포 (단백질 20g)', timing: '운동 후 또는 식사 대용', upper: '체중 1.5g/kg 이하',
-      effect: '단백질 보충·근육 유지에 도움',
-      cautions: ['신장 기능 저하 시 단백질 제한과 충돌 — 의사 지시 필요', '우유 알레르기가 있으면 식물성으로'],
-    },
-    berberine: {
-      name: '베르베린', group: '혈당', pack: '60캡슐', unit: '병', packServings: 30, perDay: 2,
-      dose: '1일 2캡슐 (500mg)', timing: '식전', upper: '제품 표시량 준수',
-      effect: '혈당 관리에 도움을 줄 수 있음(허브 성분)',
-      cautions: ['당뇨약·인슐린과 병용 시 저혈당 위험', '임신·수유 중 금지', '간·신장 기능 저하 시 금지', '일부 약물 대사에 영향 — 약사 상의'],
-    },
+  // 최근 7일 식사 기록에서 부족해 보이는 영양소 (제품·용량은 추천하지 않고 식품만 안내)
+  const GAP_FOODS = {
+    fiber: ['귀리', '콩', '버섯', '양배추', '해조류', '브로콜리'],
+    protein: ['두부', '달걀', '닭가슴살', '생선', '콩'],
+    calcium: ['저지방 우유', '무가당 요거트', '두부', '멸치'],
+    iron: ['기름기 적은 소고기', '시금치', '달걀', '두부'],
   };
-
-  // 검진 수치 → 성분별 추천 근거 (근거가 없으면 추천하지 않음)
-  const RULES = [
-    {
-      key: 'omega3', order: 10,
-      match(p) {
-        const tg = num(p.tg), ldl = num(p.ldl), tc = num(p.tc), hdl = num(p.hdl), male = p.sex === 'M';
-        const b = [];
-        if (tg != null && tg >= 200) b.push(`중성지방 ${tg}mg/dL (높음)`);
-        else if (tg != null && tg >= 150) b.push(`중성지방 ${tg}mg/dL (경계)`);
-        if (ldl != null && ldl >= 160) b.push(`LDL ${ldl}mg/dL (높음)`);
-        else if (ldl != null && ldl >= 130) b.push(`LDL ${ldl}mg/dL (경계)`);
-        if (tc != null && tc >= 240) b.push(`총콜레스테롤 ${tc}mg/dL (높음)`);
-        if (hdl != null && hdl < (male ? 40 : 50)) b.push(`HDL ${hdl}mg/dL (낮음)`);
-        return b.length
-          ? { basis: b, note: tg != null && tg >= 200 ? '중성지방이 200 이상이면 음주·당류 교정이 먼저입니다. 4~12주 뒤 재검하세요.' : '' }
-          : null;
-      },
-    },
-    {
-      key: 'banaba', order: 20,
-      match(p) {
-        const fbg = num(p.fbg), a1c = num(p.hba1c);
-        const b = [];
-        if (a1c != null && a1c >= 6.5) b.push(`HbA1c ${a1c}% (당뇨병 범위)`);
-        else if (a1c != null && a1c >= 5.7) b.push(`HbA1c ${a1c}% (당뇨 전단계)`);
-        if (fbg != null && fbg >= 126) b.push(`공복혈당 ${fbg}mg/dL (높음)`);
-        else if (fbg != null && fbg >= 100) b.push(`공복혈당 ${fbg}mg/dL (경계)`);
-        return b.length ? { basis: b } : null;
-      },
-    },
-    {
-      key: 'fiber', order: 25,
-      match(p, a) {
-        const fbg = num(p.fbg), a1c = num(p.hba1c), ldl = num(p.ldl), tg = num(p.tg);
-        const b = [];
-        if ((fbg != null && fbg >= 100) || (a1c != null && a1c >= 5.7)) b.push('혈당 관리 — 식후 혈당 상승 완화');
-        if ((ldl != null && ldl >= 130) || (tg != null && tg >= 150)) b.push('지질 관리 — 콜레스테롤 흡수 완화');
-        if (a && a.bmi >= 25) b.push(`BMI ${a.bmi} — 포만감·식이섬유 보충`);
-        return b.length ? { basis: b } : null;
-      },
-    },
-    {
-      key: 'coq10', order: 30,
-      match(p) {
-        const sbp = num(p.sbp), dbp = num(p.dbp);
-        const b = [];
-        if (sbp != null && sbp >= 140) b.push(`수축기 혈압 ${sbp}mmHg (높음)`);
-        else if (sbp != null && sbp >= 120) b.push(`수축기 혈압 ${sbp}mmHg (주의)`);
-        if (dbp != null && dbp >= 90) b.push(`이완기 혈압 ${dbp}mmHg (높음)`);
-        else if (dbp != null && dbp >= 80) b.push(`이완기 혈압 ${dbp}mmHg (주의)`);
-        return b.length ? { basis: b } : null;
-      },
-    },
-    {
-      key: 'magnesium', order: 35,
-      match(p) {
-        const sbp = num(p.sbp), dbp = num(p.dbp), fbg = num(p.fbg);
-        const b = [];
-        if ((sbp != null && sbp >= 120) || (dbp != null && dbp >= 80)) b.push('혈압 관리 — 혈관 이완');
-        if (fbg != null && fbg >= 100) b.push('인슐린 저항·혈당 관리 보조');
-        return b.length ? { basis: b } : null;
-      },
-    },
-    {
-      key: 'milkthistle', order: 40,
-      match(p) {
-        const ast = num(p.ast), alt = num(p.alt), ggt = num(p.ggt);
-        const lim = p.sex === 'M' ? 63 : 35;
-        const b = [];
-        if (ast != null && ast > 40) b.push(`AST ${ast}U/L (상승)`);
-        if (alt != null && alt > 40) b.push(`ALT ${alt}U/L (상승)`);
-        if (ggt != null && ggt > lim) b.push(`γ-GTP ${ggt}U/L (상승)`);
-        return b.length
-          ? { basis: b, note: '영양제보다 원인(지방간·음주·약물) 교정이 먼저입니다. 4~8주 뒤 재검하세요.' }
-          : null;
-      },
-    },
-    {
-      key: 'iron', order: 45,
-      match(p) {
-        const hb = num(p.hb), male = p.sex === 'M';
-        if (hb != null && hb < (male ? 13 : 12)) {
-          return { basis: [`혈색소 ${hb}g/dL (빈혈 의심)`], note: '빈혈은 원인(출혈·영양·만성질환) 확인이 먼저입니다. 철분제는 검사 후 복용하세요.' };
-        }
-        return null;
-      },
-    },
-    {
-      key: 'vitaminC', order: 50,
-      match(p) {
-        const hb = num(p.hb), male = p.sex === 'M';
-        if (hb != null && hb < (male ? 13 : 12)) return { basis: [`혈색소 ${hb}g/dL — 철분 흡수 도움`] };
-        return null;
-      },
-    },
-    {
-      key: 'redyeast', order: 55,
-      match(p) {
-        const ldl = num(p.ldl), tc = num(p.tc);
-        const b = [];
-        if (ldl != null && ldl >= 160) b.push(`LDL ${ldl}mg/dL (높음)`);
-        if (tc != null && tc >= 240) b.push(`총콜레스테롤 ${tc}mg/dL (높음)`);
-        return b.length
-          ? { basis: b, note: '스타틴을 처방받고 있다면 홍국을 함께 먹지 마세요(같은 계열 성분 중복).' }
-          : null;
-      },
-    },
-    {
-      key: 'berberine', order: 58,
-      match(p) {
-        const a1c = num(p.hba1c), fbg = num(p.fbg);
-        const b = [];
-        if (a1c != null && a1c >= 6.5) b.push(`HbA1c ${a1c}% (당뇨병 범위)`);
-        if (fbg != null && fbg >= 126) b.push(`공복혈당 ${fbg}mg/dL (높음)`);
-        return b.length
-          ? { basis: b, note: '당뇨병은 약물 치료가 우선입니다. 베르베린은 담당의와 상의 없이 시작하지 마세요.' }
-          : null;
-      },
-    },
-    {
-      key: 'potassium', order: 60,
-      match(p) {
-        const sbp = num(p.sbp), dbp = num(p.dbp);
-        const high = (sbp != null && sbp >= 140) || (dbp != null && dbp >= 90);
-        if (high) {
-          return { basis: ['혈압 관리 — DASH 식단의 칼륨'], note: '가능하면 채소·과일로 칼륨을 채우고, 보충제는 의사와 상의해 결정하세요.' };
-        }
-        return null;
-      },
-    },
-    {
-      key: 'calcium', order: 70,
-      match(p) {
-        const age = num(p.age);
-        if (p.sex === 'F' && age != null && age >= 50) return { basis: [`여성 ${age}세 — 폐경 이후 칼슘 필요량 증가`] };
-        if (age != null && age >= 65) return { basis: [`${age}세 — 뼈·근육 유지`] };
-        return null;
-      },
-    },
-    {
-      key: 'protein', order: 80,
-      match(p, a) {
-        const age = num(p.age);
-        if (a.bmi < 18.5) return { basis: [`BMI ${a.bmi} (저체중)`] };
-        if (age != null && age >= 65 && a.bmi < 23) return { basis: [`${age}세 · BMI ${a.bmi} — 근감소 예방`] };
-        return null;
-      },
-    },
-  ];
-
-  // eGFR 저하(<60) 시 실제 추천에서 빼고 대체 안내를 붙이는 성분
-  const RENAL_EXCLUDE = {
-    magnesium: 'eGFR 저하 시 고용량 마그네슘은 고마그네슘혈증 위험이 있어 제외했습니다. 혈압은 코엔자임Q10과 저염·DASH 식단으로 관리하세요.',
-    potassium: '고칼륨 보충제는 신장 기능 저하 시 고칼륨혈증(부정맥) 위험이 커 제외했습니다. 칼륨은 의료진 지시 없이 보충하지 마세요.',
-    calcium: '칼슘·인 보충제는 신장 기능 저하 시 인 축적·혈관 석회화 위험이 있어 제외했습니다. 칼슘은 식품과 신장내과 상의로 채우세요.',
-    protein: '단백질 보충제는 신장 기능 저하 시 단백질 제한(0.6~0.8g/kg)과 충돌할 수 있어 제외했습니다. 단백질은 처방 범위 안에서 식사로 채우세요.',
-    berberine: '베르베린 등 일부 허브 추출물은 신장 배설·약물 상호작용 위험이 있어 제외했습니다.',
-    redyeast: '홍국은 신장 기능 저하 시 안전성 근거가 부족해 제외했습니다.',
-  };
-
-  // 간 수치 상승 시 제외하는 성분
-  const LIVER_EXCLUDE = {
-    redyeast: '홍국은 스타틴 유사 성분으로 간 수치 상승 시 간 부담이 있어 제외했습니다. 콜레스테롤은 식이·운동과 의료진 상담으로 관리하세요.',
-    berberine: '베르베린은 간 손상 사례가 보고되어 간 수치 상승 시 제외했습니다.',
-  };
-
-  // 신장 기능 저하 시 늘 함께 보여줄 경고 성분
-  const RENAL_GUARD = [
-    { name: '고함량 비타민C (1,000mg 이상)', why: '옥살산칼슘 결석·신장 부담 위험 → 500mg 이하로 줄이거나 과일·채소로 대체' },
-    { name: '칼륨 보충제', why: '고칼륨혈증 위험 → 의료진 지시 없이 복용 금지, 칼륨은 식품으로' },
-    { name: '인 함유 보충제 (칼슘·인 복합)', why: '인 축적·혈관 석회화 위험 → 성분표에서 인 함량 확인 후 제외' },
-    { name: '마그네슘 고용량', why: '고마그네슘혈증 위험 → 고용량 제품 금지, 필요 시 신장내과와 상의' },
-    { name: '허브 추출물 (베르베린·홍국·감초 등)', why: '대사·배설 경로가 불명확하고 약물 상호작용 위험' },
-    { name: '고용량 단백질 보충제', why: '단백질 제한(0.6~0.8g/kg)과 충돌 → 신장내과 처방 범위 안에서' },
-  ];
-  const LIVER_GUARD = [
-    { name: '홍국 (홍국쌀)', why: '스타틴 유사 성분 — 간 수치 상승 시 간 손상 위험' },
-    { name: '고용량 나이아신 (니코틴산)', why: '간 독성·홍조 — 간 수치 상승 시 금지' },
-    { name: '베르베린·녹차 추출물 고용량', why: '간 손상 사례 보고 — 복용 전 의사 상의' },
-  ];
-
-  function forProfile(profile) {
-    const out = { profile: profile || {}, analysis: null, items: [], excluded: [], guards: [], cautions: [], flagTitles: [], summary: '' };
-    const a = profile ? Nutrition.analyze(profile) : null;
-    if (!a) return out;
-    out.analysis = a;
-
-    const p = profile;
-    const egfr = a.egfr ?? num(p.egfr);
-    const renal = egfr != null && egfr < 60;
-    const ast = num(p.ast), alt = num(p.alt), ggt = num(p.ggt);
-    const liver = (ast != null && ast > 40) || (alt != null && alt > 40) || (ggt != null && ggt > (p.sex === 'M' ? 63 : 35));
-    const bp = (num(p.sbp) != null && num(p.sbp) >= 120) || (num(p.dbp) != null && num(p.dbp) >= 80);
-    const glucose = (num(p.fbg) != null && num(p.fbg) >= 100) || (num(p.hba1c) != null && num(p.hba1c) >= 5.7);
-
-    // 1) 검진 수치 기반 후보
-    const picked = [];
-    RULES.forEach((r) => {
-      const hit = r.match(p, a);
-      if (hit) picked.push({ key: r.key, ...CATALOG[r.key], basis: hit.basis || [], note: hit.note || '', order: r.order || 50 });
+  const MIN_MEALS = 3;
+  function gaps(state) {
+    const h = state.health, a = analyze(h, state.safety);
+    if (!a) return null;
+    const S = Safety.profile(state.safety);
+    const meals = Family.mealsOf(state).filter((m) => m.ts >= Date.now() - 7 * 86400000);
+    const no = new Set([...a.blocked, ...a.avoid.flatMap((x) => [x, ...x.split(/[ ·]/)])]);
+    const list = [];
+    // 신장 지표가 낮으면 단백질 등을 늘리라고 권하지 않는다
+    if (!a.ckd) Object.keys(GAP_FOODS).forEach((k) => {
+      const vals = meals.map((m) => m.nutrition?.[k]).filter((v) => Number.isFinite(v)); // 옛 기록에 없는 항목은 0으로 치지 않음
+      if (vals.length < MIN_MEALS) return;
+      const avg = vals.reduce((x, y) => x + y, 0) / vals.length, target = a.targets[k] / 3;
+      if (avg >= target * 0.7) return;
+      const foods = GAP_FOODS[k].filter((f) => !no.has(f) && !S.allergyHits([f]).length && !S.medHits([f]).length).slice(0, 4);
+      list.push({ key: k, name: LABELS[k][0], unit: LABELS[k][1], avg: Math.round(avg), target: Math.round(target), foods });
     });
-
-    // 2) 기본 관리 — 비타민D는 항상, 종합비타민은 개별 성분이 2종 이하일 때만(중복 최소화)
-    const specificCount = picked.length;
-    const db = ['기본 관리'];
-    if (a.bmi >= 25) db.push(`BMI ${a.bmi} — 비타민D 저장·활용 저하`);
-    if (p.sex === 'F' && num(p.age) >= 50) db.push('폐경 이후 뼈 건강');
-    else if (num(p.age) >= 65) db.push('고령 — 뼈·근육 유지');
-    picked.push({ key: 'vitaminD', ...CATALOG.vitaminD, basis: db, note: '', order: 90 });
-    if (specificCount <= 2) {
-      picked.push({
-        key: 'multivitamin', ...CATALOG.multivitamin, order: 95,
-        basis: ['전반 관리 — 개별 성분이 적어 종합 보충'], note: '',
-      });
-    }
-    picked.sort((x, y) => x.order - y.order || x.name.localeCompare(y.name));
-
-    // 3) 안전 필터: 신장·간 기능
-    picked.forEach((it) => {
-      let alt2 = '';
-      if (renal && RENAL_EXCLUDE[it.key]) alt2 = RENAL_EXCLUDE[it.key];
-      if (!alt2 && liver && LIVER_EXCLUDE[it.key]) alt2 = LIVER_EXCLUDE[it.key];
-      if (alt2) { out.excluded.push({ ...it, alt: alt2 }); return; }
-      if (renal && it.key === 'vitaminC') {
-        out.items.push({
-          ...it,
-          dose: '1일 1정 (500mg 이하)',
-          basis: [...it.basis, `eGFR ${Math.round(egfr)} — 고함량(1,000mg 이상) 제외, 저용량 대체`],
-          note: '고함량 비타민C는 신장 부담·결석 위험이 있어 500mg 이하로 낮췄습니다. 가능하면 과일·채소로 채우세요.',
-        });
-        return;
-      }
-      out.items.push(it);
-    });
-
-    // 4) 중복 섭취 안내
-    const mv = out.items.find((x) => x.key === 'multivitamin');
-    if (mv) {
-      if (out.items.some((x) => x.key === 'vitaminD')) mv.note = '비타민D 단독 제품과 겹칩니다 — 비타민D는 격일로 드시거나 종합비타민만 드세요.';
-      if (out.items.some((x) => x.key === 'iron')) mv.note += ' 철분 단독 제품과 중복되지 않게 철 함량을 합산하세요.';
-      if (renal) mv.note += ' 신장 기능 저하 — 성분표의 인·칼륨 함량을 확인하고 신장내과와 상의하세요.';
-    }
-
-    // 5) 경고 성분 · 주의사항
-    if (renal) out.guards.push(...RENAL_GUARD);
-    if (liver) out.guards.push(...LIVER_GUARD);
-    if (renal) out.cautions.push(`신장 기능 저하(eGFR ${Math.round(egfr)}) — 고칼륨·인·고함량 비타민C·마그네슘·일부 허브 보충제는 피하고, 어떤 보충제든 신장내과에 먼저 알리세요.`);
-    if (liver) out.cautions.push('간 수치 상승 — 홍국·고용량 나이아신·베르베린 등 간 부담 성분은 피하고, 원인(지방간·음주·약물) 검사를 함께 받으세요.');
-    if (bp || glucose) out.cautions.push('혈압·혈당 조절제를 복용 중이라면 보충제와 상호작용(저혈압·저혈당)이 있을 수 있어 의사·약사와 확인하세요.');
-    if (out.items.length >= 5) out.cautions.push('한 번에 5종 이상은 피하고, 2~3종부터 시작해 2~4주씩 늘려 반응을 보세요.');
-    out.cautions.push('건강기능식품은 의약품을 대신하지 않습니다. 복용 전 주치의·약사와 상의하고, 수술이 예정되어 있으면 2주 전 중단하세요(오메가3·마그네슘 등).');
-
-    out.flagTitles = a.flags.filter((f) => f.level !== 'ok').map((f) => f.title);
-    out.summary = `${out.items.length}종 추천${out.excluded.length ? ` · ${out.excluded.length}종 자동 제외` : ''}`;
-    return out;
+    const hb = n(h.hb);
+    const why = a.ckd ? '신장 지표' : S.meds.size || S.unknownMeds.length ? '복용 중인 약'
+      : hb && hb < (h.sex === 'M' ? 13 : 12) ? '혈색소 수치' : '';
+    return { list, meals: meals.length, enough: meals.length >= MIN_MEALS, confirmed: S.confirmed, consult: why };
   }
 
-  const forAll = (profiles) => (Array.isArray(profiles) ? profiles : []).map(forProfile);
-
-  return { CATALOG, RULES, forProfile, forAll };
+  return { ACTIVITY, LABS, LABELS, LIMITS, DISCLAIMER, label, safeText, analyze, isMinor, gaps, MIN_MEALS };
 })();
 
 ;
@@ -1103,12 +691,9 @@ const Forecast = (() => {
     return (initial / Math.min(Math.max(shelf, 3), 14)) * Math.max(1, household) ** 0.6;
   }
 
-  // 가구원 수: 가족 프로필 수를 기본값으로 쓰고, 프로필이 없을 때만 설정값을 씁니다.
-  const household = (state) => Math.max(1, (state.profiles || []).length || +state.settings?.household || 1);
-
   function predict(item, state) {
     const now = Date.now();
-    const rate = dailyRate(item, state.consumption, household(state));
+    const rate = dailyRate(item, state.consumption, state.settings.household);
     const daysLeft = item.qty <= 0 ? 0 : item.qty / Math.max(rate, 1e-6);
     const runout = now + daysLeft * DAY;
     const shelf = item.shelfLifeDays || DEFAULT_SHELF[item.category] || 14;
@@ -1116,7 +701,7 @@ const Forecast = (() => {
     const lead = Number(state.settings.leadDays) || 0;
     const shopBy = Math.max(now, Math.min(runout, expiry) - lead * DAY); // 이미 지났으면 '오늘'
     return {
-      rate, daysLeft, runout, expiry, shopBy, household: household(state),
+      rate, daysLeft, runout, expiry, shopBy,
       daysToExpiry: Math.ceil((expiry - now) / DAY),
       daysToShop: Math.ceil((shopBy - now) / DAY),
       reason: runout <= expiry ? '소진 예상' : '유통기한 도래',
@@ -1140,7 +725,126 @@ const Forecast = (() => {
     return groups.filter((g) => g.rows.length);
   }
 
-  return { DEFAULT_SHELF, key, convert, predict, schedule, household };
+  return { DEFAULT_SHELF, key, convert, predict, schedule };
+})();
+
+;
+// 가족 구성원: 검진 수치·알레르기·복용약은 사람마다 따로 저장하고, 공동 식단에서는 가장 조심스러운 기준을 쓴다
+const Family = (() => {
+  const RELATIONS = ['본인', '배우자', '자녀', '부모', '조부모', '기타'];
+  const list = () => Store.get().profiles;
+  const active = () => list().find((p) => p.id === Store.get().activeProfileId) || list()[0];
+  const on = () => list().length > 1 && Store.get().settings.familyTable !== false;
+  const eaters = () => (on() ? list() : [active()]);
+  // 구성원 표시가 없는 옛 식사 기록은 첫 번째 구성원의 것으로 본다
+  const mealsOf = (s) => s.meals.filter((m) => (m.pid || s.profiles[0].id) === s.activeProfileId);
+
+  const wordsOf = (a) => new Set([...a.blocked, ...a.avoid.flatMap((x) => [x, ...x.split(/[ ·]/)])]);
+
+  // 이번 식사를 먹는 사람들의 공통 기준. 계산할 수 있는 사람이 없으면 null
+  function analysis() {
+    const as = eaters().map((p) => Nutrition.analyze(p.health, p.safety)).filter(Boolean);
+    if (as.length < 2) return as[0] || null;
+    const ckd = as.some((a) => a.ckd);
+    const MIN = new Set(['sodium', 'sugar', 'satFat', 'cholesterol', ...(ckd ? ['protein', 'potassium'] : [])]);
+    const targets = {};
+    Object.keys(as[0].targets).forEach((k) => {
+      const v = as.map((a) => a.targets[k]);
+      targets[k] = MIN.has(k) ? Math.min(...v) : Math.round(v.reduce((x, y) => x + y, 0) / v.length);
+    });
+    const S = Safety.table();
+    const no = new Set(as.flatMap((a) => [...wordsOf(a)]));
+    const flags = [...new Map(as.flatMap((a) => a.flags).map((f) => [f.title, f])).values()];
+    return {
+      targets, flags, ckd,
+      recommend: [...new Set(as.flatMap((a) => a.recommend))].filter((r) => !no.has(r) && !S.allergyHits([r]).length),
+      avoid: [...new Set(as.flatMap((a) => a.avoid))], blocked: [...new Set(as.flatMap((a) => a.blocked))],
+    };
+  }
+
+  // AI에 넘기는 안내 (이름은 보내지 않음)
+  function note() {
+    const e = eaters(), parts = [];
+    if (e.length > 1) parts.push(`${e.length}명이 함께 먹는 식단입니다. 위 조건은 전원의 조건을 합친 것이니 모두 지키세요.`);
+    if (e.some((p) => Nutrition.isMinor(p.health))) parts.push('만 19세 미만 성장기 구성원이 있습니다. 열량을 낮춘 다이어트식으로 만들지 말고, 간은 싱겁게 하세요.');
+    return parts.join(' ');
+  }
+
+  // 공동 식단을 만들면 안 되는 경우의 안내문 (문제없으면 빈 문자열)
+  function conflict() {
+    if (!on()) return '';
+    if (eaters().some((p) => Safety.profile(p.safety).has('lithium'))) return '리튬을 복용하는 구성원은 염분을 갑자기 바꾸면 안 되어 공동 식단을 만들지 않습니다. 공동 식단을 끄고 한 사람씩 추천받으세요.';
+    return '';
+  }
+
+  // 구성원별 먹는 양 참고. 양을 정하면 안 되는 사람에게는 숫자를 주지 않는다
+  function portions(r) {
+    const kcal = r.nutritionPerServing?.kcal;
+    return eaters().map((p) => {
+      const a = Nutrition.analyze(p.health, p.safety), S = Safety.profile(p.safety);
+      let text = '1인분', num = 1;
+      if (Nutrition.isMinor(p.health)) text = '성장기 — 배고픈 만큼';
+      else if (!a) text = '1인분 (검진 입력 전)';
+      else if (a.ckd) text = '의료진이 안내한 양';
+      else if (S.has('dm')) text = '평소 먹던 양';
+      else if (kcal > 0 && kcal >= (a.targets.kcal / 3) * 0.6) { // 반찬 한 가지로 한 끼 열량을 채우라고 하지 않는다
+        const salt = r.nutritionPerServing.sodium, cap = salt > 0 ? Math.floor((a.targets.sodium / 3 / salt) * 4) / 4 : 1.5;
+        num = Math.max(0.5, Math.min(1.5, cap, Math.round((a.targets.kcal / 3 / kcal) * 4) / 4)); text = `약 ${num}인분`;
+      } else text = '1인분 (밥 등과 함께)';
+      return { id: p.id, name: p.name, text, num };
+    });
+  }
+
+  return { RELATIONS, list, active, on, eaters, mealsOf, analysis, note, conflict, portions };
+})();
+
+;
+// 기본 레시피: AI(API 키) 없이 쓰는 가정식. 영양값은 1인분 추정치.
+// 재료: [이름, 1인분 양, 단위, 재고에서 같은 재료로 볼 말]
+const BasicRecipes = (() => {
+  const DATA = [
+    ['두부 채소볶음', 15, [['두부', 0.5, '모', /^두부/], ['애호박', 0.3, '개', /애호박/], ['양파', 0.3, '개', /^양파/], ['식용유', 5, 'ml', /식용유/]],
+      ['두부를 한입 크기로 썰어 물기를 뺍니다.', '애호박과 양파를 얇게 썹니다.', '팬에 식용유를 두르고 두부를 노릇하게 굽습니다.', '채소를 넣고 볶은 뒤 소금을 조금만 뿌립니다.'], [270, 14, 18, 16, 5, 4, 350, 220, 3.2]],
+    ['닭가슴살 채소구이와 현미밥', 25, [['닭가슴살', 120, 'g', /닭가슴살/], ['애호박', 0.3, '개', /애호박/], ['양파', 0.3, '개', /^양파/], ['현미밥', 1, '개', /현미밥|잡곡밥/], ['식용유', 5, 'ml', /식용유/]],
+      ['닭가슴살을 얇게 저며 후추를 뿌립니다.', '채소를 도톰하게 썹니다.', '팬에 식용유를 두르고 닭가슴살 속까지 완전히 익힙니다.', '채소를 함께 구워 현미밥과 담습니다.'], [510, 72, 36, 9, 5, 5, 300, 50, 2.4]],
+    ['시금치 달걀볶음', 10, [['달걀', 2, '개', /^달걀|^계란/], ['시금치', 80, 'g', /시금치/], ['식용유', 5, 'ml', /식용유/]],
+      ['시금치를 씻어 4cm로 자릅니다.', '달걀을 풀어 팬에서 속까지 익힙니다.', '시금치를 넣고 숨이 죽을 만큼만 볶습니다.', '소금을 조금만 뿌립니다.'], [230, 4, 15, 16, 1, 2, 400, 130, 4]],
+    ['고등어 레몬구이와 현미밥', 20, [['고등어', 0.5, '팩', /고등어/], ['양배추', 100, 'g', /양배추/], ['현미밥', 1, '개', /현미밥|잡곡밥/], ['레몬', 0.25, '개', /레몬/]],
+      ['고등어는 소금기 없는 것으로 준비해 물기를 닦습니다.', '팬이나 오븐에서 속까지 완전히 익힙니다.', '양배추를 쪄서 곁들입니다.', '레몬즙을 뿌려 현미밥과 먹습니다.'], [560, 72, 27, 17, 5, 5, 250, 90, 2.5]],
+    ['애호박 달걀찜', 15, [['달걀', 2, '개', /^달걀|^계란/], ['애호박', 0.2, '개', /애호박/], ['대파', 0.1, '단', /대파/]],
+      ['달걀에 물을 같은 양 넣고 풉니다.', '애호박과 대파를 잘게 썰어 넣습니다.', '찜기에서 약한 불로 12분쯤 속까지 익힙니다.'], [170, 4, 14, 10, 2, 1, 300, 80, 2.2]],
+    ['버섯 양배추볶음', 12, [['버섯', 100, 'g', /버섯/], ['양배추', 100, 'g', /양배추/], ['마늘', 5, 'g', /^마늘/], ['식용유', 5, 'ml', /식용유/]],
+      ['버섯과 양배추를 한입 크기로 찢거나 썹니다.', '팬에 식용유와 마늘을 넣어 향을 냅니다.', '채소를 센 불에서 빠르게 볶고 소금을 조금만 뿌립니다.'], [110, 13, 5, 5, 5, 5, 300, 55, 1]],
+    ['소고기 버섯구이와 현미밥', 20, [['소고기', 100, 'g', /소고기|쇠고기/], ['버섯', 80, 'g', /버섯/], ['현미밥', 1, '개', /현미밥|잡곡밥/], ['양파', 0.3, '개', /^양파/]],
+      ['기름기 적은 소고기를 준비합니다.', '버섯과 양파를 썹니다.', '팬에서 소고기를 속까지 익히고 버섯과 양파를 함께 굽습니다.', '후추를 뿌려 현미밥과 담습니다.'], [520, 73, 31, 11, 5, 5, 200, 35, 4]],
+    ['무가당 요거트 과일볼', 5, [['무가당 요거트', 150, 'g', /요거트|요구르트/], ['사과', 0.5, '개', /사과/], ['귀리', 30, 'g', /귀리|오트/]],
+      ['귀리는 바로 먹을 수 있는 것을 준비합니다.', '사과를 작게 썹니다.', '요거트에 사과와 귀리를 올립니다.'], [270, 41, 10, 7, 18, 5, 80, 190, 1.5]],
+  ];
+  const KEYS = ['kcal', 'carbs', 'protein', 'fat', 'sugar', 'fiber', 'sodium', 'calcium', 'iron'];
+
+  function pick({ inventory, analysis, safety, servings = 1, count = 3, mealType = '' }) {
+    if (analysis?.ckd) return []; // 신장 지표가 낮으면 정해진 레시피를 권하지 않는다
+    const stock = inventory.filter((i) => i.qty > 0);
+    const no = analysis ? [...new Set([...analysis.blocked, ...analysis.avoid.flatMap((x) => [x, ...x.split(/[ ·]/)])])].filter(Boolean) : [];
+    const bad = (name) => no.some((w) => name === w || (w.length > 1 && name.includes(w)));
+    return DATA.map(([title, timeMinutes, ings, steps, nut]) => {
+      let have = 0, soon = 0;
+      const ingredients = ings.map(([name, per, unit, re]) => {
+        const hit = stock.find((i) => re.test(i.name));
+        if (hit) { have++; if (Forecast.predict(hit, Store.get()).daysToExpiry <= 3) soon++; }
+        // 단위가 달라 환산할 수 없으면 재고에서 자동 차감하지 않는다
+        const same = hit && (hit.unit === unit || Forecast.convert(1000, unit, hit.unit) !== 1000);
+        return { name, amount: Math.round(per * servings * 100) / 100, unit, inventoryId: same ? hit.id : '', inFridge: !!hit };
+      });
+      const nutritionPerServing = Object.fromEntries(KEYS.map((k, i) => [k, nut[i]]));
+      return { r: { title, summary: '냉장고 재료로 만드는 기본 가정식입니다.', healthReason: '간을 줄이고 채소와 단백질을 함께 담은 메뉴입니다. 영양값은 추정치입니다.', servings, timeMinutes, difficulty: '쉬움', ingredients, steps, nutritionPerServing, basic: true }, have, soon };
+    }).filter(({ r }) => {
+      const c = safety.checkRecipe(r), t = analysis?.targets, nu = r.nutritionPerServing;
+      if (c.allergy.length || c.med.length || r.ingredients.some((i) => bad(i.name))) return false;
+      return !t || (nu.sodium <= t.sodium / 3 && nu.sugar <= Math.max(t.sugar / 3, 6));
+    }).sort((a, b) => (b.have + b.soon) - (a.have + a.soon) || a.r.timeMinutes - b.r.timeMinutes).slice(0, count).map((x) => x.r);
+  }
+  return { pick };
 })();
 
 ;
@@ -1162,7 +866,7 @@ const AI = (() => {
 
   async function call(params) {
     const { client, Anthropic } = await getClient();
-    const model = fixModel(Store.get().settings.model);
+    const model = Store.get().settings.model || 'claude-opus-5-5';
     const extra = FALLBACK_MODELS.has(model)
       ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }
       : {};
@@ -1327,11 +1031,11 @@ const AI = (() => {
         type: 'array',
         items: {
           type: 'object', additionalProperties: false,
-          required: ['title', 'summary', 'healthReason', 'servings', 'timeMinutes', 'difficulty', 'ingredients', 'steps', 'nutritionPerServing', 'familyPlan', 'cautions'],
+          required: ['title', 'summary', 'healthReason', 'servings', 'timeMinutes', 'difficulty', 'ingredients', 'steps', 'nutritionPerServing'],
           properties: {
             title: { type: 'string' },
             summary: { type: 'string' },
-            healthReason: { type: 'string', description: '이 사용자의 건강 상태에 왜 좋은지 1~2문장' },
+            healthReason: { type: 'string', description: '영양 목표(나트륨·당류·식이섬유 등)에 어떻게 맞췄는지 1~2문장. 병명이나 치료·예방 효과는 쓰지 않음' },
             servings: { type: 'integer' },
             timeMinutes: { type: 'integer' },
             difficulty: { type: 'string', enum: ['쉬움', '보통', '어려움'] },
@@ -1351,261 +1055,70 @@ const AI = (() => {
             steps: { type: 'array', items: { type: 'string' } },
             nutritionPerServing: {
               type: 'object', additionalProperties: false,
-              required: ['kcal', 'carbs', 'protein', 'fat', 'sugar', 'fiber', 'sodium'],
+              required: ['kcal', 'carbs', 'protein', 'fat', 'sugar', 'fiber', 'sodium', 'calcium', 'iron'],
               properties: {
                 kcal: { type: 'number' }, carbs: { type: 'number' }, protein: { type: 'number' }, fat: { type: 'number' },
                 sugar: { type: 'number' }, fiber: { type: 'number' }, sodium: { type: 'number', description: 'mg' },
+                calcium: { type: 'number', description: 'mg' }, iron: { type: 'number', description: 'mg' },
               },
             },
-            familyPlan: {
-              type: 'array',
-              description: '가족 공동 식단일 때 구성원별 배분. 가족 식단이 아니면 빈 배열',
-              items: {
-                type: 'object', additionalProperties: false,
-                required: ['profileId', 'name', 'portion', 'adjustments', 'note'],
-                properties: {
-                  profileId: { type: 'string', description: '구성원 프로필 id' },
-                  name: { type: 'string' },
-                  portion: { type: 'number', description: '이 요리에서 그 구성원 몫(인분)' },
-                  adjustments: { type: 'array', items: { type: 'string' }, description: '그 구성원만의 양념·재료 조정' },
-                  note: { type: 'string', description: '그 구성원이 지킬 주의사항 한 줄' },
-                },
-              },
-            },
-            cautions: { type: 'array', items: { type: 'string' }, description: '조리·배식 때 지킬 공통 주의사항' },
           },
         },
       },
     },
   };
 
-  // API 키 없을 때(브라우저 단독 실행 시) 냉장고 재고·가족 상한 기반 로컬 스마트 레시피 생성
-  function buildOfflineRecipes({ inv, analysis, fam, mealType, servings, request, count }) {
-    const sorted = [...inv].sort((a, b) => (a.daysToExpiry ?? 999) - (b.daysToExpiry ?? 999));
-    const findItem = (kwList) => sorted.find((i) => kwList.some((k) => i.name.includes(k)));
-    const pickTop = (n, usedIds) => sorted.filter((i) => !usedIds.has(i.id)).slice(0, n);
+  // 값이 없는 미량영양소는 0이 아니라 "모름"으로 둔다
+  const microOf = (nut) => Object.fromEntries(['calcium', 'iron'].map((k) => [k, +(nut || {})[k]]).filter(([, v]) => Number.isFinite(v) && v > 0));
 
-    const sodiumLimit = fam ? Math.round(fam.strict.sodium / 3) : (analysis ? Math.round(analysis.targets.sodium / 3) : 650);
-    const sugarLimit = fam ? Math.round(fam.strict.sugar / 3) : (analysis ? Math.round(analysis.targets.sugar / 3) : 12);
-    const kcalPer = analysis ? Math.round(analysis.targets.kcal / 3) : 550;
-
-    const makeFamilyPlan = (title) => {
-      if (!fam) return [];
-      const totalKcal = fam.members.reduce((sum, m) => sum + (m.a.targets.kcal || 1800), 0);
-      let remain = servings;
-      return fam.members.map((m, idx) => {
-        const ratio = (m.a.targets.kcal || 1800) / totalKcal;
-        const portion = idx === fam.members.length - 1
-          ? Math.round(remain * 10) / 10
-          : Math.round(servings * ratio * 10) / 10;
-        remain = Math.max(0, remain - portion);
-        const flags = m.a.flags.filter((f) => f.level !== 'ok').map((f) => f.title);
-        const adjustments = [];
-        if (m.a.avoid.some((a) => /나트륨|염분|짠/.test(a))) adjustments.push('양념·국물은 절반만 덜어 담기');
-        if (m.a.avoid.some((a) => /당|탄수|설탕/.test(a))) adjustments.push('밥·당류 양념 줄이고 채소·단백질 위주');
-        if (m.a.avoid.some((a) => /지방|콜레스테롤|기름/.test(a))) adjustments.push('기름·껍질 걷어내고 살코기 위주');
-        if (!adjustments.length) adjustments.push('기본 간으로 균형 배분');
-        return {
-          profileId: m.profile.id,
-          name: m.profile.name,
-          portion,
-          adjustments,
-          note: flags.length ? `${flags.slice(0, 2).join('·')} 관리 반영` : `${title} 균형 섭취`,
-        };
-      });
-    };
-
-    const usedGlobal = new Set();
-    const recipes = [];
-    const templates = [
-      {
-        match: [['고등어', '삼치', '생선'], ['시금치', '무', '양파', '두부']],
-        title: (a, b) => `저염 ${a.name}·${b.name} 맑은 조림`,
-        timeMinutes: 20,
-        difficulty: '쉬움',
-        kcal: Math.min(kcalPer, 460),
-        makeSteps: (ings) => [
-          `${ings.map((x) => x.name).join(', ')}을(를) 먹기 좋은 크기로 손질합니다.`,
-          '냄비에 물 150ml와 다진 마늘, 양파를 깔고 주재료를 올립니다.',
-          '간장은 일반 조림의 절반만 넣고 뚜껑을 덮어 중약불에서 12분간 은근히 익힙니다.',
-          '마지막에 채소를 올려 2분 더 뜸 들인 뒤, 국물은 남기고 건더기 위주로 담습니다.',
-        ],
-      },
-      {
-        match: [['닭가슴살', '닭', '소고기', '돼지'], ['시금치', '브로콜리', '양배추', '버섯', '두부']],
-        title: (a, b) => `담백 ${a.name} ${b.name} 저염 찜`,
-        timeMinutes: 15,
-        difficulty: '쉬움',
-        kcal: Math.min(kcalPer, 390),
-        makeSteps: (ings) => [
-          `${ings[0].name}은(는) 얇게 썰고 ${ings[1].name}은(는) 한입 크기로 자릅니다.`,
-          '팬이나 찜기에 채소를 바닥에 깔고 고기를 올린 뒤 물 3큰술을 두릅니다.',
-          '뚜껑을 덮어 중불에서 8~10분 쪄낸 뒤 참기름·후추로만 가볍게 향을 냅니다.',
-          '소스는 찍어 먹는 방식으로 분리해 나트륨 섭취를 줄입니다.',
-        ],
-      },
-      {
-        match: [['두부', '달걀', '계란'], ['시금치', '현미밥', '밥', '양파', '버섯']],
-        title: (a, b) => `${a.name}·${b.name} 건강 한그릇`,
-        timeMinutes: 12,
-        difficulty: '쉬움',
-        kcal: Math.min(kcalPer, 430),
-        makeSteps: (ings) => [
-          `${ings.map((x) => x.name).join(', ')}을(를) 준비합니다.`,
-          '기름은 최소한(1작은술)만 두른 팬에 채소부터 볶아 숨을 죽입니다.',
-          '단백질 재료를 넣어 익힌 뒤, 간장 1/2큰술과 후추로 심심하게 마무리합니다.',
-        ],
-      },
-    ];
-
-    for (const tpl of templates) {
-      if (recipes.length >= count) break;
-      const a = findItem(tpl.match[0]);
-      const b = findItem(tpl.match[1]);
-      if (!a || !b || a.id === b.id) continue;
-      const picked = [a, b];
-      const extra = pickTop(1, new Set(picked.map((x) => x.id)))[0];
-      if (extra) picked.push(extra);
-      picked.forEach((x) => usedGlobal.add(x.id));
-      const ings = picked.map((x) => ({
-        name: x.name,
-        amount: Math.min(x.qty, Math.max(1, Math.round((x.qty / 2) * 10) / 10)),
-        unit: x.unit,
-        inventoryId: x.id,
-      }));
-      const title = tpl.title(a, b);
-      const expiring = picked.filter((x) => x.daysToExpiry != null && x.daysToExpiry <= 3).map((x) => x.name);
-      recipes.push({
-        title,
-        summary: `${expiring.length ? `임박 재료(${expiring.join('·')}) 우선 소진 · ` : ''}${mealType} ${servings}인분 맞춤${request ? ` (${request})` : ''}`,
-        timeMinutes: tpl.timeMinutes,
-        difficulty: tpl.difficulty,
-        servings,
-        healthReason: fam
-          ? `가족 공통 상한(한 끼 나트륨 ${sodiumLimit}mg · 당류 ${sugarLimit}g 이하)에 맞춰 간장·당류 양념을 절반으로 줄이고 건더기 위주로 구성했습니다.`
-          : `검진 목표(한 끼 열량 약 ${kcalPer}kcal, 나트륨 ${sodiumLimit}mg 이하)에 맞춰 저염·고단백으로 구성했습니다.`,
-        ingredients: ings,
-        steps: tpl.makeSteps(ings),
-        nutritionPerServing: { kcal: tpl.kcal, carbs: 32, protein: 28, fat: 11, sugar: Math.min(4, sugarLimit), fiber: 6, sodium: Math.min(480, sodiumLimit) },
-        familyPlan: makeFamilyPlan(title),
-        cautions: [
-          `한 끼 나트륨 ${sodiumLimit}mg 이하 유지를 위해 국물·양념은 찍어 드세요.`,
-          '조리 후 각자 그릇에 덜어낸 뒤 필요할 때만 추가 간을 맞추세요.',
-        ],
-      });
-    }
-
-    while (recipes.length < count && sorted.length > 0) {
-      const idx = recipes.length;
-      const picked = sorted.slice(idx * 2, idx * 2 + 3);
-      const base = picked.length ? picked : sorted.slice(0, Math.min(3, sorted.length));
-      const ings = base.map((x) => ({
-        name: x.name,
-        amount: Math.min(x.qty, Math.max(1, Math.round((x.qty / 2) * 10) / 10)),
-        unit: x.unit,
-        inventoryId: x.id,
-      }));
-      const title = `${base.map((x) => x.name).slice(0, 2).join('·')} 저염 ${mealType} 정식`;
-      recipes.push({
-        title,
-        summary: `남은 재고(${base.map((x) => x.name).join(', ')}) 활용${request ? ` · ${request}` : ''}`,
-        timeMinutes: 15,
-        difficulty: '쉬움',
-        servings,
-        healthReason: `냉장고 보유 재료를 우선 소진하고, 나트륨(${sodiumLimit}mg 이하)·당류(${sugarLimit}g 이하) 제한에 맞춰 조리합니다.`,
-        ingredients: ings,
-        steps: [
-          `${ings.map((x) => x.name).join(', ')}을(를) 손질해 한입 크기로 썹니다.`,
-          '기름과 소금은 최소화하고 마늘·후추·채소 육수로 감칠맛을 냅니다.',
-          '완성 후 구성원별 식사량과 제한 항목에 맞춰 덜어 담습니다.',
-        ],
-        nutritionPerServing: { kcal: Math.min(kcalPer, 420), carbs: 35, protein: 24, fat: 10, sugar: 4, fiber: 5, sodium: Math.min(450, sodiumLimit) },
-        familyPlan: makeFamilyPlan(title),
-        cautions: [`한 끼 나트륨 ${sodiumLimit}mg 이하 유지 (API 키 입력 시 AI 맞춤 창작 레시피로 확장됩니다).`],
-      });
-    }
-    return recipes;
-  }
-
-  async function generateRecipes({ inventory, analysis, family, mealType, servings, request, count }) {
-    const inv = inventory.filter((i) => i.qty > 0).map((i) => ({
+  async function generateRecipes({ inventory, analysis, mealType, servings, request, count, note = "" }) {
+    const safety = Safety.table();
+    // 알레르기 재료는 아예 AI에 보내지 않는다
+    const inv = inventory.filter((i) => i.qty > 0 && !safety.allergyHits([i.name]).length).map((i) => ({
       id: i.id, name: i.name, qty: +i.qty.toFixed(2), unit: i.unit, category: i.category,
       daysToExpiry: Forecast.predict(i, Store.get()).daysToExpiry,
     }));
-    const fam = family && family.count > 1 ? family : null;
-    if (!IN_CLAUDE && !Store.get().settings.apiKey) {
-      return buildOfflineRecipes({ inv, analysis, fam, mealType, servings, request, count });
-    }
     const per = analysis ? Math.round(analysis.targets.kcal / 3) : null;
     const health = analysis
-      ? `선택 구성원 건강 상태:\n${analysis.flags.map((f) => `- ${f.title}: ${f.detail}`).join('\n')}\n` +
-        `하루 목표: ${Object.entries(analysis.targets).map(([k, v]) => `${Nutrition.LABELS[k][0]} ${v}${Nutrition.LABELS[k][1]}`).join(', ')}\n` +
+      ? `검진 수치 기반 식단 관리 포인트:\n${analysis.flags.map((f) => `- ${f.title}: ${f.detail}`).join('\n')}\n` +
+        `하루 목표: ${Object.entries(analysis.targets).map(([k, v]) => `${Nutrition.label(k, analysis)} ${v}${Nutrition.LABELS[k][1]}`).join(', ')}\n` +
         `한 끼 목표 열량 약 ${per}kcal, 한 끼 나트륨 ${Math.round(analysis.targets.sodium / 3)}mg 이하.\n` +
-        `권장 식품: ${analysis.recommend.join(', ') || '-'}\n피할 식품: ${analysis.avoid.join(', ') || '-'}`
+        `권장 식품: ${analysis.recommend.join(', ') || '-'}\n피할 식품: ${analysis.avoid.join(', ') || '-'}\n` +
+        `건강 조건이 서로 부딪히면 더 엄격한 제한을 따르세요. 피할 식품은 냉장고에 있거나 유통기한이 임박했어도 레시피에 쓰지 마세요.` +
+        (analysis.ckd ? ' 신장 지표를 고려해 단백질·칼륨·인 제한을 최우선으로 하세요.' : '')
       : '건강검진 정보 없음 — 일반 성인 기준 균형 식단.';
-
-    // 가족 공동 식단: 전원의 목표·제한을 한 번에 전달하고, 구성원별 배분을 함께 받습니다.
-    const familyBlock = fam
-      ? `\n\n[가족 공동 식단] 구성원 ${fam.count}명 전원을 한 번에 만족해야 합니다.\n` +
-        fam.members.map((m) => {
-          const t = m.a.targets;
-          const managed = m.a.flags.filter((f) => f.level !== 'ok').map((f) => f.title).join(' / ') || '없음';
-          return `- ${m.profile.name}(${m.profile.relation}${m.profile.age ? `, ${m.profile.age}세` : ''})` +
-            ` | 한 끼 열량 ${Math.round(t.kcal / 3)}kcal, 단백질 ${Math.round(t.protein / 3)}g, 나트륨 ${Math.round(t.sodium / 3)}mg 이하, 당류 ${Math.round(t.sugar / 3)}g 이하, 포화지방 ${Math.round(t.satFat / 3)}g 이하` +
-            ` | 관리 항목: ${managed}` +
-            ` | 권장: ${m.a.recommend.join(', ') || '-'} | 제한: ${m.a.avoid.join(', ') || '-'}`;
-        }).join('\n') +
-        `\n공통 상한(가장 엄격한 구성원 기준): ${Object.entries(fam.strict).map(([k, v]) => `${Family.LIMIT_LABEL[k] || Nutrition.LABELS[k][0]} ${v}${Nutrition.LABELS[k][1]}`).join(', ')}` +
-        `\n공통 권장: ${fam.recommend.join(', ') || '-'}\n공통 제한: ${fam.avoid.join(', ') || '-'}` +
-        (fam.conflicts.length ? `\n구성원 간 상충: ${fam.conflicts.map((c) => `${c.food}(${c.against.join('·')} 제한)`).join(', ')}` : '')
-      : '';
 
     const out = await askJson({
       effort: 'medium',
       schema: RECIPE_SCHEMA,
-      system: '당신은 임상영양사이자 한식 요리사입니다. 사용자의 건강검진 결과에 맞춘 실용적인 가정식 레시피를 제안합니다. 영양 수치는 식품성분표 기준의 현실적인 추정치로 작성합니다.',
+      system: '당신은 한식 요리사입니다. 주어진 영양 목표에 맞춘 실용적인 가정식 레시피를 제안합니다. 영양 수치는 식품성분표 기준의 현실적인 추정치로 작성합니다.',
       prompt:
-          `${health}${familyBlock}\n\n냉장고 재고(JSON):\n${JSON.stringify(inv)}\n\n` +
-          `요청: ${mealType} 메뉴 ${count}가지, 각 ${servings}인분.${fam ? ` 가족 ${fam.count}명이 한 끼에 1인분씩 먹습니다.` : ''}${request ? ` 추가 요청: ${request}` : ''}\n` +
+          `${safety.prompt ? `${safety.prompt}\n\n` : ''}${health}${note ? `\n${note}` : ""}\n\n냉장고 재고(JSON):\n${JSON.stringify(inv)}\n\n` +
+          `요청: ${mealType} 메뉴 ${count}가지, 각 ${servings}인분.${request ? ` 추가 요청: ${request}` : ''}\n` +
           '규칙:\n' +
           '1. 냉장고 재고를 최대한 활용하고, 유통기한이 임박한(daysToExpiry가 작은) 재료를 우선 사용하세요.\n' +
           '2. 재고에 있는 재료는 inventoryId에 그 id를 넣고, amount/unit은 반드시 재고와 같은 단위로 쓰세요. 재고량을 넘지 마세요.\n' +
           '3. 부족한 재료는 inventoryId를 빈 문자열로 두세요. 기본 양념(소금, 물)은 제외하되 간장·고추장 등은 포함하세요. 부족 재료는 꼭 필요한 최소한으로.\n' +
-          '4. 건강 상태의 제한(나트륨, 당류, 포화지방, 칼륨 등)을 반드시 지키고, healthReason에 근거를 쓰세요.\n' +
-          '5. steps는 초보자도 따라 할 수 있게 구체적으로.\n' +
-          (fam
-            ? '6. 구성원 중 한 사람이라도 피해야 하는 재료는 요리 전체에 넣지 마세요. 꼭 필요하면 그 사람 몫만 따로 조리하는 방법을 adjustments에 쓰세요.\n' +
-              '7. familyPlan에는 구성원을 한 명도 빠뜨리지 말고, 각자의 1회 조리분 배분량(portion, 인분 단위 숫자)과 그 사람만의 조정(간·소금·양념 양, 반찬 추가, 건더기 위주 등), 주의사항 한 줄(note)을 넣으세요. portion 합계는 servings와 같아야 합니다.\n' +
-              '8. cautions에는 조리·배식 때 지킬 공통 주의사항을 2~4개 쓰세요. (예: 국물은 건더기 위주로, 간은 조리 후 각자 몫에서)\n'
-            : '6. familyPlan은 빈 배열로 두고, cautions에는 이 요리의 주의사항을 1~3개 쓰세요.\n'),
+          '4. 식단 관리 포인트의 제한(나트륨, 당류, 포화지방, 칼륨 등)을 반드시 지키고, healthReason에는 영양 목표에 어떻게 맞췄는지만 쓰세요. title·summary·healthReason·steps에 병명, 진단, 치료·예방 효과, 수치 개선 효과를 쓰지 마세요.\n' +
+          '5. steps는 초보자도 따라 할 수 있게 구체적으로.',
     });
     const recipes = Array.isArray(out?.recipes) ? out.recipes : [];
     // 모드와 무관하게 필드 보정 (아티팩트 모드는 스키마 강제가 없음)
     return recipes.filter((r) => r && r.title).map((r) => ({
       ...r,
+      title: Nutrition.safeText(r.title, '균형 가정식'),
       ingredients: (r.ingredients || []).map((i) => ({ name: String(i.name || ''), amount: +i.amount || 0, unit: String(i.unit || ''), inventoryId: String(i.inventoryId || '') })),
       steps: (r.steps || []).map(String),
-      // 가족 배분·주의사항은 모드와 무관하게 형태를 보정
-      familyPlan: (r.familyPlan || []).filter((p) => p && (p.name || p.profileId)).map((p) => ({
-        profileId: String(p.profileId || ''),
-        name: String(p.name || ''),
-        portion: +p.portion || 0,
-        adjustments: (p.adjustments || []).map(String).filter(Boolean),
-        note: String(p.note || ''),
-      })),
-      cautions: (r.cautions || []).map(String).filter(Boolean),
-      nutritionPerServing: Object.fromEntries(['kcal', 'carbs', 'protein', 'fat', 'sugar', 'fiber', 'sodium'].map((k) => [k, +(r.nutritionPerServing || {})[k] || 0])),
+      nutritionPerServing: { ...microOf(r.nutritionPerServing), ...Object.fromEntries(['kcal', 'carbs', 'protein', 'fat', 'sugar', 'fiber', 'sodium'].map((k) => [k, +(r.nutritionPerServing || {})[k] || 0])) },
     }));
   }
 
-  // 웹 검색 가능 여부: Claude 앱 내부가 아니고, 설정 탭에 API 키가 입력되어 있을 때만 실시간 가격 검색
-  const canSearchWeb = () => !IN_CLAUDE && Boolean(Store.get().settings.apiKey);
+  // 웹 검색 가능 여부: Claude 앱 안에서는 페이지가 외부 사이트에 접속할 수 없어 실시간 가격 검색 불가
+  const canSearchWeb = () => !IN_CLAUDE;
 
   // ── 4. 부족 재료 웹 검색 → 상품·가격·링크 ──
   async function searchProducts(items) {
-    const isSupp = (i) => i.kind === 'supplement';
-    const hasSupp = items.some(isSupp);
-    const list = items.map((i) => `- ${i.name}${isSupp(i) ? ` (건강기능식품 영양제${i.supp && i.supp.pack ? `, ${i.supp.pack}` : ''})` : ''} ${i.qty ? `${i.qty}${i.unit || ''}` : ''}`).join('\n');
+    const list = items.map((i) => `- ${i.name} ${i.qty ? `${i.qty}${i.unit || ''}` : ''}`).join('\n');
     const res = await call({
       output_config: { effort: 'medium' },
       tools: [{
@@ -1615,11 +1128,10 @@ const AI = (() => {
       messages: [{
         role: 'user',
         content:
-          `다음 ${hasSupp ? '식재료·건강기능식품(영양제)' : '식재료'}를 한국 온라인 장보기 사이트(쿠팡, 네이버쇼핑, 마켓컬리, SSG, 이마트몰, 홈플러스, iHerb 등)에서 웹 검색해 구매 후보를 찾아 주세요.\n${list}\n\n` +
-          '건강기능식품은 성분명·함량(예: rTG 1000mg, 60캡슐)이 같은 제품을 찾고, 처방약·의약품은 제외하세요.\n' +
+          `다음 식재료를 한국 온라인 장보기 사이트(쿠팡, 네이버쇼핑, 마켓컬리, SSG, 이마트몰, 홈플러스 등)에서 웹 검색해 구매 후보를 찾아 주세요.\n${list}\n\n` +
           '품목마다 최대 3개 후보. 반드시 검색 결과에서 실제로 확인한 상품 페이지 URL과 가격만 쓰고, 지어내지 마세요. 가격을 확인 못 했으면 price를 0으로.\n' +
           '마지막에 아래 형식의 JSON 하나만 ```json 코드블록으로 출력하세요:\n' +
-          '{"results":[{"item":"품목명","category":"' + [...CATEGORIES, '건강보조식품'].join('|') + ' 중 하나","options":[{"store":"쇼핑몰","productName":"상품명","price":숫자(원),"amount":"용량/수량","url":"https://..."}]}]}',
+          '{"results":[{"item":"품목명","category":"' + CATEGORIES.join('|') + ' 중 하나","options":[{"store":"쇼핑몰","productName":"상품명","price":숫자(원),"amount":"용량/수량","url":"https://..."}]}]}',
       }],
     });
     const parsed = extractJson(textOf(res));
@@ -1693,25 +1205,6 @@ const AI = (() => {
   ];
   const searchLinks = (name) => SHOP_LINKS.map(([n, u]) => `<a class="btn sm" target="_blank" rel="noopener" href="${u}${encodeURIComponent(name)}">${n}</a>`).join('');
 
-  // ── 쿠팡 파트너스(AF1335688) 추천 상품 · 공정위 대가성 문구 ──
-  const COUPANG_DISCLOSURE = '이 페이지의 추천 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
-  const AFFILIATE_PRODUCTS = [
-    { name: '얼라이브 원스데일리 포 맨 멀티비타민 80정', note: '남성 종합비타민 · 하루 1정', price: 29900, url: 'https://link.coupang.com/a/i3LQgWHokK' },
-    { name: '락토핏 다이어트 유산균 60p', note: '장 건강·체지방 · 하루 1포', price: 13400, url: 'https://link.coupang.com/a/i3L4o7g4dM' },
-    { name: '나우푸드 울트라 오메가3 180정', note: '혈행·중성지방 · 하루 2정', price: 35480, url: 'https://link.coupang.com/a/i3L89HMuK4' },
-  ];
-  const affiliateSection = () => `<div class="card" id="aff-section">
-    <div class="spread"><h2>🛒 쿠팡 추천 건강보조식품 <span class="badge blue">쿠팡 파트너스</span></h2>
-      <span class="small muted">링크를 누르면 쿠팡 상품 페이지로 이동합니다</span></div>
-    <div class="aff-grid">${AFFILIATE_PRODUCTS.map((p) => `<div class="aff-card">
-      <h3>${esc(p.name)}</h3>
-      <div class="small muted">${esc(p.note)}</div>
-      <div class="price">${won(p.price)}</div>
-      <a class="btn primary" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-    </div>`).join('')}</div>
-    <p class="small" style="margin:12px 0 0;color:#7a5310">${COUPANG_DISCLOSURE}</p>
-  </div>`;
-
   // ── 데이터 조작 ──
   function addToInventory({ name, qty, unit, category, shelfLifeDays }, mode = 'add') {
     Store.update((s) => {
@@ -1730,76 +1223,24 @@ const AI = (() => {
     });
   }
 
-  // 쇼핑 목록에 담기 — 식재료와 영양제를 같은 목록에서 자동 쇼핑으로 처리합니다.
-  // 영양제는 kind='supplement', supp={key, pack, packServings, perDay, dose, timing, profiles[]} 를 함께 저장합니다.
-  function addToShopping({ name, qty, unit, category, reason, due, kind = 'food', supp = null }) {
+  function addToShopping({ name, qty, unit, category, reason, due }) {
     Store.update((s) => {
       const k = Forecast.key(name);
       const ex = s.shopping.find((i) => Forecast.key(i.name) === k && i.status !== 'bought');
       if (ex) {
         if (unit === ex.unit) ex.qty = Math.max(ex.qty || 0, qty || 0);
-        if (reason && !(ex.reason || '').includes(reason)) ex.reason = ex.reason ? `${ex.reason}, ${reason}` : reason;
+        if (!ex.reason.includes(reason)) ex.reason += ', ' + reason;
         if (due && (!ex.due || due < ex.due)) ex.due = due;
-        if (kind === 'supplement' && supp) {
-          ex.kind = 'supplement';
-          const cur = ex.supp || {};
-          const profiles = [...(cur.profiles || [])];
-          (supp.profiles || []).forEach((pr) => { if (!profiles.some((x) => x.id === pr.id)) profiles.push(pr); });
-          ex.supp = {
-            ...cur, ...supp,
-            // 같은 성분을 여러 구성원이 담으면 더 긴 포장·더 낮은 1일 복용량 기준으로 합칩니다.
-            packServings: Math.max(cur.packServings || 0, supp.packServings || 0),
-            perDay: Math.min(cur.perDay || 99, supp.perDay || 99) || 1,
-            profiles,
-          };
-        }
         return;
       }
-      s.shopping.push({
-        id: uid(), name, qty: qty || 1, unit: unit || '개', category: category || '', reason: reason || '',
-        due: due || Date.now(), status: 'todo', options: [], selected: null, kind, supp: supp || null,
-      });
+      s.shopping.push({ id: uid(), name, qty: qty || 1, unit: unit || '개', category: category || '', reason, due: due || Date.now(), status: 'todo', options: [], selected: null });
     });
   }
 
-  // 영양제 구매 완료 → 보유·복용 관리에 등록 (잔여 일수는 servings / perDay 로 계산)
-  function addSupplementStock(item) {
-    const sup = item.supp || {};
-    if (!sup.key) return;
-    Store.update((s) => {
-      if (!Array.isArray(s.supplements)) s.supplements = [];
-      if (!Array.isArray(s.suppIntake)) s.suppIntake = [];
-      const packs = Math.max(1, Math.round(+item.qty || 1));
-      const packServings = Math.max(1, +sup.packServings || 30);
-      const perDay = Math.max(1, +sup.perDay || 1);
-      const profiles = Array.isArray(sup.profiles) ? sup.profiles : [];
-      const ex = s.supplements.find((x) => x.key === sup.key);
-      if (ex) {
-        ex.packs = (+ex.packs || 1) + packs;
-        ex.servings = (+ex.servings || 0) + packs * packServings;
-        ex.purchasedAt = Date.now();
-        if (sup.dose) ex.dose = sup.dose;
-        ex.forProfiles = ex.forProfiles || [];
-        profiles.forEach((pr) => { if (!ex.forProfiles.some((x) => x.id === pr.id)) ex.forProfiles.push(pr); });
-        return;
-      }
-      s.supplements.push({
-        id: uid(), key: sup.key, name: item.name, unit: item.unit || '병',
-        pack: sup.pack || '', packs, packServings, perDay, servings: packs * packServings,
-        dose: sup.dose || '', timing: sup.timing || '', upper: sup.upper || '',
-        forProfiles: profiles, purchasedAt: Date.now(), startedAt: Date.now(),
-      });
-    });
-  }
-
-  // 구성원별 오늘 섭취 합계 (profileId가 없는 예전 기록은 첫 구성원 몫으로 계산)
-  function todayIntake(s, profileId) {
+  function todayIntake(s) {
     const t0 = startOfToday();
-    const first = (s.profiles[0] || {}).id;
     const sum = { kcal: 0, carbs: 0, protein: 0, fat: 0, sugar: 0, fiber: 0, sodium: 0 };
-    s.meals
-      .filter((m) => m.ts >= t0 && (m.profileId ? m.profileId === profileId : profileId === first))
-      .forEach((m) => Object.keys(sum).forEach((k) => (sum[k] += m.nutrition[k] || 0)));
+    Family.mealsOf(s).filter((m) => m.ts >= t0).forEach((m) => Object.keys(sum).forEach((k) => (sum[k] += m.nutrition[k] || 0)));
     return sum;
   }
 
@@ -1813,55 +1254,105 @@ const AI = (() => {
   // ════════════════ 화면 ════════════════
   const VIEWS = {};
 
+  // 누구의 화면인지 고르는 줄 (가족이 2명 이상일 때)
+  function whoBar() {
+    const l = Family.list();
+    if (l.length < 2) return '';
+    return `<div class="who">${l.map((p) => `<button class="btn sm ${p.id === Family.active().id ? 'on' : ''}" data-action="who" data-id="${esc(p.id)}" aria-pressed="${p.id === Family.active().id}">${esc(p.name)}</button>`).join('')}</div>`;
+  }
+  function familyCard() {
+    const l = Family.list();
+    return `<div class="card"><div class="spread"><h2>가족 식탁 <span class="badge">${l.length}명</span></h2><button class="btn sm" data-action="member-add">+ 구성원</button></div>
+      ${l.map((p) => {
+        const a = Nutrition.analyze(p.health, p.safety), S = Safety.profile(p.safety);
+        return `<div class="list-item"><div><b>${esc(p.name)}</b> <span class="small muted">${esc(p.relation)}</span><br>
+          ${a ? '<span class="badge green">검진 입력됨</span>' : Nutrition.isMinor(p.health) ? '<span class="badge">만 19세 미만</span>' : '<span class="badge amber">검진 입력 전</span>'}
+          ${S.confirmed ? '<span class="badge green">알레르기·약 확인됨</span>' : '<span class="badge amber">알레르기·약 확인 필요</span>'}</div>
+          <div class="row"><button class="btn sm" data-action="member-edit" data-id="${esc(p.id)}">이름</button>${l.length > 1 ? `<button class="btn sm danger" data-action="member-del" data-id="${esc(p.id)}">삭제</button>` : ''}
+          <button class="btn sm primary" data-action="member-open" data-id="${esc(p.id)}">검진·알레르기 입력</button></div></div>`;
+      }).join('')}
+      <p class="small muted">검진 수치와 알레르기·복용약은 사람마다 따로 저장됩니다.</p></div>`;
+  }
+  function startCard(s) {
+    const steps = [['건강수치 입력', !!(Nutrition.analyze(s.health) && Safety.current().confirmed), 'health'], ['냉장고 재료 등록', s.inventory.some((i) => i.qty > 0), 'fridge'], ['레시피 추천받기', s.recipes.length > 0, 'recipes']];
+    if (steps.every((x) => x[1])) return '';
+    const next = steps.find((x) => !x[1]);
+    return `<div class="card"><h2>3단계로 시작하세요</h2><ol class="steps">${steps.map(([t, d], i) => `<li class="${d ? 'done' : ''}"><i>${d ? '✓' : i + 1}</i><span>${t}</span></li>`).join('')}</ol>
+      <div class="row"><button class="btn primary" data-action="go" data-tab="${next[2]}">다음: ${next[0]}</button><button class="btn" data-action="demo">샘플 데이터로 둘러보기</button></div></div>`;
+  }
+  // 먹고 있는 영양제: 사용자가 가진 제품을 직접 적는 기록장 (앱이 제품이나 양을 정하지 않음)
+  const today = () => new Date().toLocaleDateString('sv');
+  function suppCard(s) {
+    const me = Family.active(), mine = s.supps.filter((x) => x.pid === me.id);
+    return `<div class="card"><h2>먹고 있는 영양제 <span class="badge">${mine.length}</span></h2>
+      <p class="small muted">이미 드시고 있는 제품을 기록합니다. 먹는 양은 포장이나 의사·약사의 안내를 따르세요.</p>
+      ${mine.map((x) => {
+        const done = x.taken?.day === today(), days = Math.floor(x.left / x.perDay);
+        return `<div class="list-item"><div><b>${esc(x.name)}</b> <span class="small muted">하루 ${round(x.perDay)} · 남은 양 ${round(x.left)}</span> <span class="badge ${days <= 7 ? 'amber' : ''}">약 ${days}일분</span></div>
+          <div class="row"><button class="btn sm ${done ? '' : 'primary'}" data-action="supp-take" data-id="${x.id}" ${!done && x.left <= 0 ? 'disabled' : ''}>${done ? '✓ 오늘 먹음 (취소)' : '오늘 먹음'}</button><button class="btn sm danger" data-action="supp-del" data-id="${x.id}">삭제</button></div></div>`;
+      }).join('')}
+      <form id="supp-add" class="form-grid" style="margin-top:10px">
+        <label class="field">제품 이름<input name="name" required></label>
+        <label class="field">하루 먹는 양 (정·포)<input type="number" name="perDay" min="0.5" step="0.5" value="1" required></label>
+        <label class="field">남은 양 (정·포)<input type="number" name="left" min="0" step="0.5" required></label>
+        <button class="btn" type="submit" style="align-self:end">추가</button></form></div>`;
+  }
+
+  // 부족해 보이는 영양소: 식품을 먼저 안내하고, 영양제는 외부 전문 서비스로만 연결 (건강정보는 넘기지 않음)
+  function gapCard(s) {
+    const g = Nutrition.gaps(s);
+    const body = g.consult && !g.list.length
+      ? `<p class="small muted">${esc(g.consult)}을(를) 고려해 영양소 보충은 앱에서 안내하지 않습니다.</p>`
+      : !g.enough ? `<div class="empty">요리 완료를 ${Nutrition.MIN_MEALS}번 이상 기록하면 부족해 보이는 영양소를 알려드려요. (최근 7일 ${g.meals}번)</div>`
+      : !g.list.length ? '<div class="empty">기록한 식사에서 크게 부족해 보이는 영양소가 없어요.</div>'
+      : g.list.map((x) => `<div class="list-item" style="display:block">${meter(x.name, x.avg, x.target, x.unit)}
+          ${x.foods.length ? `<div class="ing">${x.foods.map((f) => `<span class="chip have">${esc(f)}</span>`).join('')}</div>` : '<div class="small muted">맞는 식품은 의료진과 상의하세요.</div>'}</div>`).join('')
+        + '<p class="small muted">기록한 식사의 한 끼 평균과 목표를 비교한 추정값입니다. 먼저 위 식품으로 채워 보세요.</p>';
+    const next = g.consult ? `<div class="flag warn"><b>영양제는 의사·약사와 먼저 상의하세요</b><span class="small">${esc(g.consult)}에 따라 맞지 않는 영양제가 있을 수 있습니다.</span></div>`
+      : !g.list.length ? ''
+      : !g.confirmed ? '<div class="notice">영양제를 알아보기 전에 <a href="#health">알레르기와 복용약을 먼저 확인</a>해 주세요.</div>'
+      : '<button class="btn" data-action="go" data-tab="medicok">메디콕 추천받기 →</button>';
+    return `<div class="card"><h2>부족해 보이는 영양소</h2>${body}${next}</div>`;
+  }
+
+  VIEWS.medicok = () => {
+    const s = Store.get(), a = Nutrition.analyze(s.health);
+    const tail = suppCard(s);
+    const head = whoBar() + '<h1>메디콕 추천받기</h1><div class="notice">메디콕은 다른 회사가 운영하는 맞춤 영양제 서비스입니다. 버튼을 누르면 외부 사이트가 열리며, 이 앱의 건강정보는 전달되지 않습니다.</div>';
+    const step = (title, text, label) => `${head}<div class="card"><h2>${title}</h2><p class="muted">${text}</p><button class="btn primary" data-action="go" data-tab="health">${label}</button></div>${tail}`;
+    if (Nutrition.isMinor(s.health)) return `${head}<div class="card"><div class="flag warn"><b>만 19세 미만은 의사·약사와 상의하세요</b><span class="small">성장기에는 추천 페이지로 바로 연결하지 않습니다.</span></div></div>${tail}`;
+    if (!a) return step('건강검진 입력이 먼저예요', '영양제가 맞지 않을 수 있는 수치가 있는지 먼저 확인합니다.', '건강검진 입력하기');
+    const g = Nutrition.gaps(s), p = Safety.current();
+    if (!p.confirmed) return step('알레르기·복용약 확인이 먼저예요', '약이나 알레르기에 따라 피해야 하는 영양제가 있습니다.', '알레르기·복용약 확인하기');
+    const row = (l, v) => `<div class="list-item"><span class="muted">${l}</span><b style="text-align:right">${esc(v)}</b></div>`;
+    const info = `<div class="card"><h2>설문할 때 참고하세요</h2>
+      ${row('부족해 보이는 영양소', a.ckd ? '의료진과 상의' : g.list.map((x) => x.name).join(', ') || (g.enough ? '크게 부족한 항목 없음' : '식사 기록이 더 필요해요'))}
+      ${row('알레르기', p.allergens.join(', ') || '없음')}
+      ${row('복용 중인 약', [...p.notes.map((m) => m.label), ...p.unknownMeds].join(', ') || '없음')}
+      <p class="small muted">메디콕 화면에서 직접 입력하세요. 자동으로 보내지 않습니다.</p></div>`;
+    if (g.consult) return `${head}${info}<div class="card"><div class="flag warn"><b>영양제는 의사·약사와 먼저 상의하세요</b><span class="small">${esc(g.consult)}에 따라 맞지 않는 영양제가 있을 수 있어 추천 페이지로 바로 연결하지 않습니다. 위 내용을 의사나 약사에게 보여 주세요.</span></div></div>${tail}`;
+    return `${head}${info}<div class="card"><h2>메디콕에서 추천받기</h2>
+      <ol><li>아래 버튼을 눌러 메디콕을 엽니다.</li><li>‘빠르게’ 또는 ‘정확하게’ 추천받기를 고릅니다.</li><li>추천 결과를 확인하고, 구매 여부는 직접 결정합니다.</li></ol>
+      <a class="btn primary big" href="https://www.medicok.co.kr/Survey/PackageMethod.aspx" target="_blank" rel="noopener noreferrer">메디콕 열기 ↗</a>
+      <p class="small muted">임신·수유 중이거나 질환이 있으면 구매 전에 의사·약사와 상의하세요.</p></div>${tail}`;
+  };
+
   VIEWS.home = () => {
     const s = Store.get();
-    const active = Profiles.active(s);
-    const a = active ? Nutrition.analyze(active) : null;
-    const intake = todayIntake(s, active ? active.id : null);
-    const fam = Family.combine(s.profiles);
-    const familyMode = fam && fam.count > 1;
+    const a = Nutrition.analyze(s.health);
+    const intake = todayIntake(s);
     const expiring = s.inventory.map((i) => ({ i, p: Forecast.predict(i, s) })).filter((x) => x.i.qty > 0 && x.p.daysToExpiry <= 3).sort((x, y) => x.p.daysToExpiry - y.p.daysToExpiry);
     const groups = Forecast.schedule(s);
     const nextShop = groups[0];
     const todo = s.shopping.filter((i) => i.status === 'todo').length;
     const carted = s.shopping.filter((i) => i.status === 'carted').length;
-    const firstTime = !a && !s.inventory.length;
 
     return `
-      <h1>오늘의 건강 식탁</h1>
-      <section class="card hero${firstTime ? '' : ' compact'}">
-        <span class="hero-kicker">처음이세요? 3단계면 바로 결과가 나와요</span>
-        <p class="hero-line">냉장고 재료 + 내 건강수치 → 오늘의 맞춤 식단·영양제 바로 추천</p>
-        <ol class="steps">
-          <li><span class="num">1</span><b>건강수치 입력</b><span class="small">검진표 숫자 또는 사진 한 장</span></li>
-          <li><span class="num">2</span><b>냉장고 재료 확인</b><span class="small">냉장고 사진으로 재고 등록</span></li>
-          <li><span class="num">3</span><b>맞춤 식단·영양제 추천</b><span class="small">장보기 목록까지 이어서</span></li>
-        </ol>
-        <div class="hero-actions">
-          <button class="btn primary lg" data-action="demo">🧪 샘플로 바로 체험하기</button>
-          <button class="btn lg" data-action="go" data-tab="health">직접 입력하기</button>
-        </div>
-        ${firstTime ? '<p class="small hero-note">샘플 체험은 예시 가족·건강검진·냉장고 데이터를 넣어 결과를 바로 보여줍니다. 언제든 <a href="#setup">설정</a>에서 되돌릴 수 있어요.</p>' : ''}
-      </section>
-      <div class="card">
-        <div class="spread"><h2>가족 식탁 <span class="badge">${s.profiles.length}명</span></h2>
-          <div class="row"><button class="btn sm" data-action="go" data-tab="health">프로필 관리</button>
-            <button class="btn sm primary" data-action="profile-add">+ 구성원</button></div></div>
-        <div class="member-bar">
-          ${s.profiles.map((p) => {
-            const pa = Nutrition.analyze(p);
-            const bad = pa ? pa.flags.filter((f) => f.level !== 'ok').length : 0;
-            return `<button class="member ${p.id === s.activeProfileId ? 'active' : ''}" data-action="profile-select" data-id="${p.id}">
-              <b>${esc(p.name)}</b>
-              <span class="small muted">${esc(p.relation)}${pa ? ` · ${pa.targets.kcal}kcal` : ' · 미입력'}</span>
-              <span>${!pa ? '<span class="badge">검진 입력 전</span>' : bad ? `<span class="badge ${bad > 1 ? 'red' : 'amber'}">관리 ${bad}건</span>` : '<span class="badge green">양호</span>'}</span>
-            </button>`;
-          }).join('')}
-        </div>
-        <p class="small muted" style="margin:8px 0 0">${familyMode
-          ? `가족 공통 상한 — ${Object.entries(fam.strict).map(([k, v]) => `${Family.LIMIT_LABEL[k]} ${v}${Nutrition.LABELS[k][1]}`).join(' · ')} (가장 엄격한 구성원 기준) · 레시피 탭에서 ‘가족 공동 식단’을 켜면 전원이 반영됩니다.`
-          : '구성원을 2명 이상 등록하면 레시피가 가족 전원의 제한을 함께 지키고, 1회 조리분을 구성원별로 나눠 줍니다.'}</p>
-      </div>
+      ${whoBar()}<h1>오늘의 건강 식탁</h1>
+      ${startCard(s)}
+      ${(s.health || s.inventory.length) ? safetyNotice() : ''}
+      ${!IN_CLAUDE && !s.settings.apiKey ? `<div class="notice">AI 기능(사진 인식·레시피·웹 쇼핑 검색)을 쓰려면 <a href="#setup">설정</a>에서 Claude API 키를 입력하세요. 기본 레시피는 키 없이 볼 수 있습니다.</div>` : ''}
+      ${familyCard()}
       <div class="grid three">
         <div class="card stat"><div class="l">냉장고 재고</div><div class="v">${s.inventory.filter((i) => i.qty > 0).length}<span class="small muted"> 품목</span></div></div>
         <div class="card stat"><div class="l">유통기한 임박 (3일 이내)</div><div class="v" style="color:${expiring.length ? 'var(--red)' : 'inherit'}">${expiring.length}<span class="small muted"> 품목</span></div></div>
@@ -1869,23 +1360,25 @@ const AI = (() => {
       </div>
       <div class="grid two">
         <div class="card">
-          <h2>오늘 섭취량 vs 목표${active ? `<span class="member-tag">${esc(active.name)}</span>` : ''}</h2>
+          <h2>오늘 섭취량 vs 목표</h2>
           ${a ? `
             ${meter('열량', intake.kcal, a.targets.kcal, 'kcal')}
-            ${meter('단백질', intake.protein, a.targets.protein, 'g')}
+            ${meter('단백질', intake.protein, a.targets.protein, 'g', a.ckd)}
             ${meter('탄수화물', intake.carbs, a.targets.carbs, 'g')}
             ${meter('지방', intake.fat, a.targets.fat, 'g')}
             ${meter('나트륨', intake.sodium, a.targets.sodium, 'mg', true)}
             ${meter('당류', intake.sugar, a.targets.sugar, 'g', true)}
             ${meter('식이섬유', intake.fiber, a.targets.fiber, 'g')}
             <p class="small muted">레시피 탭에서 ‘요리 완료’를 누르면 섭취량이 기록됩니다.</p>`
-          : `<div class="empty">건강검진 정보를 입력하면 맞춤 영양 목표가 계산됩니다.<br><br><button class="btn primary" data-action="go" data-tab="health">건강검진 입력하기</button></div>`}
+          : `<div class="empty">${Nutrition.isMinor(s.health) ? '만 19세 미만은 성인 기준 목표를 계산하지 않습니다.<br>알레르기와 복용약만 레시피에 반영합니다.<br><br>' : ''}건강검진 정보를 입력하면 맞춤 영양 목표가 계산됩니다.<br><br><button class="btn primary" data-action="go" data-tab="health">건강검진 입력하기</button></div>`}
         </div>
         <div class="card">
-          <h2>건강 상태 요약${active ? `<span class="member-tag">${esc(active.name)}</span>` : ''}</h2>
+          <h2>식단 관리 포인트</h2>
           ${a ? a.flags.map((f) => `<div class="flag ${f.level}"><b>${esc(f.title)}</b><span class="small">${esc(f.detail)}</span></div>`).join('') : '<div class="empty">아직 입력된 건강검진 결과가 없습니다.</div>'}
+          <p class="small muted">※ ${Nutrition.DISCLAIMER}</p>
         </div>
       </div>
+      ${a ? gapCard(s) : ''}
       <div class="grid two">
         <div class="card">
           <div class="spread"><h2>빨리 먹어야 할 재료</h2><button class="btn sm primary" data-action="go" data-tab="recipes">이 재료로 레시피 →</button></div>
@@ -1896,114 +1389,103 @@ const AI = (() => {
           ${groups.length ? groups.slice(0, 3).map((g) => `<div class="group-title">${esc(g.label)} <span class="badge">${g.rows.length}</span></div>
             <div class="small muted">${g.rows.map((r) => esc(r.item.name)).join(', ')}</div>`).join('') : '<div class="empty">재고를 등록하면 소진 시기를 예측해 드려요.</div>'}
         </div>
-      </div>
-      ${!IN_CLAUDE && !s.settings.apiKey ? '<p class="small muted" style="text-align:center;margin:2px 0 0">AI 기능(사진 인식·레시피·웹 쇼핑 검색)은 <a href="#setup">설정</a>에서 Claude API 키를 넣으면 켜집니다.</p>' : ''}`;
+      </div>`;
   };
 
+  // 알레르기·복용약 입력 카드 (체크하면 바로 저장, 버튼은 "확인했음" 표시)
+  function safetyCard() {
+    const sf = Store.get().safety || {};
+    const boxes = (name, map) => Object.entries(map).map(([k, v]) =>
+      `<label class="check"><input type="checkbox" name="${name}" value="${k}" ${(sf[name] || []).includes(k) ? 'checked' : ''}> ${esc(v.label)}</label>`).join('');
+    const p = Safety.current();
+    return `<details class="card" ${p.confirmed ? '' : 'open'}>
+      <summary><b>알레르기·복용약</b> ${p.confirmed ? '<span class="badge green">확인됨</span>' : '<span class="badge amber">확인 필요</span>'}</summary>
+      <p class="small muted">${Family.list().length > 1 ? `${esc(Family.active().name)} 님의 내용만 체크하세요. 가족은 위에서 이름을 눌러 따로 입력합니다.` : '함께 먹는 사람이 있으면 홈에서 구성원을 추가해 따로 입력하세요.'} 레시피를 추천받을 때 이 내용이 Claude로 전송됩니다.</p>
+      <form id="safety-form">
+        <fieldset><legend>알레르기 (절대 사용 안 함)</legend>
+          <div class="checks">${boxes('allergies', Safety.ALLERGENS)}</div>
+          <label class="field">목록에 없는 재료 (쉼표로 구분)<input name="allergyText" value="${esc(sf.allergyText || '')}" placeholder="예: 키위, 망고"></label></fieldset>
+        <fieldset><legend>복용 중인 약</legend>
+          <div class="checks">${boxes('meds', Safety.MEDS)}</div>
+          <label class="field">그 밖의 약 이름 (쉼표로 구분)<input name="medText" value="${esc(sf.medText || '')}" placeholder="약 봉투에 적힌 이름"></label></fieldset>
+        ${!Nutrition.analyze(Store.get().health) ? p.notes.map((m) => `<div class="flag warn"><b>${esc(m.title)}</b><span class="small">${esc(m.detail)}</span></div>`).join('') : ''}
+        <button class="btn primary" type="submit">${p.allergens.length || p.meds.size || p.unknownMeds.length ? '확인했습니다' : '해당 없음 / 확인했습니다'}</button>
+      </form>
+      <p class="small muted">모든 약과 음식의 상호작용을 확인하지는 못합니다. 약사나 의료진에게 확인하고, 가공식품은 포장지의 알레르기 표시를 직접 보세요.</p>
+    </details>`;
+  }
+  function readSafety(f, confirmed) {
+    const d = new FormData(f);
+    Store.update((s) => (s.safety = {
+      allergies: d.getAll('allergies'), allergyText: String(d.get('allergyText') || '').trim(),
+      meds: d.getAll('meds'), medText: String(d.get('medText') || '').trim(),
+      confirmed: confirmed ? Date.now() : s.safety?.confirmed || null,
+    }));
+  }
+  // 다시 그려도 저장 전인 검진 입력값이 사라지지 않게 유지
+  function renderKeepingHealth() {
+    const f = $('#health-form');
+    const old = f ? [...new FormData(f)] : [];
+    render();
+    const nf = $('#health-form');
+    if (nf) old.forEach(([k, v]) => { if (nf.elements[k]) nf.elements[k].value = v; });
+  }
+  const allergyBadge = (name) => { const h = Safety.all().allergyHits([name]); return h.length ? ` <span class="badge red">⚠ 알레르기: ${esc(h.join(', '))}</span>` : ''; };
+
   VIEWS.health = () => {
-    const s = Store.get();
-    const active = Profiles.active(s);
-    const h = active || { sex: 'M', activity: 'light' };
-    const a = active ? Nutrition.analyze(active) : null;
-    const fam = Family.combine(s.profiles);
+    const h = Store.get().health || { sex: 'M', activity: 'light' };
+    const a = Nutrition.analyze(h);
     const sections = {};
     Nutrition.LABS.forEach(([k, label, unit, sec]) => (sections[sec] ||= []).push(
       `<label class="field">${label} <span class="small">(${unit})</span><input type="number" step="any" name="${k}" value="${esc(h[k] ?? '')}"></label>`));
     return `
-      <h1>가족 건강검진</h1>
-      <div class="card">
-        <div class="spread"><h2>가족 구성원 <span class="badge">${s.profiles.length}명</span></h2>
-          <button class="btn sm primary" data-action="profile-add">+ 구성원 추가</button></div>
-        <p class="small muted">구성원마다 검진 수치를 따로 저장합니다. 레시피에서 ‘가족 공동 식단’을 켜면 전원의 제한과 목표가 한 번에 반영되고, 가구원 수(${s.profiles.length}명)는 냉장고 소진 예측에도 쓰입니다.</p>
-        <div class="member-bar">
-          ${s.profiles.map((p) => {
-            const pa = Nutrition.analyze(p);
-            const bad = pa ? pa.flags.filter((f) => f.level !== 'ok').length : 0;
-            return `<button class="member ${p.id === s.activeProfileId ? 'active' : ''}" data-action="profile-select" data-id="${p.id}">
-              <b>${esc(p.name)}</b>
-              <span class="small muted">${esc(p.relation)}${p.age ? ` · ${p.sex === 'F' ? '여' : '남'} ${p.age}세` : ''}</span>
-              <span>${!pa ? '<span class="badge">미입력</span>' : bad ? `<span class="badge ${bad > 1 ? 'red' : 'amber'}">${bad}건 관리</span>` : '<span class="badge green">정상</span>'}</span>
-            </button>`;
-          }).join('')}
-        </div>
-        ${active ? `<div class="row" style="margin-top:10px">
-          <span class="small muted">선택된 구성원 <b>${esc(active.name)}</b> (${esc(active.relation)})</span>
-          <button class="btn sm" data-action="profile-edit" data-id="${active.id}">이름·관계 수정</button>
-          ${s.profiles.length > 1 ? `<button class="btn sm danger" data-action="profile-del" data-id="${active.id}">이 구성원 삭제</button>` : ''}
-        </div>` : ''}
-      </div>
+      ${whoBar()}<h1>${Family.list().length > 1 ? `${esc(Family.active().name)} 님 ` : ''}건강검진 데이터</h1>
+      ${Nutrition.isMinor(h) ? '<div class="notice">만 19세 미만에게는 성인 기준의 식단 목표를 적용하지 않습니다. 알레르기와 복용약만 레시피에 반영하며, 성장기 식단은 소아청소년과와 상의하세요.</div>' : ''}
+      ${safetyCard()}
       <div class="grid two">
         <div class="card">
-          <div class="spread"><h2>${esc(h.name || '나')} 검진 수치 입력</h2>
+          <div class="spread"><h2>검진 수치 입력</h2>
             <div class="row">
               ${photoPicker('checkup', '📷 검진표 촬영', { camera: true, cls: 'sm' })}
               ${photoPicker('checkup', '🖼 검진표 불러오기', { cls: 'sm' })}
             </div></div>
           ${ui.checkupStatus ? `<div class="notice">${esc(ui.checkupStatus)}</div>` : ''}
-          <p class="small muted">모르는 항목은 비워두세요. 입력한 항목만 판정에 사용됩니다. 검진표 사진 인식 시 사진이 Claude API로 전송됩니다.</p>
+          <p class="small muted">모르는 항목은 비워두세요. 입력한 항목만 식단 목표 계산에 사용됩니다. 검진표 사진 인식 시 사진이 Claude API로 전송됩니다.</p>
           <form id="health-form">
             <fieldset><legend>기본 정보</legend><div class="form-grid">
-              <label class="field">이름<input name="name" value="${esc(h.name || '')}" required></label>
-              <label class="field">관계<select name="relation">${Profiles.RELATIONS.map((r) => `<option ${h.relation === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
-              <label class="field">성별<select name="sex"><option value="M" ${h.sex !== 'F' ? 'selected' : ''}>남성</option><option value="F" ${h.sex === 'F' ? 'selected' : ''}>여성</option></select></label>
+              <label class="field">성별<select name="sex"><option value="M" ${h.sex === 'M' ? 'selected' : ''}>남성</option><option value="F" ${h.sex === 'F' ? 'selected' : ''}>여성</option></select></label>
               <label class="field">나이<input type="number" name="age" value="${esc(h.age ?? '')}" required></label>
               <label class="field">키 (cm)<input type="number" step="any" name="height" value="${esc(h.height ?? '')}" required></label>
               <label class="field">체중 (kg)<input type="number" step="any" name="weight" value="${esc(h.weight ?? '')}" required></label>
               <label class="field" style="grid-column:1/-1">활동량<select name="activity">${Object.entries(Nutrition.ACTIVITY).map(([k, v]) => `<option value="${k}" ${h.activity === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
             </div></fieldset>
             ${Object.entries(sections).map(([sec, fields]) => `<fieldset><legend>${sec}</legend><div class="form-grid">${fields.join('')}</div></fieldset>`).join('')}
-            <button class="btn primary" type="submit">저장하고 분석하기</button>
+            <button class="btn primary" type="submit">저장하고 식단 목표 보기</button>
           </form>
         </div>
         <div>
           ${a ? `
           <div class="card">
-            <h2>분석 결과</h2>
+            <h2>검진 수치 참고</h2>
             <div class="grid three" style="gap:8px">
               <div class="stat"><div class="l">BMI</div><div class="v">${a.bmi}</div><div class="small">${a.bmiClass}</div></div>
               <div class="stat"><div class="l">기초대사량</div><div class="v">${a.bmr}</div><div class="small">kcal</div></div>
               <div class="stat"><div class="l">목표 섭취열량</div><div class="v">${a.targets.kcal}</div><div class="small">kcal / 일</div></div>
             </div>
-            <h3>건강 상태</h3>
+            <h3>식단 관리 포인트</h3>
             ${a.flags.map((f) => `<div class="flag ${f.level}"><b>${esc(f.title)}</b><span class="small">${esc(f.detail)}</span></div>`).join('')}
           </div>
           <div class="card">
             <h2>하루 영양 목표</h2>
             <table><tr><th>영양소</th><th>하루</th><th>한 끼</th></tr>
-            ${Object.entries(a.targets).map(([k, v]) => `<tr><td>${Nutrition.LABELS[k][0]}</td><td><b>${v}</b> ${Nutrition.LABELS[k][1]}</td><td class="muted">${Math.round(v / 3)} ${Nutrition.LABELS[k][1]}</td></tr>`).join('')}
+            ${Object.entries(a.targets).map(([k, v]) => `<tr><td>${Nutrition.label(k, a)}</td><td><b>${v}</b> ${Nutrition.LABELS[k][1]}</td><td class="muted">${Math.round(v / 3)} ${Nutrition.LABELS[k][1]}</td></tr>`).join('')}
             </table>
-            ${a.recommend.length ? `<h3>많이 드세요</h3><div class="ing">${a.recommend.map((r) => `<span class="chip have">${esc(r)}</span>`).join('')}</div>` : ''}
-            ${a.avoid.length ? `<h3>줄이세요</h3><div class="ing">${a.avoid.map((r) => `<span class="chip missing">${esc(r)}</span>`).join('')}</div>` : ''}
-            <p class="small muted">※ 일반적인 식이 가이드이며 의학적 진단·처방을 대신하지 않습니다. 치료 중인 질환이 있으면 의료진 지시를 따르세요.</p>
-          </div>` : `<div class="card empty">이 구성원의 성별·나이·키·체중을 입력하면<br>건강 상태와 하루 영양 목표가 계산됩니다.</div>`}
+            ${a.recommend.length ? `<h3>챙기면 좋은 식품</h3><div class="ing">${a.recommend.map((r) => `<span class="chip have">${esc(r)}</span>`).join('')}</div>` : ''}
+            ${a.avoid.length ? `<h3>줄이거나 피할 식품</h3><div class="ing">${a.avoid.map((r) => `<span class="chip missing">${esc(r)}</span>`).join('')}</div>` : ''}
+            <p class="small muted">※ ${Nutrition.DISCLAIMER}</p>
+          </div>` : `<div class="card empty">성별·나이·키·체중을 입력하면<br>식단 관리 포인트와 하루 영양 목표가 계산됩니다.</div>`}
         </div>
-      </div>
-      ${fam && fam.count > 1 ? `
-      <div class="card">
-        <div class="spread"><h2>가족 통합 기준 <span class="badge">전원 반영</span></h2>
-          <button class="btn sm primary" data-action="go" data-tab="recipes">가족 식단 만들기 →</button></div>
-        <p class="small muted">한 번에 한 솥을 끓이면 모든 구성원의 제한을 동시에 만족해야 하므로, 공통 상한은 가장 엄격한 구성원의 값을 씁니다. 개인별 배분량은 레시피에서 안내합니다.</p>
-        <div class="table-wrap"><table class="plan-table">
-          <tr><th>구성원</th><th>한 끼 열량</th><th>단백질</th><th>나트륨</th><th>당류</th><th>포화지방</th><th>관리 항목</th></tr>
-          ${fam.perMeal.map((m) => `<tr>
-            <td><b>${esc(m.name)}</b> <span class="small muted">${esc(m.relation)}</span></td>
-            <td>${m.kcal}kcal</td><td>${m.protein}g</td><td>${m.sodium}mg</td><td>${m.sugar}g</td><td>${m.satFat}g</td>
-            <td class="small">${esc(m.flags.slice(0, 2).join(' / ') || '-')}</td></tr>`).join('')}
-          <tr>
-            <td><b>공통 상한</b></td>
-            <td class="small muted">각자 배분</td><td class="small muted">-</td>
-            <td><b>${fam.strict.sodium ?? '-'}mg</b><br><span class="small muted">${esc(fam.strictBy.sodium || '')}</span></td>
-            <td><b>${fam.strict.sugar ?? '-'}g</b><br><span class="small muted">${esc(fam.strictBy.sugar || '')}</span></td>
-            <td><b>${fam.strict.satFat ?? '-'}g</b><br><span class="small muted">${esc(fam.strictBy.satFat || '')}</span></td>
-            <td class="small muted">한 끼 ${Math.round((fam.strict.sodium || 0) / 3)}mg 이하</td>
-          </tr>
-        </table></div>
-        <div class="grid two" style="gap:12px;margin-top:6px">
-          <div><h3>전원에게 좋은 식품</h3><div class="ing">${fam.recommend.slice(0, 16).map((f) => `<span class="chip have">${esc(f)}</span>`).join('') || '<span class="small muted">-</span>'}</div></div>
-          <div><h3>전원이 줄일 식품</h3><div class="ing">${fam.avoid.slice(0, 16).map((f) => `<span class="chip missing">${esc(f)}</span>`).join('') || '<span class="small muted">-</span>'}</div></div>
-        </div>
-        ${fam.conflicts.length ? `<h3>구성원 간 상충</h3>${fam.conflicts.map((c) => `<div class="flag warn"><b>${esc(c.food)}</b><span class="small">${esc(c.against.join(', '))} 님이 피해야 하는 식품입니다 — 전원 공통 재료로 쓰지 말고 그 사람 몫에서만 빼세요.</span></div>`).join('')}` : ''}
-      </div>` : ''}`;
+      </div>`;
   };
 
   VIEWS.fridge = () => {
@@ -2068,7 +1550,7 @@ const AI = (() => {
         ${rows.length ? `<div class="table-wrap"><table>
           <tr><th>재료</th><th>수량</th><th>유통기한</th><th>예상 소진일</th><th>재구매</th><th></th></tr>
           ${rows.map(({ i, p }) => `<tr>
-            <td><b>${esc(i.name)}</b> <span class="badge">${esc(i.category)}</span></td>
+            <td><b>${esc(i.name)}</b> <span class="badge">${esc(i.category)}</span>${allergyBadge(i.name)}</td>
             <td><span class="qty"><input type="number" step="any" value="${round(i.qty)}" data-change="inv-qty" data-id="${i.id}"> ${esc(i.unit)}</span></td>
             <td>${ddayBadge(p.daysToExpiry)}</td>
             <td>${i.qty <= 0 ? '<span class="badge red">소진</span>' : `${fmtDate(p.runout)} <span class="small muted">(하루 ${round(p.rate, 2)}${esc(i.unit)})</span>`}</td>
@@ -2079,25 +1561,23 @@ const AI = (() => {
       </div>`;
   };
 
-  function recipeCard(r, idx, s, a, activeName) {
+  function recipeCard(r, idx, s, a) {
     const per = a ? (k) => Math.round(a.targets[k] / 3) : null;
     const status = r.ingredients.map((ing) => {
       const inv = ing.inventoryId && s.inventory.find((i) => i.id === ing.inventoryId);
-      if (!inv) return { ing, have: false, need: ing.amount, unit: ing.unit };
+      if (!inv) return { ing, have: !!ing.inFridge, need: ing.amount, unit: ing.unit };
       const need = Forecast.convert(ing.amount, ing.unit, inv.unit);
       return inv.qty >= need ? { ing, have: true } : { ing, have: false, need: round(need - inv.qty), unit: inv.unit, partial: true };
     });
     const missing = status.filter((x) => !x.have);
     const n = r.nutritionPerServing;
-    const plan = Array.isArray(r.familyPlan) ? r.familyPlan : [];
-    const planSum = plan.reduce((sum, p) => sum + (+p.portion || 0), 0);
-    const planMismatch = plan.length > 0 && Math.abs(planSum - r.servings) > 0.01;
-    const cautions = Array.isArray(r.cautions) ? r.cautions : [];
+    const chk = Safety.table().checkRecipe(r);
+    if (chk.allergy.length || chk.med.length) return `<div class="card"><div class="flag danger"><b>레시피를 숨겼습니다</b><span class="small">${esc([chk.allergy.length ? `알레르기: ${chk.allergy.join(', ')}` : '', chk.med.length ? `복용약 주의: ${chk.med.join(', ')}` : ''].filter(Boolean).join(' / '))} 때문에 추천하지 않습니다.</span></div></div>`;
     return `<div class="card recipe">
-      <div class="spread"><h2>${esc(r.title)}</h2>
-        <div class="row"><span class="badge">⏱ ${r.timeMinutes}분</span><span class="badge">${esc(r.difficulty)}</span><span class="badge">${r.servings}인분</span></div></div>
-      <p class="muted">${esc(r.summary)}</p>
-      <div class="flag ok"><b>💚 건강 포인트</b><span class="small">${esc(r.healthReason)}</span></div>
+      <div class="spread"><h2>${esc(Nutrition.safeText(r.title, '균형 가정식'))}</h2>
+        <div class="row">${r.basic ? '<span class="badge blue">기본 레시피</span>' : ''}<span class="badge">⏱ ${r.timeMinutes}분</span><span class="badge">${esc(r.difficulty)}</span><span class="badge">${r.servings}인분</span></div></div>
+      <p class="muted">${esc(Nutrition.safeText(r.summary, ''))}</p>
+      <div class="flag ok"><b>💚 식단 포인트</b><span class="small">${esc(Nutrition.safeText(r.healthReason, '입력한 영양 목표에 맞춰 구성한 메뉴입니다.'))}</span></div>
       <div class="grid two" style="gap:12px">
         <div>
           <h3>재료 <span class="small muted">(초록: 냉장고에 있음, 빨강: 부족)</span></h3>
@@ -2106,24 +1586,12 @@ const AI = (() => {
           <ol>${r.steps.map((st) => `<li>${esc(st)}</li>`).join('')}</ol>
         </div>
         <div>
-          <h3>1인분 영양 ${a ? `<span class="small muted">(${esc(activeName || '선택 구성원')} 한 끼 목표 대비)</span>` : ''}</h3>
-          ${a ? `${meter('열량', n.kcal, per('kcal'), 'kcal')}${meter('단백질', n.protein, per('protein'), 'g')}${meter('탄수화물', n.carbs, per('carbs'), 'g')}${meter('지방', n.fat, per('fat'), 'g')}${meter('나트륨', n.sodium, per('sodium'), 'mg', true)}${meter('당류', n.sugar, per('sugar'), 'g', true)}${meter('식이섬유', n.fiber, per('fiber'), 'g')}`
+          <h3>1인분 영양 ${a ? '<span class="small muted">(한 끼 목표 대비)</span>' : ''}</h3>
+          ${a ? `${meter('열량', n.kcal, per('kcal'), 'kcal')}${meter('단백질', n.protein, per('protein'), 'g', a.ckd)}${meter('탄수화물', n.carbs, per('carbs'), 'g')}${meter('지방', n.fat, per('fat'), 'g')}${meter('나트륨', n.sodium, per('sodium'), 'mg', true)}${meter('당류', n.sugar, per('sugar'), 'g', true)}${meter('식이섬유', n.fiber, per('fiber'), 'g')}`
             : `<p class="small">열량 ${n.kcal}kcal · 단백질 ${n.protein}g · 탄수화물 ${n.carbs}g · 지방 ${n.fat}g · 나트륨 ${n.sodium}mg</p>`}
         </div>
       </div>
-      ${plan.length ? `<div style="margin-top:4px">
-        <h3>가족별 배분 <span class="small muted">(1회 조리 ${r.servings}인분 기준)</span></h3>
-        <div class="table-wrap"><table class="plan-table">
-          <tr><th>구성원</th><th>배분</th><th>조정</th><th>주의</th></tr>
-          ${plan.map((p) => `<tr>
-            <td><b>${esc(p.name)}</b></td>
-            <td>${p.portion ? `${round(p.portion)}인분` : '-'}</td>
-            <td class="small">${p.adjustments.length ? p.adjustments.map(esc).join('<br>') : '-'}</td>
-            <td class="small">${esc(p.note || '-')}</td></tr>`).join('')}
-        </table></div>
-        <p ${planMismatch ? 'class="small" style="color:var(--amber)"' : 'class="small muted"'}>배분 합계 ${round(planSum)}인분 ${planMismatch ? `— 조리량 ${r.servings}인분과 다릅니다. 조리 전에 확인하세요.` : `= 조리량 ${r.servings}인분`}</p>
-      </div>` : ''}
-      ${cautions.length ? `<div class="flag warn" style="margin-top:4px"><b>⚠️ 조리·배식 주의사항</b><span class="small">${cautions.map(esc).join('<br>')}</span></div>` : ''}
+      ${Family.on() ? `<h3>가족별 먹는 양 <span class="small muted">(목표 열량으로 계산한 참고값)</span></h3><div class="ing">${Family.portions(r).map((x) => `<span class="chip">${esc(x.name)}: ${esc(x.text)}</span>`).join('')}</div>` : ''}
       <div class="row" style="margin-top:10px">
         <button class="btn primary" data-action="cook" data-idx="${idx}">🍽 요리 완료 (재고 차감·섭취 기록)</button>
         ${missing.length ? `<button class="btn" data-action="recipe-missing" data-idx="${idx}">🛒 부족 재료 ${missing.length}개 쇼핑목록에 추가</button>` : '<span class="badge green">모든 재료 있음</span>'}
@@ -2131,18 +1599,27 @@ const AI = (() => {
     </div>`;
   }
 
+  function safetyNotice() {
+    const p = Safety.table();
+    const wait = Family.eaters().filter((x) => !x.safety?.confirmed).map((x) => x.name);
+    if (!p.confirmed && Family.on()) return `<div class="notice"><b>${esc(wait.join(', '))}</b> 님의 알레르기와 복용약을 아직 확인하지 않았습니다. <a href="#health">건강검진 화면에서 먼저 확인</a>해 주세요.</div>`;
+    if (!p.confirmed) return '<div class="notice">알레르기와 복용약을 아직 확인하지 않았습니다. <a href="#health">건강검진 화면에서 먼저 확인</a>해 주세요.</div>';
+    const parts = [p.allergens.length ? `알레르기(${p.allergens.join(', ')})` : '', p.notes.length ? `복용약(${p.notes.map((m) => m.label).join(', ')})` : ''].filter(Boolean);
+    return parts.length ? `<div class="notice">적용 중: ${esc(parts.join(' · '))} <a href="#health">변경</a></div>` : '';
+  }
+
   VIEWS.recipes = () => {
     const s = Store.get();
-    const active = Profiles.active(s);
-    const a = active ? Nutrition.analyze(active) : null;
-    const fam = Family.combine(s.profiles);
-    const familyReady = !!fam && fam.count > 1;
-    const o = ui.recipeOpts || { mealType: '저녁', servings: Math.max(1, s.profiles.length), count: 3, request: '', family: familyReady };
-    const famOn = !!(o.family && familyReady);
-    const skipped = s.profiles.length - (fam ? fam.count : 0);
+    const a = Nutrition.analyze(s.health);
+    const many = Family.list().length > 1, noGoal = Family.on() ? Family.eaters().filter((p) => !Nutrition.analyze(p.health, p.safety)).map((p) => p.name) : [];
+    const o = ui.recipeOpts || { mealType: '저녁', servings: Math.max(Family.eaters().length, s.settings.household), count: 3, request: '' };
     return `
-      <h1>맞춤 레시피</h1>
-      ${!a ? `<div class="notice">${esc((active && active.name) || '선택된 구성원')} 님의 건강검진 정보가 없어 일반 기준으로 추천합니다. <a href="#health">건강검진 입력</a> 후 더 정확한 맞춤 레시피를 받을 수 있어요.</div>` : ''}
+      ${whoBar()}<h1>맞춤 레시피</h1>
+      ${many ? `<div class="card"><label class="check"><input type="checkbox" data-change="family-table" ${Family.on() ? 'checked' : ''}> <span><b>가족 공동 식단</b> — ${Family.on() ? `${Family.eaters().length}명의 알레르기·복용약·식단 기준을 모두 반영합니다` : `${esc(Family.active().name)} 님 한 사람만 반영합니다`}</span></label>
+        ${noGoal.length ? `<p class="small muted">${esc(noGoal.join(', '))} 님은 알레르기와 복용약만 반영됩니다 (검진 입력 전이거나 만 19세 미만).</p>` : ''}</div>` : ''}
+      ${Family.conflict() ? `<div class="flag danger"><b>공동 식단을 만들 수 없습니다</b><span class="small">${Family.conflict()}</span></div>` : ''}
+      ${safetyNotice()}
+      ${!a ? `<div class="notice">건강검진 정보가 없어 일반 기준으로 추천합니다. <a href="#health">건강검진 입력</a> 후 더 정확한 맞춤 레시피를 받을 수 있어요.</div>` : ''}
       ${!s.inventory.some((i) => i.qty > 0) ? `<div class="notice">냉장고 재고가 비어 있습니다. <a href="#fridge">냉장고 사진을 먼저 등록</a>하세요.</div>` : ''}
       <div class="card">
         <form id="recipe-form" class="form-grid">
@@ -2150,109 +1627,12 @@ const AI = (() => {
           <label class="field">인분<input type="number" name="servings" min="1" max="10" value="${o.servings}"></label>
           <label class="field">추천 개수<input type="number" name="count" min="1" max="5" value="${o.count}"></label>
           <label class="field" style="grid-column:1/-1">추가 요청 (선택)<input name="request" value="${esc(o.request)}" placeholder="예: 15분 안에, 맵지 않게, 국물 요리"></label>
-          <label class="toggle ${famOn ? 'on' : ''} ${familyReady ? '' : 'disabled'}" style="grid-column:1/-1">
-            <input type="checkbox" name="family" ${famOn ? 'checked' : ''} ${familyReady ? '' : 'disabled'}>
-            <span><b>가족 공동 식단 (전원 반영)</b>
-              <span class="small muted" style="display:block">${familyReady
-                ? `${s.profiles.map((p) => esc(p.name)).join(' · ')} ${fam.count}명의 권장·제한과 영양 목표를 합쳐, 1회 조리분의 구성원별 배분량과 주의사항까지 만듭니다.${skipped > 0 ? ` (검진 수치가 없는 ${skipped}명은 제외)` : ''}`
-                : '구성원이 2명 이상이고 검진 수치가 입력되어야 쓸 수 있어요. 건강검진 탭에서 가족을 추가하세요.'}</span></span>
-          </label>
           <button class="btn primary" type="submit" style="grid-column:1/-1">🤖 남은 재료로 건강 레시피 추천받기</button>
+          <button class="btn" type="button" data-action="basic-recipes" style="grid-column:1/-1">기본 레시피 보기 (AI 없이)</button>
         </form>
       </div>
-      ${famOn ? `<div class="notice" style="margin-top:-6px">가족 공통 상한 — ${Object.entries(fam.strict).map(([k, v]) => `${Family.LIMIT_LABEL[k]} ${v}${Nutrition.LABELS[k][1]}`).join(' · ')} (${esc(fam.strictBy.sodium || '')} 기준) · 한 끼 나트륨 ${Math.round(fam.strict.sodium / 3)}mg 이하</div>` : ''}
-      ${s.recipes.length ? s.recipes.map((r, i) => recipeCard(r, i, s, a, active && active.name)).join('') : '<div class="card empty">아직 추천받은 레시피가 없습니다.</div>'}`;
+      ${s.recipes.length ? s.recipes.map((r, i) => recipeCard(r, i, s, a)).join('') + `<p class="small muted">※ ${Nutrition.DISCLAIMER} 알레르기가 있는 재료는 직접 확인하세요.</p>` : '<div class="card empty">아직 추천받은 레시피가 없습니다.</div>'}`;
   };
-
-  // ── 구성원별 맞춤 건강보조식품 ──
-  // 보유 중인 영양제의 남은 일수 (없으면 -1)
-  const ownedDays = (s, key) => {
-    const sup = (s.supplements || []).find((x) => x.key === key);
-    if (!sup) return -1;
-    return Math.floor((+sup.servings || 0) / Math.max(1, +sup.perDay || 1));
-  };
-
-  const suppPayload = (rec, it) => ({
-    name: it.name, qty: 1, unit: it.unit || '병', category: '건강보조식품',
-    reason: `${rec.profile.name}: ${it.basis.join(' · ')}`.slice(0, 140),
-    due: Date.now(), kind: 'supplement',
-    supp: {
-      key: it.key, pack: it.pack, packServings: it.packServings, perDay: it.perDay,
-      dose: it.dose, timing: it.timing, upper: it.upper,
-      profiles: [{ id: rec.profile.id, name: rec.profile.name }],
-    },
-  });
-
-  function memberSuppCard(rec) {
-    const p = rec.profile;
-    if (!rec.analysis) {
-      return `<div class="supp-card">
-        <div class="spread"><h3>${esc(p.name)} <span class="member-tag">${esc(p.relation)}</span></h3><span class="badge">검진 입력 전</span></div>
-        <p class="small muted" style="margin:8px 0">성별·나이·키·체중과 검진 수치를 입력하면 맞춤 영양제와 근거가 계산됩니다.</p>
-        <button class="btn sm" data-action="go" data-tab="health">건강검진 입력</button>
-      </div>`;
-    }
-    const flags = rec.flagTitles;
-    return `<div class="supp-card">
-      <div class="spread"><h3>${esc(p.name)} <span class="member-tag">${esc(p.relation)}</span></h3>
-        <button class="btn sm primary" data-action="supp-add" data-id="${p.id}" ${rec.items.length ? '' : 'disabled'}>+ 쇼핑 목록 담기</button></div>
-      <div class="small muted" style="margin:4px 0 2px">${esc(rec.summary)}${rec.analysis.egfr ? ` · eGFR ${Math.round(rec.analysis.egfr)}` : ''} · ${flags.length ? esc(flags.join(' · ')) : '특이 소견 없음'}</div>
-      ${rec.items.map((it) => `<div class="supp-item">
-        <div class="spread"><div><b>${esc(it.name)}</b> <span class="badge">${esc(it.group)}</span></div>
-          <button class="btn sm" data-action="supp-add" data-id="${p.id}" data-key="${it.key}">+ 담기</button></div>
-        <div class="basis"><b>근거</b> ${it.basis.map(esc).join(' · ')}</div>
-        <div class="small muted">${esc(it.effect)}</div>
-        <div class="dose">${esc(it.dose)} · ${esc(it.timing)} · ${esc(it.pack)} (${it.packServings}일분) · 1일 상한 ${esc(it.upper)}</div>
-        ${it.note ? `<div class="small" style="color:var(--amber)">⚠ ${esc(it.note)}</div>` : ''}
-        ${it.cautions && it.cautions.length ? `<div class="small muted">주의: ${it.cautions.map(esc).join(' / ')}</div>` : ''}
-      </div>`).join('') || '<div class="empty small">추천할 성분이 없습니다. 지금 식단을 유지하세요.</div>'}
-      ${rec.excluded.length ? `<div class="flag danger" style="margin-top:10px"><b>⛔ 자동 제외 ${rec.excluded.length}종</b><span class="small">${rec.excluded.map((e) => `${esc(e.name)} — ${esc(e.alt)}`).join('<br>')}</span></div>` : ''}
-      ${rec.guards.length ? `<div class="flag warn"><b>신장·간 기능 때문에 피할 성분</b><span class="small">${rec.guards.map((g) => `${esc(g.name)} — ${esc(g.why)}`).join('<br>')}</span></div>` : ''}
-      ${rec.cautions.length ? `<div class="small muted" style="margin-top:8px">${rec.cautions.map((c) => `· ${esc(c)}`).join('<br>')}</div>` : ''}
-    </div>`;
-  }
-
-  function supplementSection(s) {
-    const recs = Supplements.forAll(s.profiles);
-    const withA = recs.filter((r) => r.analysis);
-    const names = new Set();
-    withA.forEach((r) => r.items.forEach((it) => names.add(it.name)));
-    const total = names.size;
-    const inList = (s.shopping || []).filter((i) => i.kind === 'supplement' && i.status !== 'bought').length;
-    return `<div class="card" id="supp-section">
-      <div class="spread"><h2>💊 구성원별 맞춤 건강보조식품 <span class="badge">${withA.length}명 · ${total}종</span></h2>
-        <button class="btn primary" data-action="supp-add-all" ${total ? '' : 'disabled'}>🛒 전체 맞춤 영양제 담기</button></div>
-      <p class="small muted" style="margin-top:0">건강검진 수치에서 계산한 <b>근거·1일 복용량·포장 단위</b>입니다. 신장(eGFR)·간 수치에 따라 위험 성분은 자동으로 빼고 대체 안내를 붙입니다. 담은 영양제는 아래 <b>쇼핑 목록</b>에서 🤖 자동 쇼핑으로 장바구니에 들어가고, 구매 완료를 누르면 <b>영양제 보유·복용 관리</b>에 등록됩니다.${inList ? ` <span class="badge blue">쇼핑 목록에 ${inList}종</span>` : ''}</p>
-      <div class="supp-grid">${recs.map(memberSuppCard).join('')}</div>
-      <p class="small muted" style="margin:12px 0 0">※ 기능성 문구는 식약처 고시형 기능성 내용을 참고한 일반 정보이고, 건강기능식품은 의약품이 아닙니다. 복용 전 주치의·약사와 상의하세요.</p>
-    </div>`;
-  }
-
-  function suppStockSection(s) {
-    const owned = Array.isArray(s.supplements) ? s.supplements : [];
-    const today = startOfToday();
-    const takenToday = (key) => (s.suppIntake || []).some((t) => t.key === key && t.ts >= today);
-    return `<div class="card">
-      <div class="spread"><h2>💊 영양제 보유·복용 관리 <span class="badge">${owned.length}종</span></h2>
-        <span class="small muted">구매 완료 시 자동 등록 · 복용 체크로 잔여량 관리</span></div>
-      ${owned.length ? owned.map((sup) => {
-        const perDay = Math.max(1, +sup.perDay || 1);
-        const days = Math.max(0, Math.floor((+sup.servings || 0) / perDay));
-        const done = takenToday(sup.key);
-        const who = (sup.forProfiles || []).map((x) => x.name).join('·') || '전체';
-        return `<div class="list-item">
-          <div><b>${esc(sup.name)}</b> ${days <= 7 ? `<span class="badge amber">잔여 ${days}일</span>` : `<span class="badge green">잔여 ${days}일</span>`}
-            <div class="small muted">${esc(sup.dose || '')}${sup.timing ? ` · ${esc(sup.timing)}` : ''} · ${esc(who)} · ${sup.packs || 1}팩 보유</div></div>
-          <div class="row">
-            ${done
-              ? `<button class="btn sm" data-action="supp-untake" data-key="${sup.key}">오늘 복용함 ✓ 되돌리기</button>`
-              : `<button class="btn sm primary" data-action="supp-take" data-key="${sup.key}" ${days <= 0 ? 'disabled' : ''}>오늘 복용 체크</button>`}
-            <button class="btn sm" data-action="supp-reorder" data-key="${sup.key}">재구매 담기</button>
-          </div>
-        </div>`;
-      }).join('') : '<div class="empty">구매한 영양제가 없습니다. 위 맞춤 추천에서 담고 자동 쇼핑으로 구매하면 여기에 등록됩니다.</div>'}
-    </div>`;
-  }
 
   VIEWS.shop = () => {
     const s = Store.get();
@@ -2265,13 +1645,10 @@ const AI = (() => {
 
     return `
       <h1>스마트 장보기</h1>
-      <div class="disclosure" id="coupang-disclosure"><b>광고 고지</b> · ${COUPANG_DISCLOSURE}</div>
       <div class="notice">${AI.canSearchWeb()
         ? '🤖 <b>자동 쇼핑</b>은 쇼핑목록의 재료를 웹에서 검색해 최저가 상품을 골라 장바구니에 담습니다.'
-        : '🤖 <b>자동 쇼핑</b>은 쇼핑목록 전체를 장바구니에 담고 품목마다 쿠팡·네이버쇼핑·컬리·SSG 검색 페이지를 바로 열 수 있게 해줍니다. (설정 탭에 Claude API 키를 넣으면 실시간 최저가 검색까지 됩니다.)'}
-        결제는 각 쇼핑몰 페이지에서 직접 하고, 구매 후 ‘구매 완료’를 누르면 식재료는 <b>냉장고 재고</b>로, 영양제는 <b>보유·복용 관리</b>로 넘어갑니다.</div>
-      ${affiliateSection()}
-      ${supplementSection(s)}
+        : '🤖 <b>자동 쇼핑</b>은 쇼핑목록 전체를 장바구니에 담고 품목마다 쿠팡·네이버쇼핑·컬리·SSG 검색 페이지를 바로 열 수 있게 해줍니다. (Claude 앱 안에서는 실시간 가격 비교가 되지 않습니다. PC 버전에 API 키를 넣으면 최저가 검색이 됩니다.)'}
+        결제는 각 쇼핑몰 페이지에서 직접 하고, 구매 후 ‘구매 완료’를 누르면 냉장고 재고에 자동 반영됩니다.</div>
       <div class="grid two">
         <div class="card">
           <div class="spread"><h2>📅 쇼핑 시기 예측</h2>
@@ -2279,7 +1656,7 @@ const AI = (() => {
           <p class="small muted">소비 기록과 유통기한으로 재료가 떨어지기 ${s.settings.leadDays}일 전을 구매 시점으로 계산합니다.</p>
           ${groups.length ? groups.map((g) => `<div class="group-title">${esc(g.label)} <span class="badge">${g.rows.length}</span></div>
             ${g.rows.map(({ item, p }) => `<div class="list-item">
-              <div><b>${esc(item.name)}</b> <span class="small muted">남은 ${round(item.qty)}${esc(item.unit)} · ${p.reason} · ${fmtDate(p.shopBy)}까지 구매</span></div>
+              <div><b>${esc(item.name)}</b>${allergyBadge(item.name)} <span class="small muted">남은 ${round(item.qty)}${esc(item.unit)} · ${p.reason} · ${fmtDate(p.shopBy)}까지 구매</span></div>
               ${s.shopping.some((x) => x.status !== 'bought' && Forecast.key(x.name) === Forecast.key(item.name)) ? '<span class="badge green">담김</span>' : `<button class="btn sm" data-action="add-forecast" data-id="${item.id}">+ 목록</button>`}
             </div>`).join('')}`).join('') : '<div class="empty">재고가 등록되면 예측이 표시됩니다.</div>'}
         </div>
@@ -2293,8 +1670,7 @@ const AI = (() => {
             <button class="btn" type="submit">추가</button>
           </form>
           ${list.length ? list.map((i) => `<div class="list-item" style="display:block">
-            <div class="spread"><div><b>${esc(i.name)}</b> ${i.kind === 'supplement' ? '<span class="badge blue">영양제</span> ' : ''}${round(i.qty)}${esc(i.unit)} <span class="small muted">· ${esc(i.reason)} · ${fmtDate(i.due)}</span>
-              ${i.supp ? `<div class="small muted">${esc(i.supp.dose || '')}${i.supp.timing ? ` · ${esc(i.supp.timing)}` : ''} · ${esc(i.supp.pack || '')} (${i.supp.packServings || 0}일분)${(i.supp.profiles || []).length ? ` · ${i.supp.profiles.map((pp) => esc(pp.name)).join('·')}` : ''}</div>` : ''}</div>
+            <div class="spread"><div><b>${esc(i.name)}</b>${allergyBadge(i.name)} ${round(i.qty)}${esc(i.unit)} <span class="small muted">· ${esc(i.reason)} · ${fmtDate(i.due)}</span></div>
               <button class="btn sm danger" data-action="shop-del" data-id="${i.id}">삭제</button></div>
             ${i.options.length ? i.options.map((o, oi) => `<div class="option"><span>${esc(o.store)} · ${esc(o.productName)} <span class="muted small">${esc(o.amount || '')}</span></span>
               <span class="row"><b>${won(o.price)}</b><a href="${esc(o.url)}" target="_blank" rel="noopener">보기</a><button class="btn sm" data-action="pick" data-id="${i.id}" data-oi="${oi}">담기</button></span></div>`).join('')
@@ -2307,7 +1683,7 @@ const AI = (() => {
         <div class="spread"><h2>🛒 장바구니 (${cart.length})</h2><div class="row"><b>합계 ${won(total)}</b>
           ${cart.length ? '<button class="btn primary" data-action="buy-all">전체 구매 완료 처리</button>' : ''}</div></div>
         ${cart.length ? cart.map((i) => { const o = i.options[i.selected] || {}; return `<div class="list-item">
-          <div><b>${esc(i.name)}</b> ${i.kind === 'supplement' ? '<span class="badge blue">영양제</span> ' : ''}<span class="small muted">${esc(o.store || '')} · ${esc(o.productName || '')} ${esc(o.amount || '')}</span></div>
+          <div><b>${esc(i.name)}</b>${allergyBadge(i.name)} <span class="small muted">${esc(o.store || '')} · ${esc(o.productName || '')} ${esc(o.amount || '')}</span></div>
           <div class="row"><b>${won(o.price)}</b>
             ${o.url ? `<a class="btn sm primary" href="${esc(o.url)}" target="_blank" rel="noopener">구매 페이지 열기</a>` : ''}
             <button class="btn sm" data-action="bought" data-id="${i.id}">✅ 구매 완료</button>
@@ -2317,14 +1693,12 @@ const AI = (() => {
       </div>
       <div class="card">
         <div class="spread"><h2>🧾 구매 내역</h2><span class="muted">이번 달 ${won(monthSpend)}</span></div>
-        ${s.purchases.length ? s.purchases.slice(-20).reverse().map((p) => `<div class="list-item"><span>${fmtDate(p.ts)} · <b>${esc(p.name)}</b> ${p.kind === 'supplement' ? '<span class="badge blue">영양제</span> ' : ''}<span class="small muted">${esc(p.store || '')} ${esc(p.productName || '')}</span></span><span>${won(p.price)}</span></div>`).join('') : '<div class="empty">구매 내역이 없습니다.</div>'}
-      </div>
-      ${suppStockSection(s)}`;
+        ${s.purchases.length ? s.purchases.slice(-20).reverse().map((p) => `<div class="list-item"><span>${fmtDate(p.ts)} · <b>${esc(p.name)}</b> <span class="small muted">${esc(p.store || '')} ${esc(p.productName || '')}</span></span><span>${won(p.price)}</span></div>`).join('') : '<div class="empty">구매 내역이 없습니다.</div>'}
+      </div>`;
   };
 
   VIEWS.setup = () => {
     const st = Store.get().settings;
-    const people = Store.get().profiles.length;
     return `
       <h1>설정</h1>
       ${IN_CLAUDE ? `<div class="card">
@@ -2332,19 +1706,18 @@ const AI = (() => {
         <p class="muted">API 키가 필요 없습니다. AI 기능은 내 Claude 사용량으로 처리되며, 처음 쓸 때 허용 여부를 묻습니다.
         데이터는 ${Store.isRemote() ? '내 계정 전용 비공개 저장소에 저장되어 폰·PC 어디서 열어도 같습니다' : '이 기기 브라우저에만 저장됩니다'}.</p>
         <form id="settings-form" class="form-grid">
-          <label class="field">가구원 수<input type="text" value="${people}명 — 가족 프로필 기준" disabled></label>
+          <label class="field">가구원 수<input type="number" name="household" min="1" value="${st.household}"></label>
           <label class="field">미리 사둘 일수<input type="number" name="leadDays" min="0" value="${st.leadDays}"></label>
           <button class="btn primary" type="submit" style="grid-column:1/-1">저장</button>
-        </form>
-        <p class="small muted">가구원 수는 <a href="#health">건강검진</a> 탭의 가족 구성원 수로 자동 설정됩니다.</p></div>` : `
+        </form></div>` : `
       <div class="card">
         <h2>Claude API</h2>
         <form id="settings-form" class="form-grid">
           <label class="field" style="grid-column:1/-1">API 키<input type="password" name="apiKey" value="${esc(st.apiKey)}" placeholder="sk-ant-..." autocomplete="off"></label>
           <label class="field" style="grid-column:1/-1">AI 모델<select name="model">
-            ${MODELS.map(([v, l]) => `<option value="${v}" ${fixModel(st.model) === v ? 'selected' : ''}>${l}</option>`).join('')}
+            ${[['claude-opus-5-5', 'Claude Opus 5.5 (권장, 가장 정확)'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5 (빠르고 저렴)'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (가장 저렴)']].map(([v, l]) => `<option value="${v}" ${st.model === v ? 'selected' : ''}>${l}</option>`).join('')}
           </select></label>
-          <label class="field">가구원 수<input type="text" value="${people}명 — 가족 프로필 기준" disabled></label>
+          <label class="field">가구원 수<input type="number" name="household" min="1" value="${st.household}"></label>
           <label class="field">미리 사둘 일수<input type="number" name="leadDays" min="0" value="${st.leadDays}"></label>
           <button class="btn primary" type="submit" style="grid-column:1/-1">저장</button>
         </form>
@@ -2371,50 +1744,35 @@ const AI = (() => {
   // ════════════════ 액션 ════════════════
   const ACTIONS = {
     go: (el) => go(el.dataset.tab),
-
-    // ── 가족 구성원 ──
-    'profile-select': (el) => {
-      Store.update((s) => { if (s.profiles.some((p) => p.id === el.dataset.id)) s.activeProfileId = el.dataset.id; });
-      ui.checkupStatus = null;
+    'basic-recipes': () => basicRecipes(),
+    who: (el) => { Store.update((s) => (s.activeProfileId = el.dataset.id)); ui.checkupStatus = ''; render(); },
+    'member-open': (el) => { Store.update((s) => (s.activeProfileId = el.dataset.id)); ui.checkupStatus = ''; go('health'); },
+    'member-add': () => memberForm(),
+    'member-edit': (el) => memberForm(Family.list().find((p) => p.id === el.dataset.id)),
+    'member-del': async (el) => {
+      const p = Family.list().find((x) => x.id === el.dataset.id);
+      if (!p || Family.list().length < 2) return;
+      if (!(await ask(`${p.name} 님의 검진·알레르기·식사·영양제 기록을 삭제할까요?\n되돌릴 수 없습니다.`, '삭제', true))) return;
+      Store.update((s) => {
+        const first = s.profiles[0].id;
+        s.meals = s.meals.filter((m) => (m.pid || first) !== p.id).map((m) => ({ ...m, pid: m.pid || first }));
+        s.supps = s.supps.filter((x) => x.pid !== p.id);
+        s.profiles = s.profiles.filter((x) => x.id !== p.id);
+        if (s.activeProfileId === p.id) s.activeProfileId = s.profiles[0].id;
+      });
       render();
     },
-    'profile-add': () => openModal(`
-      <h2>가족 구성원 추가</h2>
-      <form id="profile-add-form" class="form-grid">
-        <label class="field">이름<input name="name" required placeholder="예: 엄마"></label>
-        <label class="field">관계<select name="relation">${Profiles.RELATIONS.map((r) => `<option ${r === '배우자' ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
-        <label class="field">성별<select name="sex"><option value="M">남성</option><option value="F">여성</option></select></label>
-        <label class="field">나이<input type="number" name="age" min="0" max="120"></label>
-        <label class="field">키 (cm)<input type="number" step="any" name="height"></label>
-        <label class="field">체중 (kg)<input type="number" step="any" name="weight"></label>
-        <label class="field" style="grid-column:1/-1">활동량<select name="activity">${Object.entries(Nutrition.ACTIVITY).map(([k, v]) => `<option value="${k}" ${k === 'light' ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
-        <div class="row" style="grid-column:1/-1;justify-content:flex-end">
-          <button class="btn" type="button" data-action="close-modal">취소</button>
-          <button class="btn primary" type="submit">추가하고 검진 입력</button></div>
-      </form>
-      <p class="small muted" style="margin-top:10px">이름·관계·나이·키·체중만 넣으면 바로 목표가 계산됩니다. 자세한 검진 수치는 추가 후 직접 입력하거나 검진표 사진으로 채우세요.</p>`),
-    'profile-edit': (el) => {
-      const p = Store.get().profiles.find((x) => x.id === el.dataset.id);
-      if (!p) return;
-      openModal(`
-        <h2>이름·관계 수정</h2>
-        <form id="profile-edit-form" class="form-grid" data-id="${p.id}">
-          <label class="field">이름<input name="name" value="${esc(p.name)}" required></label>
-          <label class="field">관계<select name="relation">${Profiles.RELATIONS.map((r) => `<option ${p.relation === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
-          <div class="row" style="grid-column:1/-1;justify-content:flex-end">
-            <button class="btn" type="button" data-action="close-modal">취소</button>
-            <button class="btn primary" type="submit">저장</button></div>
-        </form>`);
-    },
-    'profile-del': async (el) => {
-      const s = Store.get();
-      const p = s.profiles.find((x) => x.id === el.dataset.id);
-      if (!p) return;
-      if (s.profiles.length <= 1) return toast('구성원은 최소 한 명은 있어야 합니다.', true);
-      if (!(await ask(`${p.name}(${p.relation}) 님의 검진 기록을 삭제할까요?\n레시피 배분과 섭취 기록에서도 제외됩니다.`, '삭제', true))) return;
-      Store.update((st) => { st.profiles = st.profiles.filter((x) => x.id !== p.id); if (st.activeProfileId === p.id) st.activeProfileId = st.profiles[0].id; });
-      toast(`${p.name} 님을 삭제했어요.`);
+    'supp-take': (el) => {
+      Store.update((s) => {
+        const x = s.supps.find((i) => i.id === el.dataset.id);
+        if (x.taken?.day === today()) { x.left += x.taken.qty; x.taken = null; }
+        else { const qty = Math.min(x.left, x.perDay); x.left -= qty; x.taken = { day: today(), qty }; }
+      });
       render();
+    },
+    'supp-del': async (el) => {
+      if (!(await ask('이 영양제 기록을 삭제할까요?', '삭제', true))) return;
+      Store.update((s) => (s.supps = s.supps.filter((x) => x.id !== el.dataset.id))); render();
     },
 
     'remove-photo': (el) => { const [f] = ui.fridgeFiles.splice(+el.dataset.idx, 1); if (f) URL.revokeObjectURL(f.url); render(); },
@@ -2455,8 +1813,6 @@ const AI = (() => {
       const s = Store.get();
       const idx = +el.dataset.idx;
       const r = s.recipes[idx];
-      const who = Profiles.active(s);
-      const eaterName = who ? who.name : '나';
       const rows = r.ingredients.map((ing, k) => {
         const inv = ing.inventoryId && s.inventory.find((i) => i.id === ing.inventoryId);
         if (!inv) return '';
@@ -2467,8 +1823,7 @@ const AI = (() => {
       openModal(`<h2>🍽 ${esc(r.title)} 요리 완료</h2>
         <p class="small muted">실제로 사용한 양을 확인하세요. 냉장고 재고에서 차감되고 소비 패턴 학습에 쓰입니다.</p>
         ${rows || '<p class="muted">차감할 냉장고 재료가 없습니다.</p>'}
-        ${Array.isArray(r.familyPlan) && r.familyPlan.length ? `<p class="small muted" style="margin-top:10px">가족 배분: ${r.familyPlan.map((p) => `${esc(p.name)} ${round(p.portion)}인분`).join(' · ')}</p>` : ''}
-        <label class="field" style="margin-top:12px">${esc(eaterName)} 님이 먹은 양 (인분) — 오늘 섭취량에 기록<input type="number" step="0.5" min="0" id="eaten" value="1"></label>
+        ${Family.portions(r).map((x) => `<label class="field" style="margin-top:12px">${Family.on() ? `${esc(x.name)} 님이` : '내가'} 먹은 양 (인분) — 오늘 섭취량에 기록<input type="number" step="0.25" min="0" data-eaten="${esc(x.id)}" value="${x.num}"></label>`).join('')}
         <div class="row" style="margin-top:14px;justify-content:flex-end">
           <button class="btn" data-action="close-modal">취소</button>
           <button class="btn primary" data-action="cook-confirm" data-idx="${idx}">완료</button>
@@ -2477,7 +1832,7 @@ const AI = (() => {
 
     'cook-confirm': (el) => {
       const idx = +el.dataset.idx;
-      const eaten = parseFloat($('#eaten').value) || 0;
+      const eaters = [...document.querySelectorAll('#modal-box input[data-eaten]')].map((i) => [i.dataset.eaten, parseFloat(i.value) || 0]);
       Store.update((s) => {
         const r = s.recipes[idx];
         document.querySelectorAll('#modal-box input[data-k]').forEach((inp) => {
@@ -2488,12 +1843,11 @@ const AI = (() => {
           inv.qty = Math.max(0, inv.qty - used);
           s.consumption.push({ key: Forecast.key(inv.name), amount: used, unit: inv.unit, ts: Date.now() });
         });
-        if (eaten > 0) {
+        eaters.filter(([, eaten]) => eaten > 0).forEach(([pid, eaten]) => {
           const nut = {};
           Object.entries(r.nutritionPerServing).forEach(([k, v]) => (nut[k] = v * eaten));
-          const who = Profiles.active(s);
-          s.meals.push({ ts: Date.now(), title: r.title, nutrition: nut, profileId: who ? who.id : null });
-        }
+          s.meals.push({ ts: Date.now(), title: r.title, nutrition: nut, pid });
+        });
       });
       closeModal();
       toast('재고를 차감하고 섭취량을 기록했어요.');
@@ -2519,84 +1873,6 @@ const AI = (() => {
       render();
     },
     'shop-del': (el) => { Store.update((s) => (s.shopping = s.shopping.filter((i) => i.id !== el.dataset.id))); render(); },
-
-    // ── 구성원별 맞춤 영양제 ──
-    'supp-add': (el) => {
-      const s = Store.get();
-      const rec = Supplements.forProfile(s.profiles.find((p) => p.id === el.dataset.id));
-      if (!rec.analysis) return toast('검진 수치를 먼저 입력해 주세요.', true);
-      const all = el.dataset.key ? rec.items.filter((x) => x.key === el.dataset.key) : rec.items;
-      if (!all.length) return toast('담을 영양제가 없어요.', true);
-      // 구성원 전체 담기일 때는 보유분이 넉넉한 성분을 빼고 담습니다(중복 구매 방지)
-      const list = el.dataset.key ? all : all.filter((it) => ownedDays(s, it.key) <= 7);
-      const kept = all.length - list.length;
-      if (!list.length) return toast('보유 중인 영양제가 충분해요. 더 필요하면 항목별 + 담기를 쓰세요.');
-      list.forEach((it) => addToShopping(suppPayload(rec, it)));
-      toast(`${rec.profile.name} 님 맞춤 영양제 ${list.length}종을 쇼핑 목록에 담았어요.${kept ? ` (보유분이 남아 ${kept}종 제외)` : ''}`);
-      render();
-    },
-    'supp-add-all': () => {
-      const s = Store.get();
-      const recs = Supplements.forAll(s.profiles).filter((r) => r.analysis);
-      const seen = new Set();
-      let people = 0, kept = 0;
-      recs.forEach((rec) => {
-        if (!rec.items.length) return;
-        people++;
-        rec.items.forEach((it) => {
-          if (ownedDays(s, it.key) > 7) { kept++; return; }
-          addToShopping(suppPayload(rec, it));
-          seen.add(it.name);
-        });
-      });
-      if (!seen.size) return toast(kept ? '보유 중인 영양제가 충분해요. 필요하면 영양제별 재구매 담기를 쓰세요.' : '담을 영양제가 없어요.');
-      toast(`${people}명 맞춤 영양제 ${seen.size}종을 쇼핑 목록에 담았어요.${kept ? ` (보유분이 남아 ${kept}종 제외)` : ''} 이제 🤖 자동 쇼핑을 누르세요.`);
-      render();
-    },
-    'supp-take': (el) => {
-      const key = el.dataset.key;
-      Store.update((s) => {
-        const sup = (s.supplements || []).find((x) => x.key === key);
-        if (!sup) return;
-        const perDay = Math.max(1, +sup.perDay || 1);
-        sup.servings = Math.max(0, (+sup.servings || 0) - perDay);
-        if (!Array.isArray(s.suppIntake)) s.suppIntake = [];
-        s.suppIntake.push({ key, name: sup.name, servings: perDay, ts: Date.now(), profileIds: (sup.forProfiles || []).map((x) => x.id) });
-      });
-      toast('오늘 복용을 기록했어요.');
-      render();
-    },
-    'supp-untake': (el) => {
-      const key = el.dataset.key;
-      let undone = false;
-      Store.update((s) => {
-        const sup = (s.supplements || []).find((x) => x.key === key);
-        if (!sup) return;
-        const t0 = startOfToday();
-        let last = null;
-        (s.suppIntake || []).forEach((t, i) => { if (t.key === key && t.ts >= t0) last = { t, i }; });
-        if (!last) return;
-        sup.servings = (+sup.servings || 0) + (+last.t.servings || 0);
-        s.suppIntake.splice(last.i, 1);
-        undone = true;
-      });
-      toast(undone ? '오늘 복용 기록을 되돌렸어요.' : '오늘 복용 기록이 없어요.');
-      render();
-    },
-    'supp-reorder': (el) => {
-      const s = Store.get();
-      const sup = (s.supplements || []).find((x) => x.key === el.dataset.key);
-      if (!sup) return;
-      const perDay = Math.max(1, +sup.perDay || 1);
-      const days = Math.floor((+sup.servings || 0) / perDay);
-      addToShopping({
-        name: sup.name, qty: 1, unit: sup.unit || '병', category: '건강보조식품',
-        reason: `재구매 (잔여 ${days}일)`, due: Date.now(), kind: 'supplement',
-        supp: { key: sup.key, pack: sup.pack, packServings: sup.packServings, perDay: sup.perDay, dose: sup.dose, timing: sup.timing, profiles: sup.forProfiles || [] },
-      });
-      toast(`${sup.name}을(를) 쇼핑 목록에 다시 담았어요.`);
-      render();
-    },
 
     'auto-shop': (el) => busy(el, async () => {
       const targets = Store.get().shopping.filter((i) => i.status === 'todo');
@@ -2643,19 +1919,17 @@ const AI = (() => {
     bought: (el) => { markBought([el.dataset.id]); },
     'buy-all': async () => {
       const ids = Store.get().shopping.filter((i) => i.status === 'carted').map((i) => i.id);
-      if (await ask(`장바구니 ${ids.length}개 품목을 모두 구매 완료로 처리할까요?\n식재료는 냉장고 재고로, 영양제는 보유·복용 관리로 넘어갑니다.\n(쇼핑몰에서 결제를 마친 뒤 눌러주세요)`, '구매 완료')) markBought(ids);
+      if (await ask(`장바구니 ${ids.length}개 품목을 모두 구매 완료로 처리하고 냉장고 재고에 추가할까요?\n(쇼핑몰에서 결제를 마친 뒤 눌러주세요)`, '구매 완료')) markBought(ids);
     },
 
     demo: async () => {
-      if (!(await ask('샘플 가족(2명)·건강검진·재고 데이터를 넣을까요?\n(기존 구성원은 샘플 가족으로 바뀌고, 같은 이름의 재고는 덮어씁니다)', '샘플 넣기'))) return;
+      if (!(await ask('샘플 가족(2명)·재고 데이터를 넣을까요?\n기존 가족의 검진·알레르기·약·식사·영양제 기록이 모두 샘플로 바뀌고, 되돌릴 수 없습니다.', '샘플 넣기'))) return;
       Store.update((s) => {
-        s.profiles = [
-          { id: 'p-demo-me', name: '김민수', relation: '본인', sex: 'M', age: 42, height: 174, weight: 72, activity: 'light',
-            sbp: 124, dbp: 78, fbg: 102, hba1c: 5.6, tc: 198, ldl: 126, hdl: 54, tg: 128, ast: 23, alt: 27, ggt: 42, egfr: 98, hb: 15.2, uric: 5.9, waist: 84 },
-          { id: 'p-demo-wife', name: '이서연', relation: '배우자', sex: 'F', age: 40, height: 162, weight: 54, activity: 'light',
-            sbp: 112, dbp: 70, fbg: 92, hba1c: 5.3, tc: 184, ldl: 104, hdl: 62, tg: 96, ast: 19, alt: 17, ggt: 15, egfr: 104, hb: 12.8, uric: 4.2, waist: 72 },
-        ];
-        s.activeProfileId = 'p-demo-me';
+        s.profiles = [{ id: uid(), name: '김건강(샘플)', relation: '본인', sample: true, health: null, safety: { allergies: [], allergyText: '', meds: [], medText: '', confirmed: Date.now() } },
+          { id: uid(), name: '이식단(샘플)', relation: '배우자', sample: true, health: { sex: 'F', age: 46, height: 160, weight: 55, activity: 'light', sbp: 128, dbp: 82, fbg: 94, tc: 190, ldl: 118, hdl: 58, tg: 98, ast: 22, alt: 20, egfr: 95, hb: 13.1, uric: 4.8 }, safety: { allergies: ['crustacean'], allergyText: '', meds: ['bp'], medText: '', confirmed: Date.now() } }];
+        s.activeProfileId = s.profiles[0].id; s.meals = []; s.supps = []; s.recipes = []; s.settings.household = 2; ui.recipeOpts = null;
+        s.supps.push({ id: uid(), pid: s.activeProfileId, name: '종합비타민(샘플)', perDay: 1, left: 24, taken: null });
+        s.health = { sex: 'M', age: 48, height: 172, weight: 79, activity: 'light', sbp: 136, dbp: 86, fbg: 108, hba1c: 5.9, tc: 228, ldl: 152, hdl: 42, tg: 186, ast: 31, alt: 45, ggt: 52, egfr: 88, hb: 14.6, uric: 6.4, waist: 92 };
       });
       const now = Date.now();
       [['두부', 1, '모', '두부·콩', 4], ['애호박', 1, '개', '채소', 5], ['양파', 3, '개', '채소', 20], ['대파', 1, '단', '채소', 7], ['달걀', 8, '개', '달걀·유제품', 14],
@@ -2667,6 +1941,10 @@ const AI = (() => {
           s.consumption.push({ key: Forecast.key('달걀'), amount: 2, unit: '개', ts: now - d * DAY });
           if (d % 2) s.consumption.push({ key: Forecast.key('저지방 우유'), amount: 250, unit: 'ml', ts: now - d * DAY });
         }
+        // 식사 기록 샘플 (부족 영양소 카드 시연용, 다시 넣어도 쌓이지 않음)
+        s.meals = s.meals.filter((m) => !m.sample);
+        [['김치찌개 정식', 5, 140], ['고등어구이 정식', 4, 170], ['닭가슴살 덮밥', 6, 130], ['두부조림 정식', 5, 180]].forEach(([title, fiber, calcium], k) =>
+          s.meals.push({ ts: now - (k + 1) * DAY, title, sample: true, pid: s.profiles[0].id, nutrition: { kcal: 600, carbs: 75, protein: 31, fat: 18, sugar: 8, fiber, sodium: 900, calcium, iron: 4 } }));
       });
       toast('샘플 데이터를 넣었어요.');
       go('home');
@@ -2693,23 +1971,46 @@ const AI = (() => {
     'ask-no': () => answer(false),
   };
 
+  function memberForm(p) {
+    openModal(`<h2>${p ? '구성원 이름 바꾸기' : '구성원 추가'}</h2><form id="member-form" data-id="${esc(p?.id || '')}" class="form-grid">
+      <label class="field">이름<input name="name" value="${esc(p?.name || '')}" maxlength="20" required></label>
+      <label class="field">관계<select name="relation">${Family.RELATIONS.map((r) => `<option ${r === (p?.relation || '배우자') ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button class="btn" type="button" data-action="close-modal">취소</button><button class="btn primary" type="submit">저장</button></div></form>`);
+  }
+  function recipeGate() {
+    const wait = Family.eaters().find((p) => !p.safety?.confirmed);
+    if (wait) {
+      Store.update((s) => (s.activeProfileId = wait.id));
+      toast(`먼저 ${Family.on() ? `${wait.name} 님의 ` : ''}알레르기와 복용약을 확인해 주세요.`, true);
+      go('health'); return false;
+    }
+    if (Family.conflict()) { toast(Family.conflict(), true); return false; }
+    return true;
+  }
+  function basicRecipes() {
+    if (!recipeGate()) return;
+    const f = $('#recipe-form');
+    if (f) { const d = Object.fromEntries(new FormData(f)); ui.recipeOpts = { mealType: d.mealType, servings: +d.servings || 1, count: Math.min(5, +d.count || 3), request: d.request }; }
+    const s = Store.get(), an = Family.analysis(), o = ui.recipeOpts || {};
+    const list = BasicRecipes.pick({ inventory: s.inventory, analysis: an, safety: Safety.table(), servings: o.servings, count: o.count });
+    if (!list.length) return toast(an?.ckd ? '신장 지표를 고려해 기본 레시피는 권하지 않습니다. 의료진과 식단을 상의하세요.' : '조건에 맞는 기본 레시피가 없습니다.', true);
+    Store.update((st) => (st.recipes = list));
+    render();
+  }
+
   function markBought(ids) {
     const s = Store.get();
-    let food = 0, supp = 0;
     ids.forEach((id) => {
       const i = s.shopping.find((x) => x.id === id);
       if (!i) return;
       const o = i.options[i.selected] || {};
-      if (i.kind === 'supplement' && i.supp) { addSupplementStock(i); supp++; }
-      else { addToInventory({ name: i.name, qty: i.qty || 1, unit: i.unit, category: i.category || '기타' }, 'add'); food++; }
+      addToInventory({ name: i.name, qty: i.qty || 1, unit: i.unit, category: i.category || '기타' }, 'add');
       Store.update((st) => {
-        st.purchases.push({ ts: Date.now(), name: i.name, store: o.store, productName: o.productName, price: o.price || 0, url: o.url, kind: i.kind || 'food' });
+        st.purchases.push({ ts: Date.now(), name: i.name, store: o.store, productName: o.productName, price: o.price || 0, url: o.url });
         st.shopping = st.shopping.filter((x) => x.id !== id);
       });
     });
-    if (supp && food) toast(`${food}개 재료와 영양제 ${supp}종을 구매 완료 처리했어요. (영양제는 복용 관리에 등록)`);
-    else if (supp) toast(`영양제 ${supp}종을 보유·복용 관리에 등록했어요.`);
-    else toast(`${food}개 품목을 냉장고 재고에 추가했어요.`);
+    toast(`${ids.length}개 품목을 냉장고 재고에 추가했어요.`);
     render();
   }
 
@@ -2729,48 +2030,53 @@ const AI = (() => {
     const btn = f.querySelector('[type=submit]');
 
     if (f.id === 'health-form') {
-      const { name, relation, ...vals } = data;
-      let who = null;
+      Store.update((s) => (s.health = data));
+      toast('건강검진 정보를 저장하고 식단 목표를 계산했어요.');
+      render();
+    } else if (f.id === 'safety-form') {
+      readSafety(f, true);
+      toast('알레르기·복용약을 저장했어요.');
+      renderKeepingHealth();
+    } else if (f.id === 'member-form') {
+      const name = data.name.trim();
+      if (!name) return;
+      const id = f.dataset.id;
       Store.update((s) => {
-        const p = Profiles.active(s);
-        if (!p) return;
-        Object.assign(p, Profiles.cleanHealth(vals));
-        if (String(name || '').trim()) p.name = String(name).trim();
-        if (relation) p.relation = relation;
-        who = p;
+        const p = s.profiles.find((x) => x.id === id);
+        if (p) Object.assign(p, { name, relation: data.relation });
+        else {
+          const np = { id: uid(), name, relation: data.relation, health: null, safety: null };
+          s.profiles.push(np); s.activeProfileId = np.id;
+          s.settings.household = Math.max(s.settings.household || 1, s.profiles.length);
+        }
       });
-      toast(`${who ? who.name : '구성원'} 님의 검진 정보를 저장하고 분석했어요.`);
-      render();
-    } else if (f.id === 'profile-add-form') {
-      let added = null;
-      Store.update((s) => { added = Profiles.add(s, data); });
+      ui.checkupStatus = '';
+      ui.recipeOpts = null;
       closeModal();
-      toast(`${added ? added.name : '구성원'} 님을 추가했어요. 검진 수치를 입력해 주세요.`);
-      render();
-    } else if (f.id === 'profile-edit-form') {
-      Store.update((s) => Profiles.update(s, f.dataset.id, {
-        name: String(data.name || '').trim() || '구성원',
-        relation: data.relation || '가족',
-      }));
-      closeModal();
-      toast('저장했어요.');
+      if (id) render(); else { toast(`${name} 님을 추가했어요. 알레르기·복용약을 확인해 주세요.`); go('health'); }
+    } else if (f.id === 'supp-add') {
+      const perDay = +data.perDay, left = +data.left;
+      if (!(perDay > 0) || !(left >= 0)) return;
+      Store.update((s) => s.supps.push({ id: uid(), pid: Family.active().id, name: data.name.trim(), perDay, left, taken: null }));
       render();
     } else if (f.id === 'manual-add') {
       addToInventory({ name: data.name.trim(), qty: +data.qty, unit: data.unit, category: data.category, shelfLifeDays: +data.shelf || null });
       toast(`${data.name}을(를) 추가했어요.`);
       render();
     } else if (f.id === 'recipe-form') {
-      const wantFamily = data.family === 'on';
-      ui.recipeOpts = { mealType: data.mealType, servings: +data.servings || 1, count: Math.min(5, +data.count || 3), request: data.request, family: wantFamily };
+      ui.recipeOpts = { mealType: data.mealType, servings: +data.servings || 1, count: Math.min(5, +data.count || 3), request: data.request };
+      if (!recipeGate()) return;
+      if (!IN_CLAUDE && !Store.get().settings.apiKey) { toast('API 키가 없어 기본 레시피를 보여 드립니다.'); return basicRecipes(); }
       busy(btn, async () => {
         const s = Store.get();
-        const active = Profiles.active(s);
-        const analysis = active ? Nutrition.analyze(active) : null;
-        const family = wantFamily ? Family.combine(s.profiles) : null;
-        const { family: _flag, ...opts } = ui.recipeOpts; // family 키는 화면 토글 상태라 이름을 바꿔 넘김
-        const recipes = await AI.generateRecipes({ inventory: s.inventory, analysis, family, ...opts });
+        const all = await AI.generateRecipes({ inventory: s.inventory, analysis: Family.analysis(), note: Family.note(), ...ui.recipeOpts });
+        // AI가 지시를 어겼을 때를 대비해 한 번 더 걸러낸다
+        const safety = Safety.table();
+        const recipes = all.filter((r) => { const c = safety.checkRecipe(r); return !c.allergy.length && !c.med.length; });
+        const dropped = all.length - recipes.length;
+        if (all.length && !recipes.length) throw new Error('추천된 레시피에 알레르기나 복용약 주의 재료가 있어 모두 제외했습니다. 다시 시도해 주세요.');
         Store.update((st) => (st.recipes = recipes));
-        toast(`${recipes.length}개의 레시피를 추천했어요.`);
+        toast(`${recipes.length}개의 레시피를 추천했어요.${dropped ? ` (주의 재료가 든 ${dropped}개 제외)` : ''}`);
         render();
       });
     } else if (f.id === 'shop-add') {
@@ -2778,38 +2084,23 @@ const AI = (() => {
       render();
     } else if (f.id === 'settings-form') {
       Store.update((s) => Object.assign(s.settings,
-        { leadDays: Math.max(0, +data.leadDays || 0) },
-        IN_CLAUDE ? {} : { apiKey: (data.apiKey || '').trim(), model: fixModel(data.model) }));
+        { household: Math.max(1, +data.household || 1), leadDays: Math.max(0, +data.leadDays || 0) },
+        IN_CLAUDE ? {} : { apiKey: (data.apiKey || '').trim(), model: data.model }));
       toast('설정을 저장했어요.');
-      render();
     }
   });
 
   document.addEventListener('change', async (e) => {
     const t = e.target;
-    // 가족 공동 식단 토글 (화면을 다시 그리지 않고 상태만 바꿉니다)
-    if (t.name === 'family' && t.closest && t.closest('#recipe-form')) {
-      ui.recipeOpts = { ...(ui.recipeOpts || {}), family: !!t.checked };
-      const box = t.closest('.toggle');
-      if (box) box.classList.toggle('on', !!t.checked);
-      return;
-    }
     if (t.dataset.photo === 'fridge') {
       ui.fridgeFiles.push(...[...t.files].map((file) => ({ file, url: URL.createObjectURL(file) })));
       return render();
     }
+    if (t.form?.id === 'safety-form') { readSafety(t.form, false); return; }
     if (t.dataset.photo === 'checkup' && t.files[0]) {
-      const file = t.files[0];
+      const file = t.files[0], pid = Family.active().id;
       // 읽는 동안에도 사용자가 고친 값이 사라지지 않게 현재 입력값을 먼저 보관
-      Store.update((s) => {
-        const p = Profiles.active(s);
-        if (!p) return;
-        const vals = Object.fromEntries(new FormData($('#health-form')));
-        const { name, relation, ...rest } = vals;
-        Object.assign(p, Profiles.cleanHealth(rest));
-        if (String(name || '').trim()) p.name = String(name).trim();
-        if (relation) p.relation = relation;
-      });
+      Store.update((s) => (s.health = { ...(s.health || {}), ...Object.fromEntries(new FormData($('#health-form'))) }));
       ui.checkupStatus = '📄 검진표를 읽는 중입니다… (처음엔 Claude 사용 허용을 물을 수 있고, 최대 1분쯤 걸려요)';
       render();
       return busy(null, async () => {
@@ -2817,12 +2108,9 @@ const AI = (() => {
           var vals = await AI.readCheckup(file);
         } catch (e) { ui.checkupStatus = '검진표를 읽지 못했습니다: ' + (e.message || e); render(); throw e; }
         const found = Object.fromEntries(Object.entries(vals || {}).filter(([, v]) => v != null && v !== ''));
-        Store.update((s) => {
-          const p = Profiles.active(s);
-          if (p) Object.assign(p, Profiles.cleanHealth(found));
-        });
+        Store.update((s) => { const p = s.profiles.find((x) => x.id === pid); if (p) p.health = { ...(p.health || {}), ...found }; });
         const n = Object.keys(found).length;
-        ui.checkupStatus = n ? `✅ ${n}개 항목을 읽어 입력했습니다. 성별·나이·활동량을 확인한 뒤 ‘저장하고 분석하기’를 누르세요.`
+        ui.checkupStatus = n ? `✅ ${n}개 항목을 읽어 입력했습니다. 성별·나이·활동량을 확인한 뒤 ‘저장하고 식단 목표 보기’를 누르세요.`
           : '검진표에서 수치를 찾지 못했습니다. 표가 잘 보이게 다시 찍어 주세요.';
         render();
       });
@@ -2841,6 +2129,7 @@ const AI = (() => {
       Store.update((s) => { const i = s.inventory.find((x) => x.id === t.dataset.id); i.qty = Math.max(0, parseFloat(t.value) || 0); });
       return render();
     }
+    if (t.dataset.change === 'family-table') { Store.update((s) => (s.settings.familyTable = t.checked)); ui.recipeOpts = null; return render(); }
     if (t.dataset.change === 'inv-restock') {
       Store.update((s) => { s.inventory.find((x) => x.id === t.dataset.id).restock = t.checked; });
       return;
