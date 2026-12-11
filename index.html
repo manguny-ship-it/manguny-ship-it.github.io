@@ -1318,7 +1318,7 @@ const AI = (() => {
   VIEWS.medicok = () => {
     const s = Store.get(), a = Nutrition.analyze(s.health);
     const tail = suppCard(s);
-    const head = whoBar() + '<h1>메디콕 추천받기</h1><div class="notice">메디콕은 다른 회사가 운영하는 맞춤 영양제 서비스입니다. 버튼을 누르면 외부 사이트가 열리며, 이 앱의 건강정보는 전달되지 않습니다.</div>';
+    const head = whoBar() + '<h1>메디콕 추천받기</h1><div class="notice">이 앱은 메디콕 공식 앱이 아닙니다. 메디콕은 다른 회사가 운영하는 맞춤 영양제 서비스입니다. 버튼을 누르면 외부 사이트가 열리며, 이 앱의 건강정보는 전달되지 않습니다.</div>';
     const step = (title, text, label) => `${head}<div class="card"><h2>${title}</h2><p class="muted">${text}</p><button class="btn primary" data-action="go" data-tab="health">${label}</button></div>${tail}`;
     if (Nutrition.isMinor(s.health)) return `${head}<div class="card"><div class="flag warn"><b>만 19세 미만은 의사·약사와 상의하세요</b><span class="small">성장기에는 추천 페이지로 바로 연결하지 않습니다.</span></div></div>${tail}`;
     if (!a) return step('건강검진 입력이 먼저예요', '영양제가 맞지 않을 수 있는 수치가 있는지 먼저 확인합니다.', '건강검진 입력하기');
@@ -1349,7 +1349,7 @@ const AI = (() => {
 
     return `
       ${whoBar()}<h1>오늘의 건강 식탁</h1>
-      ${startCard(s)}
+      ${startCard(s)}<div class="notice">이 앱은 메디콕 공식 앱이 아니며, 메디콕과 제휴 관계가 없습니다.</div>
       ${(s.health || s.inventory.length) ? safetyNotice() : ''}
       ${!IN_CLAUDE && !s.settings.apiKey ? `<div class="notice">AI 기능(사진 인식·레시피·웹 쇼핑 검색)을 쓰려면 <a href="#setup">설정</a>에서 Claude API 키를 입력하세요. 기본 레시피는 키 없이 볼 수 있습니다.</div>` : ''}
       ${familyCard()}
